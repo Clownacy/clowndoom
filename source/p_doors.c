@@ -354,6 +354,7 @@ EV_VerticalDoor
 	sector_t*   sec;
 	vldoor_t*   door;
 	int         side;
+	int         sidenum;
 
 	side = 0;   /* only front sides can be used */
 
@@ -403,8 +404,18 @@ EV_VerticalDoor
 		break;
 	}
 
+	sidenum = line->sidenum[side ^ 1];
+
+	/* If this is a one-sided line-def, bail. */
+	/* https://doomwiki.org/wiki/Manual_doors_on_1S_lines_cause_an_illegal_operation */
+	if (sidenum == -1)
+	{
+		S_StartSound(NULL,sfx_oof);
+		return;
+	}
+
 	/* if the sector has an active thinker, use it */
-	sec = sides[ line->sidenum[side^1]] .sector;
+	sec = sides[sidenum] .sector;
 
 	if (sec->specialdata)
 	{
