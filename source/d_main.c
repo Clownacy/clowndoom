@@ -1057,8 +1057,7 @@ void D_DoomMain (int argc, char **argv)
 	p = M_CheckParm ("-complevel");
 	if (p && p < myargc - 1)
 	{
-		int value;
-		value = atoi(myargv[p + 1]);
+		const unsigned int value = atoi(myargv[p + 1]);
 
 		if ((value < COMPLEVEL_DOOM_1_9 || value > COMPLEVEL_FINAL_DOOM) && value != COMPLEVEL_CUSTOM)
 			I_Error("Unsupported complevel '%d'.\n", value);
