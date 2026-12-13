@@ -576,27 +576,28 @@ void S_UpdateSounds(const mobj_t* listener)
 	/* S_StopMusic(); */
 }
 
-
-void S_SetMusicVolume(int volume)
+static int ComputeVolume(int volume)
 {
 #ifdef RANGECHECK
 	if (volume < 0 || volume > 15)
 		I_Error("Attempt to set music volume at %d", volume);
 #endif
+	volume = (volume * S_MAX_VOLUME) / 15;
 
-	I_SetMusicVolume((volume * 127) / 15);
+	/* Make volume logarithmic, for even volume scaling. */
+	volume = (volume * volume) / S_MAX_VOLUME;
+
+	return volume;
 }
 
-
+void S_SetMusicVolume(int volume)
+{
+	I_SetMusicVolume(ComputeVolume(volume));
+}
 
 void S_SetSfxVolume(int volume)
 {
-#ifdef RANGECHECK
-	if (volume < 0 || volume > 15)
-		I_Error("Attempt to set sfx volume at %d", volume);
-#endif
-
-	snd_SfxVolume = (volume * S_MAX_VOLUME) / 15;
+	snd_SfxVolume = ComputeVolume(volume);
 }
 
 /* Starts some music with the music id found in sounds.h. */
@@ -758,7 +759,7 @@ S_AdjustSoundParams
 	}
 	else if (gamemode != commercial && gamemap == 8) /* This originally didn't check the game mode. */
 	{
-		const int minimum = (S_MAX_VOLUME * 15) / 127;
+		const int minimum = 15;
 
 		/* See https://doomwiki.org/wiki/Sound_effects_behave_differently_on_level_8 */
 		if (approx_dist > S_CLIPPING_DIST)
