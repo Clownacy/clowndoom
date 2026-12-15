@@ -279,7 +279,7 @@ static anim_t* const anims[NUMEPISODES] =
 
 
 /* used to accelerate or skip a stage */
-static int              acceleratestage;
+static cc_bool          acceleratestage;
 
 /* wbs->pnum */
 static int              me;
@@ -700,7 +700,7 @@ void WI_End(void)
 void WI_initNoState(void)
 {
 	state = NoState;
-	acceleratestage = 0;
+	acceleratestage = cc_false;
 	cnt = 10;
 }
 
@@ -722,7 +722,7 @@ static cc_bool          snl_pointeron = cc_false;
 void WI_initShowNextLoc(void)
 {
 	state = ShowNextLoc;
-	acceleratestage = 0;
+	acceleratestage = cc_false;
 	cnt = SHOWNEXTLOCDELAY * TICRATE;
 
 	WI_initAnimatedBack();
@@ -821,7 +821,7 @@ void WI_initDeathmatchStats(void)
 	int         j;
 
 	state = StatCount;
-	acceleratestage = 0;
+	acceleratestage = cc_false;
 	dm_state = 1;
 
 	cnt_pause = TICRATE;
@@ -855,7 +855,7 @@ void WI_updateDeathmatchStats(void)
 
 	if (acceleratestage && dm_state != 4)
 	{
-		acceleratestage = 0;
+		acceleratestage = cc_false;
 
 		for (i=0 ; i<MAXPLAYERS ; i++)
 		{
@@ -1045,7 +1045,7 @@ void WI_initNetgameStats(void)
 	int i;
 
 	state = StatCount;
-	acceleratestage = 0;
+	acceleratestage = cc_false;
 	ng_state = 1;
 
 	cnt_pause = TICRATE;
@@ -1079,7 +1079,7 @@ void WI_updateNetgameStats(void)
 
 	if (acceleratestage && ng_state != 10)
 	{
-		acceleratestage = 0;
+		acceleratestage = cc_false;
 
 		for (i=0 ; i<MAXPLAYERS ; i++)
 		{
@@ -1282,7 +1282,7 @@ static int      sp_state;
 void WI_initStats(void)
 {
 	state = StatCount;
-	acceleratestage = 0;
+	acceleratestage = cc_false;
 	sp_state = 1;
 	cnt_kills[0] = cnt_items[0] = cnt_secret[0] = -1;
 	cnt_time = cnt_par = -1;
@@ -1298,7 +1298,7 @@ void WI_updateStats(void)
 
 	if (acceleratestage && sp_state != 10)
 	{
-		acceleratestage = 0;
+		acceleratestage = cc_false;
 		cnt_kills[0] = kill_percent[me];
 		cnt_items[0] = item_percent[me];
 		cnt_secret[0] = secret_percent[me];
@@ -1456,7 +1456,7 @@ void WI_checkForAccelerate(void)
 			if (player->cmd.buttons & BT_ATTACK)
 			{
 				if (!player->attackdown)
-					acceleratestage = 1;
+					acceleratestage = cc_true;
 				player->attackdown = cc_true;
 			}
 			else
@@ -1464,7 +1464,7 @@ void WI_checkForAccelerate(void)
 			if (player->cmd.buttons & BT_USE)
 			{
 				if (!player->usedown)
-					acceleratestage = 1;
+					acceleratestage = cc_true;
 				player->usedown = cc_true;
 			}
 			else
@@ -1806,7 +1806,7 @@ void WI_initVariables(wbstartstruct_t* wbstartstruct)
 	RNGCHECK(wbs->pnum, 0, MAXPLAYERS);
 #endif
 
-	acceleratestage = 0;
+	acceleratestage = cc_false;
 	cnt = bcnt = 0;
 	me = wbs->pnum;
 	plrs = wbs->plyr;
