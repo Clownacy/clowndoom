@@ -298,6 +298,19 @@ P_GivePower
 		return cc_true;
 	}
 
+	/* Allow computer area maps to be picked up more than once.
+	   Fixes some maps being impossible to get all items on, such as Monster Condo.
+	   Guarded by 'complevel' because it can desync multi-level demos by
+	   affecting how long the results screen takes. */
+	if (complevel == COMPLEVEL_CUSTOM)
+	{
+		if (power == pw_allmap)
+		{
+			player->powers[power] = 1;
+			return cc_true;
+		}
+	}
+
 	if (player->powers[power])
 		return cc_false;   /* already got it */
 
