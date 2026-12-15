@@ -365,7 +365,7 @@ void P_UnsetThingPosition (mobj_t* thing)
 
 /* P_SetThingPosition */
 /* Links a thing into both a block and a subsector */
-/* based on it's x y. */
+/* based on its x y. */
 /* Sets thing->subsector properly */
 void
 P_SetThingPosition (mobj_t* thing)
