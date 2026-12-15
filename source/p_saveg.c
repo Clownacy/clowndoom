@@ -324,8 +324,11 @@ size_t P_UnArchiveThinkers (const unsigned char* const buffer, size_t index)
 			}
 			P_SetThingPosition (mobj);
 			mobj->info = &mobjinfo[mobj->type];
-			mobj->floorz = mobj->subsector->sector->floorheight;
-			mobj->ceilingz = mobj->subsector->sector->ceilingheight;
+			/* BUGFIX: The original source code does this, but it leads to the bug where the player
+			   snaps to the bottom of a ledge after loading a save. The programmer appears to have
+			   carelessly copied these lines from 'P_SpawnMobj', where they actually do make sense. */
+			/*mobj->floorz = mobj->subsector->sector->floorheight;*/
+			/*mobj->ceilingz = mobj->subsector->sector->ceilingheight;*/
 			mobj->thinker.function.acp1 = (actionf_p1)P_MobjThinker;
 			P_AddThinker (&mobj->thinker);
 		}
