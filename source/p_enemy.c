@@ -43,13 +43,13 @@
 
 
 /* P_NewChaseDir related LUT. */
-dirtype_t opposite[] =
+static const dirtype_t opposite[] =
 {
   DI_WEST, DI_SOUTHWEST, DI_SOUTH, DI_SOUTHEAST,
   DI_EAST, DI_NORTHEAST, DI_NORTH, DI_NORTHWEST, DI_NODIR
 };
 
-dirtype_t diags[] =
+static const dirtype_t diags[] =
 {
 	DI_NORTHWEST, DI_NORTHEAST, DI_SOUTHWEST, DI_SOUTHEAST
 };
@@ -225,8 +225,8 @@ cc_bool P_CheckMissileRange (mobj_t* actor)
 /* P_Move */
 /* Move in the current direction, */
 /* returns false if the move is blocked. */
-fixed_t xspeed[8] = {FRACUNIT,47000,0,-47000,-FRACUNIT,-47000,0,47000};
-fixed_t yspeed[8] = {0,47000,FRACUNIT,47000,0,-47000,-FRACUNIT,-47000};
+static const fixed_t xspeed[8] = {FRACUNIT,47000,0,-47000,-FRACUNIT,-47000,0,47000};
+static const fixed_t yspeed[8] = {0,47000,FRACUNIT,47000,0,-47000,-FRACUNIT,-47000};
 
 cc_bool P_Move (mobj_t* actor)
 {
@@ -1740,9 +1740,9 @@ A_CloseShotgun2
 
 
 
-mobj_t*         braintargets[32];
-int             numbraintargets;
-int             braintargeton;
+static mobj_t*         braintargets[32];
+static int             numbraintargets;
+static int             braintargeton;
 
 void A_BrainAwake (mobj_t* mo)
 {
