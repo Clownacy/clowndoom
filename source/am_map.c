@@ -211,8 +211,6 @@ static const mline_t thintriangle_guy[] = {
 static int      automap_cheats = 0;
 static cc_bool  grid = cc_false;
 
-static cc_bool  leveljuststarted = cc_true;   /* kluge until AM_LevelInit() is called */
-
 cc_bool         automapactive = cc_false;
 #define finit_width SCREENWIDTH
 #define finit_height (SCREENHEIGHT - ST_HEIGHT)
@@ -248,10 +246,6 @@ static fixed_t  max_y;
 
 static fixed_t  max_w; /* max_x-min_x, */
 static fixed_t  max_h; /* max_y-min_y */
-
-/* based on player size */
-static fixed_t  min_w;
-static fixed_t  min_h;
 
 
 static fixed_t  min_scale_mtof; /* used to tell when to stop zooming out */
@@ -381,9 +375,6 @@ void AM_findMinMaxBoundaries(void)
 
 	max_w = max_x - min_x;
 	max_h = max_y - min_y;
-
-	min_w = 2*PLAYERRADIUS; /* const? never changed? */
-	min_h = 2*PLAYERRADIUS;
 }
 
 
@@ -489,8 +480,6 @@ void AM_clearMarks(void)
 /* right now, i figure it out myself */
 void AM_LevelInit(void)
 {
-	leveljuststarted = cc_false;
-
 	f_x = f_y = 0;
 
 	AM_clearMarks();

@@ -197,9 +197,6 @@ static player_t*        plyr;
 /* ST_Start() has just been called */
 static cc_bool          st_firsttime;
 
-/* lump number for PLAYPAL */
-static int              lu_palette;
-
 /* whether left-side main status bar is active */
 static cc_bool          st_statusbaron;
 
@@ -1097,7 +1094,6 @@ void ST_loadGraphics(void)
 
 void ST_loadData(void)
 {
-	lu_palette = W_GetNumForName ("PLAYPAL");
 	ST_loadGraphics();
 }
 
