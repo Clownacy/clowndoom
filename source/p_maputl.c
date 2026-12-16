@@ -27,6 +27,7 @@
 #include "m_bbox.h"
 
 #include "doomdef.h"
+#include "doomstat.h"
 #include "p_local.h"
 #include "i_system.h"
 
@@ -316,6 +317,58 @@ void P_LineOpening (line_t* linedef)
 /* THING POSITION SETTING */
 
 
+static blockmapnode_t* P_GetThingBlockMapNode(mobj_t* const thing, const int blockx, const int blocky)
+{
+	return &thing->bnodes[blockx % CC_COUNT_OF(thing->bnodes)][blocky % CC_COUNT_OF(thing->bnodes[0])];
+}
+
+
+typedef void (*P_ThingBlockNodeIterator)(mobj_t* thing, blockmapnode_t* node, int blockx, int blocky);
+
+
+static void P_IterateThingBlockMapNodes(mobj_t* const thing, const P_ThingBlockNodeIterator iterator)
+{
+	/* In vanilla Doom, things can only occupy a single block map node, creating an
+	   edgecase where bullets can miss enemies that are stood at the edge of a block.
+	   To fix this bug, things can occupy 2x2 block map nodes.
+	   Note that this only makes sense for 'MAXRADIUS', which some things are larger than
+	   (Spider Mastermind, for instance). The projectile collision code makes the same assumption. */
+	/* TODO: Replace this with something that handles all thing sizes. */
+	const int radius = complevel == COMPLEVEL_CUSTOM ? MAXRADIUS : 0;
+
+	const int blockxl = (thing->x - bmaporgx - radius)>>MAPBLOCKSHIFT;
+	const int blockxh = (thing->x - bmaporgx + radius)>>MAPBLOCKSHIFT;
+	const int blockyl = (thing->y - bmaporgy - radius)>>MAPBLOCKSHIFT;
+	const int blockyh = (thing->y - bmaporgy + radius)>>MAPBLOCKSHIFT;
+
+	int blockx, blocky;
+
+	for (blockx = blockxl; blockx <= blockxh; ++blockx)
+		for (blocky = blockyl; blocky <= blockyh; ++blocky)
+			iterator(thing, P_GetThingBlockMapNode(thing, blockx, blocky), blockx, blocky);
+}
+
+
+static void P_UnsetThingPosition_Visitor(mobj_t* const thing, blockmapnode_t* const node, const int blockx, const int blocky)
+{
+	(void)thing;
+
+	if (node->bnext)
+		P_GetThingBlockMapNode(node->bnext, blockx, blocky)->bprev = node->bprev;
+
+	if (node->bprev)
+		P_GetThingBlockMapNode(node->bprev, blockx, blocky)->bnext = node->bnext;
+	else
+	{
+		if (blockx>=0 && blockx < bmapwidth
+			&& blocky>=0 && blocky <bmapheight)
+		{
+			blocklinks[blocky*bmapwidth+blockx] = node->bnext;
+		}
+	}
+}
+
+
 /* P_UnsetThingPosition */
 /* Unlinks a thing from block map and sectors. */
 /* On each position change, BLOCKMAP and other */
@@ -323,9 +376,6 @@ void P_LineOpening (line_t* linedef)
 /* these structures need to be updated. */
 void P_UnsetThingPosition (mobj_t* thing)
 {
-	int         blockx;
-	int         blocky;
-
 	if ( ! (thing->flags & MF_NOSECTOR) )
 	{
 		/* inert things don't need to be in blockmap? */
@@ -343,22 +393,30 @@ void P_UnsetThingPosition (mobj_t* thing)
 	{
 		/* inert things don't need to be in blockmap */
 		/* unlink from block map */
-		if (thing->bnext)
-			thing->bnext->bprev = thing->bprev;
+		P_IterateThingBlockMapNodes(thing, P_UnsetThingPosition_Visitor);
+	}
+}
 
-		if (thing->bprev)
-			thing->bprev->bnext = thing->bnext;
-		else
-		{
-			blockx = (thing->x - bmaporgx)>>MAPBLOCKSHIFT;
-			blocky = (thing->y - bmaporgy)>>MAPBLOCKSHIFT;
 
-			if (blockx>=0 && blockx < bmapwidth
-				&& blocky>=0 && blocky <bmapheight)
-			{
-				blocklinks[blocky*bmapwidth+blockx] = thing->bnext;
-			}
-		}
+static void P_SetThingPosition_Visitor(mobj_t* const thing, blockmapnode_t* const node, const int blockx, const int blocky)
+{
+	if (blockx>=0
+		&& blockx < bmapwidth
+		&& blocky>=0
+		&& blocky < bmapheight)
+	{
+		mobj_t** const link = &blocklinks[blocky*bmapwidth+blockx];
+		node->bprev = NULL;
+		node->bnext = *link;
+		if (*link)
+			P_GetThingBlockMapNode(*link, blockx, blocky)->bprev = thing;
+
+		*link = thing;
+	}
+	else
+	{
+		/* thing is off the map */
+		node->bnext = node->bprev = NULL;
 	}
 }
 
@@ -372,9 +430,6 @@ P_SetThingPosition (mobj_t* thing)
 {
 	subsector_t*        ss;
 	sector_t*           sec;
-	int                 blockx;
-	int                 blocky;
-	mobj_t**            link;
 
 
 	/* link into subsector */
@@ -400,27 +455,7 @@ P_SetThingPosition (mobj_t* thing)
 	if ( ! (thing->flags & MF_NOBLOCKMAP) )
 	{
 		/* inert things don't need to be in blockmap */
-		blockx = (thing->x - bmaporgx)>>MAPBLOCKSHIFT;
-		blocky = (thing->y - bmaporgy)>>MAPBLOCKSHIFT;
-
-		if (blockx>=0
-			&& blockx < bmapwidth
-			&& blocky>=0
-			&& blocky < bmapheight)
-		{
-			link = &blocklinks[blocky*bmapwidth+blockx];
-			thing->bprev = NULL;
-			thing->bnext = *link;
-			if (*link)
-				(*link)->bprev = thing;
-
-			*link = thing;
-		}
-		else
-		{
-			/* thing is off the map */
-			thing->bnext = thing->bprev = NULL;
-		}
+		P_IterateThingBlockMapNodes(thing, P_SetThingPosition_Visitor);
 	}
 }
 
@@ -497,7 +532,7 @@ P_BlockThingsIterator
 
 	for (mobj = blocklinks[y*bmapwidth+x] ;
 		 mobj ;
-		 mobj = mobj->bnext)
+		 mobj = P_GetThingBlockMapNode(mobj, x, y)->bnext)
 	{
 		if (!func( mobj ) )
 			return cc_false;

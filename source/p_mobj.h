@@ -198,6 +198,13 @@ typedef enum
 } dirtype_t;
 
 
+typedef struct blockmapnode_s
+{
+	struct mobj_s*      bnext;
+	struct mobj_s*      bprev;
+} blockmapnode_t;
+
+
 /* Map Object definition. */
 typedef struct mobj_s
 {
@@ -220,8 +227,10 @@ typedef struct mobj_s
 
 	/* Interaction info, by BLOCKMAP. */
 	/* Links in blocks (if needed). */
-	struct mobj_s*      bnext;
-	struct mobj_s*      bprev;
+	/* Assuming MAXRADIUS, a thing can occupy up to 4 blocks at once. */
+	/* TODO: MAXRADIUS is not actually true (Spider Mastermind);
+	   come up with a solution that accounts for this. */
+	blockmapnode_t      bnodes[2][2];
 
 	struct subsector_s* subsector;
 
