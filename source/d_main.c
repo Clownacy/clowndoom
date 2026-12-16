@@ -1119,7 +1119,7 @@ void D_DoomMain (int argc, char **argv)
 	if (p && p < myargc-1)
 	{
 		singledemo = cc_true;              /* quit after one demo */
-		G_DeferedPlayDemo (myargv[p+1]);
+		G_DeferedPlayDemo (M_basename(myargv[p+1]));
 		D_DoomLoop ();  /* never returns */
 	}
 
