@@ -169,6 +169,16 @@ typedef enum
 	mus_nrftl7,
 	mus_nrftl8,
 	mus_nrftl9,
+	/* Additional song slots for Thy Flesh Consumed. */
+	mus_e4m1,
+	mus_e4m2,
+	mus_e4m3,
+	mus_e4m4,
+	mus_e4m5,
+	mus_e4m6,
+	mus_e4m7,
+	mus_e4m8,
+	mus_e4m9,
 	NUMMUSIC
 } musicenum_t;
 

@@ -105,7 +105,17 @@ musicinfo_t S_music[] =
 	{ "nrftl6", 0, NULL, 0 },
 	{ "nrftl7", 0, NULL, 0 },
 	{ "nrftl8", 0, NULL, 0 },
-	{ "nrftl9", 0, NULL, 0 }
+	{ "nrftl9", 0, NULL, 0 },
+	/* Additional song slots for Thy Flesh Consumed. */
+	{ "e4m1", 0, NULL, 0 },
+	{ "e4m2", 0, NULL, 0 },
+	{ "e4m3", 0, NULL, 0 },
+	{ "e4m4", 0, NULL, 0 },
+	{ "e4m5", 0, NULL, 0 },
+	{ "e4m6", 0, NULL, 0 },
+	{ "e4m7", 0, NULL, 0 },
+	{ "e4m8", 0, NULL, 0 },
+	{ "e4m9", 0, NULL, 0 }
 };
 
 

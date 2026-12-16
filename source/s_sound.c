@@ -234,15 +234,22 @@ void S_Start(void)
 			mus_e1m9  /* Tim          e4m9 */
 		};
 
-		if (gameepisode < 4)
+		if (gameepisode == 4)
 		{
-			/* Doom. */
-			mnum = mus_e1m1 + (gameepisode-1)*9 + gamemap-1;
+			/* Thy Flesh Consumed. */
+
+			/* Try to load custom MIDIs first, fall-back on default ones otherwise. */
+			/* This is needed for compatibility with the Ultimate MIDI Pack. */
+			/* TODO: Consider removing this when UMAPINFO support is added, since it makes this redundant. */
+			mnum = mus_e4m1 + gamemap - 1;
+
+			if (S_GetLumpNumForMusic(mnum) == -1)
+				mnum = spmus[gamemap-1];
 		}
 		else
 		{
-			/* Thy Flesh Consumed. */
-			mnum = spmus[gamemap-1];
+			/* Doom. */
+			mnum = mus_e1m1 + (gameepisode-1)*9 + gamemap-1;
 		}
 	}
 
