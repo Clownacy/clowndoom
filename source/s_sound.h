@@ -67,6 +67,8 @@ void S_StopSound(const mobj_t* origin);
 /* Start music using <music_id> from sounds.h */
 void S_StartMusic(int music_id);
 
+int S_GetLumpNumForMusic(int music_id);
+
 /* Start music using <music_id> from sounds.h, */
 /*  and set whether looping */
 void

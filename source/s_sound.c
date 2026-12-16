@@ -200,9 +200,22 @@ void S_Start(void)
 		};
 
 		if (gamemission == pack_nerve && gamemap-1 < CC_COUNT_OF(spmus))
-			mnum = spmus[gamemap-1];
+		{
+			/* No Rest for the Living. */
+
+			/* Try to load custom MIDIs first, fall-back on default ones otherwise. */
+			/* This is needed for compatibility with the No Rest for the Living Community MIDI Pack. */
+			/* TODO: Consider removing this when UMAPINFO support is added, since it makes this redundant. */
+			mnum = mus_nrftl1 + gamemap - 1;
+
+			if (S_GetLumpNumForMusic(mnum) == -1)
+				mnum = spmus[gamemap-1];
+		}
 		else
+		{
+			/* Doom II. */
 			mnum = mus_runnin + gamemap - 1;
+		}
 	}
 	else
 	{
@@ -222,9 +235,15 @@ void S_Start(void)
 		};
 
 		if (gameepisode < 4)
+		{
+			/* Doom. */
 			mnum = mus_e1m1 + (gameepisode-1)*9 + gamemap-1;
+		}
 		else
+		{
+			/* Thy Flesh Consumed. */
 			mnum = spmus[gamemap-1];
+		}
 	}
 
 	/* HACK FOR COMMERCIAL */
@@ -606,13 +625,19 @@ void S_StartMusic(int m_id)
 	S_ChangeMusic(m_id, cc_false);
 }
 
+int S_GetLumpNumForMusic(int musicnum)
+{
+	char namebuf[9];
+	sprintf(namebuf, "d_%s", S_music[musicnum].name);
+	return W_CheckNumForName(namebuf);
+}
+
 void
 S_ChangeMusic
 ( int                   musicnum,
   cc_bool               looping )
 {
 	musicinfo_t*        music;
-	char                namebuf[9];
 
 #ifdef RANGECHECK
 	if ( (musicnum <= mus_None)
@@ -630,10 +655,7 @@ S_ChangeMusic
 
 	/* get lumpnum if neccessary */
 	if (!music->lumpnum)
-	{
-		sprintf(namebuf, "d_%s", music->name);
-		music->lumpnum = W_GetNumForName(namebuf);
-	}
+		music->lumpnum = S_GetLumpNumForMusic(musicnum);
 
 	/* load & register it */
 	music->data = W_CacheLumpNum(music->lumpnum, PU_STATIC);

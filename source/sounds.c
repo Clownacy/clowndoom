@@ -95,7 +95,17 @@ musicinfo_t S_music[] =
 	{ "ultima", 0, NULL, 0 },
 	{ "read_m", 0, NULL, 0 },
 	{ "dm2ttl", 0, NULL, 0 },
-	{ "dm2int", 0, NULL, 0 }
+	{ "dm2int", 0, NULL, 0 },
+	/* Additional song slots for No Rest for the Living. */
+	{ "nrftl1", 0, NULL, 0 },
+	{ "nrftl2", 0, NULL, 0 },
+	{ "nrftl3", 0, NULL, 0 },
+	{ "nrftl4", 0, NULL, 0 },
+	{ "nrftl5", 0, NULL, 0 },
+	{ "nrftl6", 0, NULL, 0 },
+	{ "nrftl7", 0, NULL, 0 },
+	{ "nrftl8", 0, NULL, 0 },
+	{ "nrftl9", 0, NULL, 0 }
 };
 
 
