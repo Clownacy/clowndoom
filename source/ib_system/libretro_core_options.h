@@ -438,6 +438,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{"1920", NULL},
 			{"2560", NULL},
 			{"3200", NULL},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"320"
@@ -464,6 +465,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{"2.166666666666667", "19.5:9"},
 			{"2.222222222222222",   "20:9"},
 			{"2.333333333333333",   "21:9"},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"1.333333333333333"
@@ -487,6 +489,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{"2", "2x"},
 			{"4", "4x"},
 			{"8", "8x"},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"1"
@@ -514,6 +517,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{ "90",  "90°"},
 			{ "95",  "95°"},
 			{"100", "100°"},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"65"
@@ -549,6 +553,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{"13", NULL},
 			{"14", NULL},
 			{"15", NULL},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"8"
@@ -584,6 +589,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{"13", NULL},
 			{"14", NULL},
 			{"15", NULL},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"8"
@@ -606,6 +612,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 			{ "0", "Wavetable Synthesis"   },
 			{ "1", "FM Synthesis (GENMIDI)"},
 			{ "2", "FM Synthesis (DMXOPL3)"},
+			{NULL, NULL},
 		},
 		/* Default value. */
 		"0"
