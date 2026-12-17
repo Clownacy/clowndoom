@@ -641,9 +641,7 @@ int S_GetLumpNumForMusic(const int musicnum)
 		I_Error("Bad music number %d", musicnum);
 #endif
 
-	char namebuf[9];
-	sprintf(namebuf, "d_%s", S_music[musicnum-1].name);
-	return W_CheckNumForName(namebuf);
+	return W_CheckNumForName(S_music[musicnum-1].name);
 }
 
 void
