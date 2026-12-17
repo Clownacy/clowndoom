@@ -208,17 +208,16 @@ HUlib_initSText
 
 	int i;
 
-	y += (h-1)*HU_FONTYSPACING(font);
-
 	s->x = x;
 	s->y = y;
 	s->h = h;
 	s->on = on;
 	s->laston = cc_true;
 	s->cl = 0;
+	s->al = 0;
 	for (i=0;i<h;i++)
 		HUlib_initTextLine(&s->l[i],
-						   x, y - i*HU_FONTYSPACING(font),
+						   x, y + i*HU_FONTYSPACING(font),
 						   font, startchar);
 
 }
@@ -237,6 +236,7 @@ void HUlib_addLineToSText(hu_stext_t* s)
 	for (i=0 ; i<s->h ; i++)
 		s->l[i].needsupdate = 4;
 
+	s->al = CC_MIN(s->al + 1, s->h);
 }
 
 void
@@ -263,16 +263,16 @@ void HUlib_drawSText(hu_stext_t* s)
 		return; /* if not on, don't draw */
 
 	/* draw everything */
-	for (i=0 ; i<s->h ; i++)
+	for (i=0 ; i<s->al ; i++)
 	{
-		idx = s->cl - i;
+		idx = s->cl - s->al + i + 1;
 		if (idx < 0)
 			idx += s->h; /* handle queue of lines */
 
 		l = &s->l[idx];
 
 		/* Hack to reposition the line so that the newest line is at the bottom. */
-		l->y = s->y-i*HU_FONTYSPACING(l->f);
+		l->y = s->y+i*HU_FONTYSPACING(l->f);
 
 		/* need a decision made here on whether to skip the draw */
 		HUlib_drawTextLine(l, cc_false); /* no cursor, please */
@@ -288,7 +288,10 @@ void HUlib_eraseSText(hu_stext_t* s)
 	for (i=0 ; i<s->h ; i++)
 	{
 		if (s->laston && !*s->on)
+		{
 			s->l[i].needsupdate = 4;
+			s->al = 0;
+		}
 		HUlib_eraseTextLine(&s->l[i]);
 	}
 	s->laston = *s->on;

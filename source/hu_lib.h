@@ -64,6 +64,7 @@ typedef struct
 	hu_textline_t       l[HU_MAXLINES]; /* text lines to draw */
 	int                 h;              /* height in lines */
 	int                 cl;             /* current line number */
+	int                 al;             /* total active lines */
 
 	/* pointer to boolean stating whether to update window */
 	cc_bool*            on;
