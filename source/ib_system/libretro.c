@@ -52,6 +52,7 @@ static unsigned int current_tic;
 static int SCREENWIDTH_OPTION;
 static int HUD_SCALE_OPTION;
 static double aspect_ratio_option;
+static int message_box_lines_option;
 
 static void GetGeometry(struct retro_game_geometry* const geometry)
 {
@@ -135,6 +136,7 @@ static void UpdateOptions(const bool initial)
 		M_ChangedShowMessages();
 
 	DoOptionBooleanWithCallback(initial, &automap_stats, "clowndoom_automap_stats", "enabled");
+	DoOptionNumericalWithCallback(initial, &message_box_lines_option, "clowndoom_message_box_lines");
 	DoOptionNumericalWithCallback(initial, &default_compatibility_level, "clowndoom_default_compatibility_level");
 
 	/* Input. */
@@ -320,6 +322,8 @@ void retro_init(void)
 		SCREENHEIGHT = SCREENHEIGHT * 5 / 6;
 
 	HUD_SCALE = HUD_SCALE_OPTION;
+
+	message_box_lines = message_box_lines_option;
 }
 
 void retro_deinit(void)

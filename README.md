@@ -38,6 +38,8 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
     versa.
   - `automap_stats` - Enables kill/item/secret totals in the automap, as well
     as notifications when finding secrets.
+  - `message_box_lines` - How many messages the HUD can display at once. Goes
+    up to 4.
   - `aspect_ratio_correction` - Restores the original 4:3 aspect ratio by
     making pixels rectangular.
   - `full_colour` - Render with more than 256 colours.

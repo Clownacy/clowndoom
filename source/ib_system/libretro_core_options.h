@@ -134,6 +134,30 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 	},
 	{
 		/* Key. */
+		"clowndoom_message_box_lines",
+		/* Label. */
+		"General > Message Box Lines",
+		/* Categorised label. */
+		"Message Box Lines",
+		/* Description. */
+		"How many messages the HUD can display at once. Restart to apply.",
+		/* Categorised description. */
+		NULL,
+		/* Category. */
+		"general",
+		/* Values. */
+		{
+			{ "1",  NULL},
+			{ "2",  NULL},
+			{ "3",  NULL},
+			{ "4",  NULL},
+			{NULL, NULL},
+		},
+		/* Default value. */
+		"1"
+	},
+	{
+		/* Key. */
 		"clowndoom_default_compatibility_level",
 		/* Label. */
 		"General > Default Compatibility Level",
