@@ -61,7 +61,7 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
       - [Barons attacking enemies behind them](https://doomwiki.org/wiki/Baron_attacks_a_monster_behind_him).
       - [Broken explosion radius calculation](https://clownacy.wordpress.com/2023/11/29/doom-barrel-explosion-radius-bug/).
       - Not being able to pick up more than one Computer Area Map.
-      - The 'blockmap bug', which causes hit-scan attacks to miss enemies.
+      - The '[blockmap bug](https://doomwiki.org/wiki/Flawed_collision_detection)', which causes hit-scan attacks to miss enemies.
   - `-full`, for starting in full-screen by default.
 - Supported vanilla-incompatible expansions:
   - Master Levels for Doom II (`MASTERLEVELS.WAD`)
