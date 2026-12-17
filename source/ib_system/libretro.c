@@ -135,8 +135,9 @@ static void UpdateOptions(const bool initial)
 	if (DoOptionBooleanWithCallback(initial, &showMessages, "clowndoom_show_messages", "enabled"))
 		M_ChangedShowMessages();
 
+	DoOptionNumericalWithCallback(initial, &message_box_lines_option, "clowndoom_total_messages");
+
 	DoOptionBooleanWithCallback(initial, &automap_stats, "clowndoom_automap_stats", "enabled");
-	DoOptionNumericalWithCallback(initial, &message_box_lines_option, "clowndoom_message_box_lines");
 	DoOptionNumericalWithCallback(initial, &default_compatibility_level, "clowndoom_default_compatibility_level");
 
 	/* Input. */
