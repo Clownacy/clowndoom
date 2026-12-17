@@ -269,7 +269,6 @@ void D_Display (void)
 	static  cc_bool             inhelpscreensstate = cc_false;
 	static  cc_bool             fullscreen = cc_false;
 	static  gamestate_t         oldgamestate = GS_FORCEWIPE;
-	static  int                 borderdrawcount;
 	int                         nowtime;
 	int                         tics;
 	int                         wipestart;
@@ -288,7 +287,6 @@ void D_Display (void)
 	{
 		R_ExecuteSetViewSize ();
 		oldgamestate = GS_FORCEWIPE;                      /* force background redraw */
-		borderdrawcount = 3;
 	}
 
 	/* save the current screen if about to wipe */
@@ -358,16 +356,8 @@ void D_Display (void)
 
 	/* see if the border needs to be updated to the screen */
 	if (gamestate == GS_LEVEL && !automapactive && scaledviewwidth != SCREENWIDTH)
-	{
 		if (menuactive || menuactivestate || !viewactivestate)
-			borderdrawcount = 3;
-		if (borderdrawcount)
-		{
 			R_DrawViewBorder ();    /* erase old menu stuff */
-			borderdrawcount--;
-		}
-
-	}
 
 	menuactivestate = menuactive;
 	viewactivestate = viewactive;
