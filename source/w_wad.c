@@ -75,6 +75,16 @@ static unsigned long ReadU32LE(I_File* handle)
 	return MAKE_U32LE(bytes[0], bytes[1], bytes[2], bytes[3]);
 }
 
+static void AddToLumpDictionary(const char* const name, const size_t name_length, const unsigned long value)
+{
+	Dictionary_Entry* dictionary_entry;
+
+	if (!Dictionary_LookUpAndCreateIfNotExist(&lump_dictionary, name, name_length, &dictionary_entry))
+		I_Error("Could not create lump dictionary entry");
+
+	dictionary_entry->shared.unsigned_long = value;
+}
+
 
 
 
@@ -105,7 +115,6 @@ void W_AddFile (const char *filename)
 	lumpinfo_t          singleinfo;
 	I_File*             storehandle;
 	cc_bool             singlelump;
-	Dictionary_Entry*   dictionary_entry;
 
 	/* open the file and add to directory */
 
@@ -181,10 +190,7 @@ void W_AddFile (const char *filename)
 		*lump_p = singleinfo;
 
 		/* overwrite existing entries so patch lump files take precedence */
-		if (!Dictionary_LookUpAndCreateIfNotExist(&lump_dictionary, singleinfo.name, CC_COUNT_OF(singleinfo.name), &dictionary_entry))
-			I_Error("Could not create lump dictionary entry");
-
-		dictionary_entry->shared.unsigned_long = startlump;
+		AddToLumpDictionary(singleinfo.name, CC_COUNT_OF(singleinfo.name), startlump);
 	}
 	else
 	{
@@ -209,10 +215,7 @@ void W_AddFile (const char *filename)
 			}
 
 			/* overwrite existing entries so patch lump files take precedence */
-			if (!Dictionary_LookUpAndCreateIfNotExist(&lump_dictionary, lump_p->name, CC_COUNT_OF(lump_p->name), &dictionary_entry))
-				I_Error("Could not create lump dictionary entry");
-
-			dictionary_entry->shared.unsigned_long = i;
+			AddToLumpDictionary(lump_p->name, CC_COUNT_OF(lump_p->name), i);
 		}
 	}
 
