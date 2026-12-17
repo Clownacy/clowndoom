@@ -70,7 +70,6 @@ const char* const       player_names[] =
 };
 
 
-char                    chat_char; /* remove later. */
 static player_t*        plr;
 patch_t*                hu_font[HU_FONTSIZE];
 static hu_textline_t    w_title;
@@ -92,7 +91,7 @@ static cc_bool          headsupactive = cc_false;
 /* Builtin map names. */
 /* The actual names can be found in DStrings.h. */
 
-const char* const       mapnames[][9] =    /* DOOM shareware/registered/retail (Ultimate) names. */
+static const char* const       mapnames[][9] =    /* DOOM shareware/registered/retail (Ultimate) names. */
 {
 	{
 		HUSTR_E1M1,
@@ -140,7 +139,7 @@ const char* const       mapnames[][9] =    /* DOOM shareware/registered/retail (
 	}
 };
 
-const char* const       mapnames2[] =   /* DOOM 2 map names. */
+static const char* const       mapnames2[] =   /* DOOM 2 map names. */
 {
 	HUSTR_1,
 	HUSTR_2,
@@ -179,7 +178,7 @@ const char* const       mapnames2[] =   /* DOOM 2 map names. */
 };
 
 
-const char* const       mapnamesp[] =   /* Plutonia WAD map names. */
+static const char* const       mapnamesp[] =   /* Plutonia WAD map names. */
 {
 	PHUSTR_1,
 	PHUSTR_2,
@@ -218,7 +217,7 @@ const char* const       mapnamesp[] =   /* Plutonia WAD map names. */
 };
 
 
-const char* const mapnamest[] = /* TNT WAD map names. */
+static const char* const mapnamest[] = /* TNT WAD map names. */
 {
 	THUSTR_1,
 	THUSTR_2,
@@ -257,7 +256,7 @@ const char* const mapnamest[] = /* TNT WAD map names. */
 };
 
 
-const char* const mapnamesm[] = /* Master Levels map names. */
+static const char* const mapnamesm[] = /* Master Levels map names. */
 {
 	THUSTM_1,
 	THUSTM_2,
@@ -283,7 +282,7 @@ const char* const mapnamesm[] = /* Master Levels map names. */
 };
 
 
-const char* const mapnamesn[] = /* No Rest for the Living map names. */
+static const char* const mapnamesn[] = /* No Rest for the Living map names. */
 {
 	THUSTN_1,
 	THUSTN_2,
@@ -297,9 +296,9 @@ const char* const mapnamesn[] = /* No Rest for the Living map names. */
 };
 
 
-const char*     shiftxform;
+static const char*     shiftxform;
 
-const char french_shiftxform[] =
+static const char french_shiftxform[] =
 {
 	0,
 	1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -341,7 +340,7 @@ const char french_shiftxform[] =
 
 };
 
-const char english_shiftxform[] =
+static const char english_shiftxform[] =
 {
 
 	0,
@@ -383,7 +382,7 @@ const char english_shiftxform[] =
 	'{', '|', '}', '~', 127
 };
 
-const char frenchKeyMap[128]=
+static const char frenchKeyMap[128]=
 {
 	0,
 	1,2,3,4,5,6,7,8,9,10,
@@ -398,7 +397,7 @@ const char frenchKeyMap[128]=
 	'P','A','R','S','T','U','V','Z','X','Y','W','^','\\','$','^',127
 };
 
-char ForeignTranslation(unsigned char ch)
+static char ForeignTranslation(unsigned char ch)
 {
 	return ch < 128 ? frenchKeyMap[ch] : ch;
 }
