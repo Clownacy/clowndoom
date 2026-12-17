@@ -329,18 +329,15 @@ int W_NumLumps (void)
 
 int W_CheckNumForName (const char* name)
 {
-	char name_upper[9];
+	char name_upper[8];
 	Dictionary_Entry *dictionary_entry;
 
-	strncpy (name_upper,name,8);
-
-	/* in case the name was a full 8 chars */
-	name_upper[8] = '\0';
+	strncpy (name_upper,name,CC_COUNT_OF(name_upper));
 
 	/* case insensitive */
-	M_strupr(name_upper);
+	M_strnupr(name_upper, CC_COUNT_OF(name_upper));
 
-	dictionary_entry = Dictionary_LookUp(&lump_dictionary, name_upper, 8);
+	dictionary_entry = Dictionary_LookUp(&lump_dictionary, name_upper, CC_COUNT_OF(name_upper));
 
 	if (dictionary_entry != NULL)
 		return dictionary_entry->shared.unsigned_long;

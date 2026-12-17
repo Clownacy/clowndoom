@@ -657,10 +657,10 @@ int M_strncasecmp(const char *s1, const char *s2, size_t n)
 	return delta;
 }
 
-char* M_strupr(char* const string)
+char* M_strnupr(char* const string, size_t size)
 {
-	char *s;
-	for (s = string; *s != '\0'; ++s)
+	char *s, *end;
+	for (s = string, end = string + size; s != end; ++s)
 		*s = toupper(*s);
 	return string;
 }
