@@ -19,7 +19,6 @@
 ******************************************************************************/
 
 #include <stdlib.h>
-#include <ctype.h>
 
 
 #include "doomdef.h"
@@ -1190,7 +1189,7 @@ int M_StringWidth(const char* string)
 
 	for (i = 0;i < strlen(string);i++)
 	{
-		c = toupper(string[i]) - HU_FONTSTART;
+		c = M_toupper(string[i]) - HU_FONTSTART;
 		if (c < 0 || c >= HU_FONTSIZE)
 			w += 4*HUD_SCALE;
 		else
@@ -1248,7 +1247,7 @@ M_WriteText
 			continue;
 		}
 
-		c = toupper(c) - HU_FONTSTART;
+		c = M_toupper(c) - HU_FONTSTART;
 		if (c < 0 || c>= HU_FONTSIZE)
 		{
 			cx += 4*HUD_SCALE;
@@ -1378,7 +1377,7 @@ cc_bool M_Responder (event_t* ev)
 			break;
 
 		default:
-			ch = toupper(ch);
+			ch = M_toupper(ch);
 			if (ch != 32)
 				if (ch-HU_FONTSTART < 0 || ch-HU_FONTSTART >= HU_FONTSIZE)
 					break;

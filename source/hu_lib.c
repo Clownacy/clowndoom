@@ -16,8 +16,6 @@
 
 ******************************************************************************/
 
-#include <ctype.h>
-
 #include "doomdef.h"
 #include "doomstat.h"
 
@@ -25,6 +23,7 @@
 #include "m_swap.h"
 
 #include "hu_lib.h"
+#include "m_misc.h"
 #include "r_local.h"
 #include "r_draw.h"
 
@@ -113,7 +112,7 @@ HUlib_drawTextLine
 	x = l->x;
 	for (i=0;i<l->len;i++)
 	{
-		c = toupper(l->l[i]);
+		c = M_toupper(l->l[i]);
 		if (c != ' '
 			&& c >= l->sc
 			&& c <= '_')

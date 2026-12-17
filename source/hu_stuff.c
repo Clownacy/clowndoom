@@ -16,8 +16,6 @@
 
 ******************************************************************************/
 
-#include <ctype.h>
-
 #include "doomdef.h"
 #include "doomstat.h"
 
@@ -521,7 +519,7 @@ DrawMonospaceText
 		if (x + w > SCREENWIDTH)
 			break;
 
-		c = toupper(s[i]);
+		c = M_toupper(s[i]);
 		if (c != ' '
 			&& c >= HU_FONTSTART
 			&& c <= '_')

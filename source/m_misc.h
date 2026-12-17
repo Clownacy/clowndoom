@@ -117,7 +117,7 @@ M_DrawText
 int M_strncasecmp(const char *s1, const char *s2, size_t n);
 #define M_strcasecmp(s1, s2) M_strncasecmp(s1, s2, (size_t)-1)
 
-char* M_strnupr(char *string, size_t size);
+int M_toupper(int character);
 char* M_strndup(const char *src, size_t size);
 char* M_strdup(const char *src);
 const char* M_basename(const char *path);

@@ -18,10 +18,9 @@
 ******************************************************************************/
 
 
-#include <ctype.h>
-
 /* Functions. */
 #include "i_system.h"
+#include "m_misc.h"
 #include "m_swap.h"
 #include "z_zone.h"
 #include "v_video.h"
@@ -307,7 +306,7 @@ void F_TextWrite (void)
 			continue;
 		}
 
-		c = toupper(c) - HU_FONTSTART;
+		c = M_toupper(c) - HU_FONTSTART;
 		if (c < 0 || c> HU_FONTSIZE)
 		{
 			cx += 4*HUD_SCALE;
@@ -526,7 +525,7 @@ void F_CastPrint (const char* text)
 		c = *ch++;
 		if (!c)
 			break;
-		c = toupper(c) - HU_FONTSTART;
+		c = M_toupper(c) - HU_FONTSTART;
 		if (c < 0 || c> HU_FONTSIZE)
 		{
 			width += 4*HUD_SCALE;
@@ -545,7 +544,7 @@ void F_CastPrint (const char* text)
 		c = *ch++;
 		if (!c)
 			break;
-		c = toupper(c) - HU_FONTSTART;
+		c = M_toupper(c) - HU_FONTSTART;
 		if (c < 0 || c> HU_FONTSIZE)
 		{
 			cx += 4*HUD_SCALE;

@@ -23,8 +23,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <ctype.h>
-
 
 #include "doomdef.h"
 
@@ -67,7 +65,7 @@ M_DrawText
 
 	while (*string)
 	{
-		c = toupper(*string) - HU_FONTSTART;
+		c = M_toupper(*string) - HU_FONTSTART;
 		string++;
 		if (c < 0 || c> HU_FONTSIZE)
 		{
@@ -648,7 +646,7 @@ int M_strncasecmp(const char *s1, const char *s2, size_t n)
 		const int c1 = *s1++;
 		const int c2 = *s2++;
 
-		delta = toupper(c1) - toupper(c2);
+		delta = M_toupper(c1) - M_toupper(c2);
 
 		if (delta != 0 || c1 == '\0')
 			break;
@@ -657,11 +655,17 @@ int M_strncasecmp(const char *s1, const char *s2, size_t n)
 	return delta;
 }
 
+int M_toupper(const int character)
+{
+	/* Fast ASCII-specific method. The standard C 'tolower' function is quite slow, and accounts for non-ASCII character. */
+	return character - ((character >= 'a' && character <= 'z') << 5);
+}
+
 char* M_strnupr(char* const string, size_t size)
 {
 	char *s, *end;
 	for (s = string, end = string + size; s != end; ++s)
-		*s = toupper(*s);
+		*s = M_toupper(*s);
 	return string;
 }
 
