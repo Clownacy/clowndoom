@@ -17,6 +17,7 @@
 
 ******************************************************************************/
 
+#include <assert.h>
 #include <math.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -567,6 +568,8 @@ void I_PlaySong(int handle, cc_bool looping)
 #else
 	if (music_initialised)
 	{
+		assert(music_midi != NULL);
+
 		IB_LockSound();
 
 		music_playing = cc_true;
@@ -628,6 +631,8 @@ void I_StopSong(int handle)
 #ifdef WILDMIDI
 	if (music_initialised)
 	{
+		assert(music_midi != NULL);
+
 		IB_LockSound();
 
 		music_playing = cc_false;
@@ -649,9 +654,12 @@ void I_UnRegisterSong(int handle)
 #ifdef WILDMIDI
 	if (music_initialised)
 	{
+		assert(music_midi != NULL);
+
 		IB_LockSound();
 
 		WildMidi_Close(music_midi);
+		music_midi = NULL;
 
 		IB_UnlockSound();
 	}
@@ -669,6 +677,8 @@ int I_RegisterSong(const void* data, size_t size)
 #else
 	if (music_initialised)
 	{
+		assert(music_midi == NULL);
+
 		IB_LockSound();
 
 		music_midi = WildMidi_OpenBuffer((const uint8_t*)data, size);
