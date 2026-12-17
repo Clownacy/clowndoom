@@ -109,7 +109,7 @@ STlib_drawNum
 	if (y - ST_Y < 0)
 		I_Error("drawNum: n->y - ST_Y < 0");
 
-	V_CopyRect(x, y - ST_Y, SCREEN_STATUS_BAR, w*numdigits, h, x, y, SCREEN_FRAMEBUFFER);
+	V_CopyRect(x - ST_X, y - ST_Y, SCREEN_STATUS_BAR, w*numdigits, h, x, y, SCREEN_FRAMEBUFFER);
 
 	/* if non-number, do not draw it */
 	if (num == 1994)
@@ -217,7 +217,7 @@ STlib_updateMultIcon
 			if (y - ST_Y < 0)
 				I_Error("updateMultIcon: y - ST_Y < 0");
 
-			V_CopyRect(x, y-ST_Y, SCREEN_STATUS_BAR, w, h, x, y, SCREEN_FRAMEBUFFER);
+			V_CopyRect(x-ST_X, y-ST_Y, SCREEN_STATUS_BAR, w, h, x, y, SCREEN_FRAMEBUFFER);
 		}
 		V_DrawPatch(X_CENTRE(mi->xRaw), Y_BOTTOM(mi->yRaw), SCREEN_FRAMEBUFFER, mi->p[*mi->inum]);
 		mi->oldinum = *mi->inum;
@@ -269,7 +269,7 @@ STlib_updateBinIcon
 		if (*bi->val)
 			V_DrawPatch(X_CENTRE(bi->xRaw), Y_BOTTOM(bi->yRaw), SCREEN_FRAMEBUFFER, bi->p);
 		else
-			V_CopyRect(x, y-ST_Y, SCREEN_STATUS_BAR, w, h, x, y, SCREEN_FRAMEBUFFER);
+			V_CopyRect(x-ST_X, y-ST_Y, SCREEN_STATUS_BAR, w, h, x, y, SCREEN_FRAMEBUFFER);
 
 		bi->oldval = *bi->val;
 	}

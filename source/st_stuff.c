@@ -74,9 +74,6 @@
 /* For Responder */
 #define ST_TOGGLECHAT           KEY_ENTER
 
-/* Location of status bar */
-#define ST_X                    ((SCREENWIDTH - ST_WIDTH) / 2)
-
 #define ST_FX                   X_CENTRE(143)
 #define ST_FY                   Y_BOTTOM(169)
 
@@ -392,12 +389,13 @@ void ST_refreshBackground(void)
 
 	if (st_statusbaron)
 	{
-		V_DrawPatch(ST_X, 0, SCREEN_STATUS_BAR, sbar);
+		V_DrawPatch(0, 0, SCREEN_STATUS_BAR, sbar);
 
 		if (netgame)
-			V_DrawPatch(ST_FX, 0, SCREEN_STATUS_BAR, faceback);
+			V_DrawPatch(0, 0, SCREEN_STATUS_BAR, faceback);
 
-		V_CopyRect(0, 0, SCREEN_STATUS_BAR, SCREENWIDTH, ST_HEIGHT, 0, ST_Y, SCREEN_FRAMEBUFFER);
+		V_CopyRect(0, ST_Y, SCREEN_BACK, SCREENWIDTH, ST_HEIGHT, 0, ST_Y, SCREEN_FRAMEBUFFER);
+		V_CopyRect(0, 0, SCREEN_STATUS_BAR, ST_WIDTH, ST_HEIGHT, ST_X, ST_Y, SCREEN_FRAMEBUFFER);
 	}
 
 }

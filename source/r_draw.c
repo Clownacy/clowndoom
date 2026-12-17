@@ -619,10 +619,10 @@ void R_FillBackScreen (void)
 	int         y;
 	patch_t*    patch;
 
+	V_FillScreenWithPattern(gamemode == commercial ? "GRNROCK" : "FLOOR7_2", SCREEN_BACK, SCREENHEIGHT);
+
 	if (scaledviewwidth == SCREENWIDTH)
 		return;
-
-	V_FillScreenWithPattern(gamemode == commercial ? "GRNROCK" : "FLOOR7_2", SCREEN_BACK, SCREENHEIGHT-SBARHEIGHT);
 
 	patch = (patch_t*)W_CacheLumpName ("brdr_t",PU_CACHE);
 
@@ -687,22 +687,24 @@ R_VideoErase
 /*  for different size windows? */
 void R_DrawViewBorder (void)
 {
-	int         top;
-	int         side;
+	int         top, bottom;
+	int         left, right;
 
 	if (scaledviewwidth == SCREENWIDTH)
 		return;
 
 	top = ((SCREENHEIGHT-SBARHEIGHT)-viewheight)/2;
-	side = (SCREENWIDTH-scaledviewwidth)/2;
+	bottom = ((SCREENHEIGHT-SBARHEIGHT)-viewheight)-top;
+	left = (SCREENWIDTH-scaledviewwidth)/2;
+	right = (SCREENWIDTH-scaledviewwidth)-left;
 
 	/* Copy left side. */
-	R_VideoErase(0, 0, side, SCREENHEIGHT - SBARHEIGHT);
+	R_VideoErase(0, 0, left, SCREENHEIGHT - SBARHEIGHT);
 
 	/* Copy top and bottom. */
-	R_VideoErase(side, 0, scaledviewwidth, top);
-	R_VideoErase(side, top + viewheight, scaledviewwidth, top);
+	R_VideoErase(left, 0, scaledviewwidth, top);
+	R_VideoErase(left, top + viewheight, scaledviewwidth, bottom);
 
 	/* Copy right side. */
-	R_VideoErase(side + scaledviewwidth, 0, side, SCREENHEIGHT - SBARHEIGHT);
+	R_VideoErase(left + scaledviewwidth, 0, right, SCREENHEIGHT - SBARHEIGHT);
 }

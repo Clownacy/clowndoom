@@ -303,6 +303,13 @@ void D_Display (void)
 	if (gamestate == GS_LEVEL && gametic)
 		HU_Erase();
 
+	/* see if the border needs to be initially drawn */
+	if (gamestate == GS_LEVEL && oldgamestate != GS_LEVEL)
+	{
+		viewactivestate = cc_false;        /* view was not active */
+		R_FillBackScreen ();    /* draw the pattern into the back screen */
+	}
+
 	/* do buffered drawing */
 	switch (gamestate)
 	{
@@ -348,13 +355,6 @@ void D_Display (void)
 	/* clean up border stuff */
 	if (gamestate != oldgamestate && gamestate != GS_LEVEL)
 		V_SetPalette(0);
-
-	/* see if the border needs to be initially drawn */
-	if (gamestate == GS_LEVEL && oldgamestate != GS_LEVEL)
-	{
-		viewactivestate = cc_false;        /* view was not active */
-		R_FillBackScreen ();    /* draw the pattern into the back screen */
-	}
 
 	/* see if the border needs to be updated to the screen */
 	if (gamestate == GS_LEVEL && !automapactive && scaledviewwidth != SCREENWIDTH)

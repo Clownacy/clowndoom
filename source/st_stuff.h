@@ -29,6 +29,8 @@
 /* Now sensitive for scaling. */
 #define ST_HEIGHT       (32*HUD_SCALE)
 #define ST_WIDTH        (320*HUD_SCALE)
+/* Location of status bar */
+#define ST_X            ((SCREENWIDTH - ST_WIDTH) / 2)
 #define ST_Y            (SCREENHEIGHT - ST_HEIGHT)
 
 
