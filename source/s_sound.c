@@ -373,7 +373,6 @@ S_StartSoundAtVolume
 	if (sfx->lumpnum < 0)
 		sfx->lumpnum = I_GetSfxLumpNum(sfx);
 
-#ifndef SNDSRV
 	/* cache data if necessary */
 	if (sfx->data == NULL)
 	{
@@ -382,7 +381,6 @@ S_StartSoundAtVolume
 		/*       "S_StartSoundAtVolume: loading %d (lump %d) : 0x%x\n", */
 		/*       sfx_id, sfx->lumpnum, (int)sfx->data ); */
 	}
-#endif
 
 	/* increase the usefulness */
 	if (sfx->usefulness++ < 0)
@@ -402,69 +400,7 @@ S_StartSound
 ( const mobj_t* origin,
   int           sfx_id )
 {
-#ifdef SAWDEBUG
-	/* if (sfx_id == sfx_sawful) */
-	/* sfx_id = sfx_itemup; */
-#endif
-
 	S_StartSoundAtVolume(origin, sfx_id, snd_SfxVolume);
-
-
-	/* UNUSED. We had problems, had we not? */
-#ifdef SAWDEBUG
-{
-	int i;
-	int n;
-
-	static mobj_t*      last_saw_origins[10] = {1,1,1,1,1,1,1,1,1,1};
-	static int          first_saw=0;
-	static int          next_saw=0;
-
-	if (sfx_id == sfx_sawidl
-		|| sfx_id == sfx_sawful
-		|| sfx_id == sfx_sawhit)
-	{
-		for (i=first_saw;i!=next_saw;i=(i+1)%10)
-			if (last_saw_origins[i] != origin)
-				I_Info("old origin 0x%lx != "
-						"origin 0x%lx for sfx %d\n",
-						last_saw_origins[i],
-						origin,
-						sfx_id);
-
-		last_saw_origins[next_saw] = origin;
-		next_saw = (next_saw + 1) % 10;
-		if (next_saw == first_saw)
-			first_saw = (first_saw + 1) % 10;
-
-		for (n=i=0; i<numChannels ; i++)
-		{
-			if (channels[i].sfxinfo == &S_sfx[sfx_sawidl]
-				|| channels[i].sfxinfo == &S_sfx[sfx_sawful]
-				|| channels[i].sfxinfo == &S_sfx[sfx_sawhit]) n++;
-		}
-
-		if (n>1)
-		{
-			for (i=0; i<numChannels ; i++)
-			{
-				if (channels[i].sfxinfo == &S_sfx[sfx_sawidl]
-					|| channels[i].sfxinfo == &S_sfx[sfx_sawful]
-					|| channels[i].sfxinfo == &S_sfx[sfx_sawhit])
-				{
-					I_Info("chn: sfxinfo=0x%lx, origin=0x%lx, "
-							"handle=%d\n",
-							channels[i].sfxinfo,
-							channels[i].origin,
-							channels[i].handle);
-				}
-			}
-			I_Info("\n");
-		}
-	}
-}
-#endif
-
 }
 
 
@@ -692,35 +628,13 @@ void S_StopMusic(void)
 
 static void S_StopChannel(int cnum)
 {
-#if 0
-	int         i;
-#endif
 	channel_t*  c = &channels[cnum];
 
 	if (c->sfxinfo != NULL)
 	{
 		/* stop the sound playing */
 		if (I_SoundIsPlaying(c->handle))
-		{
-#ifdef SAWDEBUG
-			if (c->sfxinfo == &S_sfx[sfx_sawful])
-				I_Info("stopped\n");
-#endif
 			I_StopSound(c->handle);
-		}
-
-	#if 0
-		/* check to see */
-		/*  if other channels are playing the sound */
-		for (i=0 ; i<numChannels ; i++)
-		{
-			if (cnum != i
-				&& c->sfxinfo == channels[i].sfxinfo)
-			{
-				break;
-			}
-		}
-	#endif
 
 		/* degrade usefulness of sound data */
 		c->sfxinfo->usefulness--;
