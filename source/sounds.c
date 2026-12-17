@@ -28,7 +28,6 @@
 
 const musicinfo_t S_music[] =
 {
-	{ NULL },
 	{ "e1m1" },
 	{ "e1m2" },
 	{ "e1m3" },

@@ -633,10 +633,16 @@ void S_StartMusic(int m_id)
 	S_ChangeMusic(m_id, cc_false);
 }
 
-int S_GetLumpNumForMusic(int musicnum)
+int S_GetLumpNumForMusic(const int musicnum)
 {
+#ifdef RANGECHECK
+	if ( (musicnum <= mus_None)
+		 || (musicnum >= NUMMUSIC) )
+		I_Error("Bad music number %d", musicnum);
+#endif
+
 	char namebuf[9];
-	sprintf(namebuf, "d_%s", S_music[musicnum].name);
+	sprintf(namebuf, "d_%s", S_music[musicnum-1].name);
 	return W_CheckNumForName(namebuf);
 }
 
@@ -646,12 +652,6 @@ S_ChangeMusic
   cc_bool               looping )
 {
 	size_t              lumpnum;
-
-#ifdef RANGECHECK
-	if ( (musicnum <= mus_None)
-		 || (musicnum >= NUMMUSIC) )
-		I_Error("Bad music number %d", musicnum);
-#endif
 
 	if (mus_playing == musicnum)
 		return;
