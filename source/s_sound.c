@@ -106,7 +106,8 @@ static int              snd_SfxVolume;
 static cc_bool          mus_paused;
 
 /* music currently being played */
-static musicinfo_t*     mus_playing;
+static int              mus_playing;
+static void*            mus_playing_data;
 
 static int              nextcleanup;
 
@@ -495,7 +496,7 @@ void S_StopSound(const mobj_t *origin)
 /* Stop and resume music, during game PAUSE. */
 void S_PauseSound(void)
 {
-	if (mus_playing != NULL && !mus_paused)
+	if (mus_playing != 0 && !mus_paused)
 	{
 		I_PauseSong();
 		mus_paused = cc_true;
@@ -504,7 +505,7 @@ void S_PauseSound(void)
 
 void S_ResumeSound(void)
 {
-	if (mus_playing != NULL && mus_paused)
+	if (mus_playing != 0 && mus_paused)
 	{
 		I_ResumeSong();
 		mus_paused = cc_false;
@@ -596,8 +597,8 @@ void S_UpdateSounds(const mobj_t* listener)
 		}
 	}
 	/* kill music if it is a single-play && finished */
-	/* if (mus_playing != NULL */
-	/*      && !I_QrySongPlaying(mus_playing->handle) */
+	/* if (mus_playing != 0 */
+	/*      && !I_QrySongPlaying() */
 	/*      && !mus_paused ) */
 	/* S_StopMusic(); */
 }
@@ -644,7 +645,7 @@ S_ChangeMusic
 ( int                   musicnum,
   cc_bool               looping )
 {
-	musicinfo_t*        music;
+	size_t              lumpnum;
 
 #ifdef RANGECHECK
 	if ( (musicnum <= mus_None)
@@ -652,42 +653,39 @@ S_ChangeMusic
 		I_Error("Bad music number %d", musicnum);
 #endif
 
-	music = &S_music[musicnum];
-
-	if (mus_playing == music)
+	if (mus_playing == musicnum)
 		return;
 
 	/* shutdown old music */
 	S_StopMusic();
 
-	/* get lumpnum if neccessary */
-	if (!music->lumpnum)
-		music->lumpnum = S_GetLumpNumForMusic(musicnum);
+	/* get lumpnum */
+	lumpnum = S_GetLumpNumForMusic(musicnum);
 
 	/* load & register it */
-	music->data = W_CacheLumpNum(music->lumpnum, PU_STATIC);
-	I_RegisterSong(music->data, W_LumpLength(music->lumpnum));
+	mus_playing_data = W_CacheLumpNum(lumpnum, PU_STATIC);
+	I_RegisterSong(mus_playing_data, W_LumpLength(lumpnum));
 
 	/* play it */
 	I_PlaySong(looping);
 
-	mus_playing = music;
+	mus_playing = musicnum;
 }
 
 
 void S_StopMusic(void)
 {
-	if (mus_playing != NULL)
+	if (mus_playing != 0)
 	{
 		if (mus_paused)
 			I_ResumeSong();
 
 		I_StopSong();
 		I_UnRegisterSong();
-		Z_ChangeTag(mus_playing->data, PU_CACHE);
+		Z_ChangeTag(mus_playing_data, PU_CACHE);
 
-		mus_playing->data = NULL;
-		mus_playing = NULL;
+		mus_playing_data = NULL;
+		mus_playing = 0;
 	}
 }
 

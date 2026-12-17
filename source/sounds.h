@@ -67,12 +67,6 @@ typedef struct
 	/* up to 6-character name */
 	const char* name;
 
-	/* lump number of music */
-	int         lumpnum;
-
-	/* music data */
-	void*       data;
-
 } musicinfo_t;
 
 
@@ -82,7 +76,7 @@ typedef struct
 extern sfxinfo_t        S_sfx[];
 
 /* the complete set of music */
-extern musicinfo_t      S_music[];
+extern const musicinfo_t      S_music[];
 
 /* Identifiers for all music in game. */
 
