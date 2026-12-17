@@ -53,32 +53,17 @@ ExtractFileBase
   size_t        dest_length,
   const char*   path )
 {
-	const char* src;
-	size_t      length;
+	const char* const base_name = M_basename(path);
+	const size_t base_name_length = strcspn(base_name, ".");
+	size_t i;
 
-	src = path + strlen(path) - 1;
+	if (base_name_length > dest_length)
+		I_Error("Filename base of '%s' is too long", path);
 
-	/* back up until a '\' or the start */
-	while (src != path
-#ifdef _WIN32
-		&& src[-1] != '\\'
-#endif
-		&& src[-1] != '/')
-	{
-		--src;
-	}
-
-	length = 0;
-
-	while (*src != '\0' && *src != '.')
-	{
-		if (length++ == dest_length)
-			I_Error("Filename base of '%s' is too long", path);
-
-		*dest++ = toupper(*src++);
-	}
-
-	memset(dest, '\0', dest_length - length);
+	/* TODO: Make the dictionary case-insensitive so that this is redundant. */
+	for (i = 0; i < base_name_length; ++i)
+		dest[i] = toupper(base_name[i]);
+	memset(dest + base_name_length, '\0', dest_length - base_name_length);
 }
 
 #define MAKE_U32LE(A, B, C, D) ((unsigned long)(A) << (8 * 0) | (unsigned long)(B) << (8 * 1) | (unsigned long)(C) << (8 * 2) | (unsigned long)(D) << (8 * 3))
