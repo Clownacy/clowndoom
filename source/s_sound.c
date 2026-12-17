@@ -283,7 +283,7 @@ S_StartSoundAtVolume
 
 	/* Debug. */
 	/*I_Info("S_StartSoundAtVolume: playing sound %d (%s)\n",
-				sfx_id, S_sfx[sfx_id].name );*/
+				sfx_id, S_sfxnames[sfx_id-1] );*/
 
 #ifdef RANGECHECK
 	/* check for bogus sound # */
@@ -371,7 +371,7 @@ S_StartSoundAtVolume
 
 	/* get lumpnum if necessary */
 	if (sfx->lumpnum < 0)
-		sfx->lumpnum = W_CheckNumForName(sfx->name);
+		sfx->lumpnum = W_CheckNumForName(S_sfxnames[sfx_id-1]);
 
 	/* cache data if necessary */
 	if (sfx->data == NULL)
@@ -577,7 +577,7 @@ int S_GetLumpNumForMusic(const int musicnum)
 		I_Error("Bad music number %d", musicnum);
 #endif
 
-	return W_CheckNumForName(S_music[musicnum-1].name);
+	return W_CheckNumForName(S_musicnames[musicnum-1]);
 }
 
 void

@@ -26,9 +26,6 @@
 /* SoundFX struct. */
 typedef struct sfxinfo_s
 {
-	/* up to 6-character name */
-	const char* name;
-
 	/* Sfx singularity (only one at a time) */
 	cc_bool     singularity;
 
@@ -59,21 +56,16 @@ typedef struct sfxinfo_s
 
 
 
-/* MusicInfo struct. */
-typedef struct musicinfo_s
-{
-	char name[8+1];
+typedef char audiolumpname_t[8+1];
 
-} musicinfo_t;
-
-
-
-
-/* the complete set of sound effects */
+/* SFX states */
 extern sfxinfo_t        S_sfx[];
 
+/* the complete set of sound effects */
+extern const audiolumpname_t      S_sfxnames[];
+
 /* the complete set of music */
-extern const musicinfo_t      S_music[];
+extern const audiolumpname_t      S_musicnames[];
 
 /* Identifiers for all music in game. */
 
