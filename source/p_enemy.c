@@ -921,8 +921,14 @@ void A_BruisAttack (mobj_t* actor)
 	if (!actor->target)
 		return;
 
-	/* BUGFIX: Barons failed to face their target previously! */
-	A_FaceTarget (actor);
+	if (complevel == COMPLEVEL_CUSTOM)
+	{
+		/* BUGFIX: Barons failed to face their target previously! */
+		/* The Doom wiki says that this is purely a cosmetic issue, which does not affect 'the underlying engine actions'.
+		   The Doom wiki is also full of shit and this is a complete lie. */
+		A_FaceTarget (actor);
+	}
+
 	if (P_CheckMeleeRange (actor))
 	{
 		S_StartSound (actor, sfx_claw);
