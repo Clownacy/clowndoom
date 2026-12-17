@@ -55,7 +55,13 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
     instruments.
 - Command line parameters:
   - `-iwad`, for loading a specific primary WAD file.
-  - `-complevel`, supporting options 2, 3, and 4.
+  - `-complevel`, supporting options 2, 3, 4, and -1.
+    - '-1' fixes various bugs which affect demo-compatibility.
+      - Lost Souls not bouncing off of ceilings.
+      - [Barons attacking enemies behind them](https://doomwiki.org/wiki/Baron_attacks_a_monster_behind_him).
+      - [Broken explosion radius calculation](https://clownacy.wordpress.com/2023/11/29/doom-barrel-explosion-radius-bug/).
+      - Not being able to pick up more than one Computer Area Map.
+      - The 'blockmap bug', which causes hit-scan attacks to miss enemies.
   - `-full`, for starting in full-screen by default.
 - Supported expansions:
   - Master Levels for Doom II
