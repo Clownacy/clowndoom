@@ -24,21 +24,19 @@
 #include "doomtype.h"
 
 /* SoundFX struct. */
-typedef struct sfxinfo_struct   sfxinfo_t;
-
-struct sfxinfo_struct
+typedef struct sfxinfo_s
 {
 	/* up to 6-character name */
 	const char* name;
 
 	/* Sfx singularity (only one at a time) */
-	cc_bool             singularity;
+	cc_bool     singularity;
 
 	/* Sfx priority */
 	int         priority;
 
 	/* referenced sound if a link */
-	sfxinfo_t*  link;
+	struct sfxinfo_s* link;
 
 	/* pitch if a link */
 	int         pitch;
@@ -56,13 +54,13 @@ struct sfxinfo_struct
 
 	/* lump number of sfx */
 	int         lumpnum;
-};
+} sfxinfo_t;
 
 
 
 
 /* MusicInfo struct. */
-typedef struct
+typedef struct musicinfo_s
 {
 	char name[8+1];
 
