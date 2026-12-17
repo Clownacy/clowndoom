@@ -38,7 +38,7 @@ void HUlib_clearTextLine(hu_textline_t* t)
 {
 	t->len = 0;
 	t->l[0] = '\0';
-	t->needsupdate = cc_true;
+	t->needsupdate = 1;
 }
 
 void
@@ -150,7 +150,7 @@ void HUlib_eraseTextLine(hu_textline_t* l)
 	/* (because of a recent change back from the automap) */
 
 	if (!automapactive &&
-		viewwindowx && l->needsupdate)
+		viewwindowx && l->needsupdate != 0)
 	{
 		int lh, top, bottom, count, x_offset;
 
@@ -191,7 +191,7 @@ void HUlib_eraseTextLine(hu_textline_t* l)
 		}
 	}
 
-	if (l->needsupdate) l->needsupdate--;
+	if (l->needsupdate != 0) l->needsupdate--;
 
 }
 
@@ -208,6 +208,10 @@ HUlib_initSText
 
 	int i;
 
+	y += (h-1)*(SHORT(font[0]->height)+1)*HUD_SCALE;
+
+	s->x = x;
+	s->y = y;
 	s->h = h;
 	s->on = on;
 	s->laston = cc_true;
@@ -266,6 +270,9 @@ void HUlib_drawSText(hu_stext_t* s)
 			idx += s->h; /* handle queue of lines */
 
 		l = &s->l[idx];
+
+		/* Hack to reposition the line so that the newest line is at the bottom. */
+		l->y = s->y-i*(SHORT(l->f[0]->height)+1)*HUD_SCALE;
 
 		/* need a decision made here on whether to skip the draw */
 		HUlib_drawTextLine(l, cc_false); /* no cursor, please */

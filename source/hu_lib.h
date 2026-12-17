@@ -45,6 +45,7 @@ typedef struct
 	int         len;                    /* current line length */
 
 	/* whether this line needs to be udpated */
+	/* TODO: I think this was only an integer becaues of page-flipping; it should be okay to make it a boolean now. */
 	int         needsupdate;
 
 } hu_textline_t;
@@ -55,6 +56,10 @@ typedef struct
 /*  (child of Text Line widget) */
 typedef struct
 {
+	/* left-justified position of scrolling text window */
+	int                 x;
+	int                 y;
+
 	hu_textline_t       l[HU_MAXLINES]; /* text lines to draw */
 	int                 h;              /* height in lines */
 	int                 cl;             /* current line number */
