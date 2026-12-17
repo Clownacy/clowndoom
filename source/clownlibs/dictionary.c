@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022 Clownacy
+ * Copyright (C) 2026 Clownacy
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published
@@ -17,7 +17,6 @@
 
 #include "dictionary.h"
 
-#include <ctype.h>
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,6 +33,12 @@ typedef enum SearchResult
 	SEARCH_RESULT_BUCKET_EMPTY
 } SearchResult;
 
+static int CharToLowercase(const int character)
+{
+	/* Fast ASCII-specific method. The standard C 'tolower' function is quite slow, and accounts for non-ASCII character. */
+	return character | ((character >= 'A' && character <= 'Z') << 5);
+}
+
 /* Like strcasecmp, but doesn't check for null characters. */
 static int memcasecmp(const void *lhs, const void *rhs, size_t count)
 {
@@ -48,8 +53,8 @@ static int memcasecmp(const void *lhs, const void *rhs, size_t count)
 
 	for (i = 0; i < count; ++i)
 	{
-		const int lhs_character = tolower(*lhs_uc++);
-		const int rhs_character = tolower(*rhs_uc++);
+		const int lhs_character = CharToLowercase(*lhs_uc++);
+		const int rhs_character = CharToLowercase(*rhs_uc++);
 
 		delta = lhs_character - rhs_character;
 
@@ -69,8 +74,11 @@ static Dictionary_Bucket* GetBucket(Dictionary_State *state, const char *identif
 	/* http://www.cse.yorku.ca/~oz/hash.html */
 	hash = 5381;
 
+	/* We avoid using `CharToLowercase` since it is slower, due to being precise.
+	   In contrast, ORing 0x20 is more of a hack, but it is faster, and precision
+	   is not essential. */
 	for (i = 0; i < identifier_length; ++i)
-		hash = hash * 33 + tolower(*identifier++); /* Hash the identifier in lower-case form, so that case-insensitive mode works. */
+		hash = hash * 33 + ((unsigned char)*identifier++ | 0x20); /* Hash the identifier in lower-case form, so that case-insensitive mode works. */
 
 	return &state->hash_table[hash % TOTAL_HASH_TABLE_ENTRIES];
 }
