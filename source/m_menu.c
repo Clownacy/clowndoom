@@ -54,10 +54,6 @@
 
 
 
-extern cc_bool          message_dontfuckwithme;
-
-extern cc_bool          chat_on;                /* in heads-up code */
-
 /* -1 = no quicksave slot picked! */
 int                     quickSaveSlot;
 

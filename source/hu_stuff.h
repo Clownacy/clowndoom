@@ -40,6 +40,8 @@
 #define HU_MSGTIMEOUT   (4*TICRATE)
 
 extern struct patch_s* hu_font[HU_FONTSIZE];
+extern cc_bool         message_dontfuckwithme;
+extern cc_bool         chat_on;
 
 /* HEADS UP TEXT */
 
