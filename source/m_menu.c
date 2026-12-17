@@ -54,7 +54,6 @@
 
 
 
-extern patch_t*         hu_font[HU_FONTSIZE];
 extern cc_bool          message_dontfuckwithme;
 
 extern cc_bool          chat_on;                /* in heads-up code */

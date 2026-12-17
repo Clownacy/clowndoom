@@ -39,6 +39,8 @@
 
 #define HU_MSGTIMEOUT   (4*TICRATE)
 
+extern struct patch_s* hu_font[HU_FONTSIZE];
+
 /* HEADS UP TEXT */
 
 void HU_Init(void);
