@@ -63,9 +63,12 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
       - Not being able to pick up more than one Computer Area Map.
       - The 'blockmap bug', which causes hit-scan attacks to miss enemies.
   - `-full`, for starting in full-screen by default.
-- Supported expansions:
-  - Master Levels for Doom II
-  - No Rest for the Living
+- Supported vanilla-incompatible expansions:
+  - Master Levels for Doom II (`MASTERLEVELS.WAD`)
+  - No Rest for the Living (`NERVE.WAD`)
+- Supported vanilla-incompatible MIDI packs:
+  - Ultimate MIDI Pack (`ultimidi.wad`)
+  - No Rest for the Living Community MIDI Pack (`nrftl_midipack_prboomplus.wad`)
 - Assorted bug fixes.
 - Better than [CuckyDOOM](https://github.com/cuckydev/CuckyDOOM).
 
