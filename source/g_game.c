@@ -165,7 +165,7 @@ int             dclicks2;
 int             joyxmove;
 int             joyymove;
 int             joyxmoveright;
-cc_bool         joyarray[1 + 12];
+cc_bool         joyarray[1 + 16];
 #define         joybuttons (joyarray + 1)               /* allow [-1] */
 
 int             savegameslot;

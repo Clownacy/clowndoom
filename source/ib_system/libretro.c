@@ -558,6 +558,10 @@ void retro_run(void)
 
 	co_switch(game_coroutine);
 
+	/* Avoid touching audio state if it has all been deinitialised. */
+	if (game_exited)
+		return;
+
 	libretro.generate_audio.callback(&audio_buffer[0][0], CC_COUNT_OF(audio_buffer), libretro.generate_audio.user_data);
 	libretro.audio_batch(&audio_buffer[0][0], CC_COUNT_OF(audio_buffer));
 }
