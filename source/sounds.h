@@ -58,14 +58,8 @@ typedef struct sfxinfo_s
 
 typedef char audiolumpname_t[8+1];
 
-/* SFX states */
-extern sfxinfo_t        S_sfx[];
 
-/* the complete set of sound effects */
-extern const audiolumpname_t      S_sfxnames[];
 
-/* the complete set of music */
-extern const audiolumpname_t      S_musicnames[];
 
 /* Identifiers for all music in game. */
 
@@ -278,6 +272,15 @@ typedef enum
 	sfx_radio,
 	NUMSFX
 } sfxenum_t;
+
+/* SFX states */
+extern sfxinfo_t        S_sfx[NUMSFX - 1];
+
+/* the complete set of sound effects */
+extern const audiolumpname_t      S_sfxnames[NUMSFX - 1];
+
+/* the complete set of music */
+extern const audiolumpname_t      S_musicnames[NUMMUSIC - 1];
 
 #endif
 

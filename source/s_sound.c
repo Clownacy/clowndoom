@@ -161,7 +161,7 @@ void S_Init
 	mus_paused = cc_false;
 
 	/* Note that sounds have not been cached (yet). */
-	for (i=1 ; i<NUMSFX ; i++)
+	for (i=0 ; i<(int)CC_COUNT_OF(S_sfx) ; i++)
 		S_sfx[i].lumpnum = S_sfx[i].usefulness = -1;
 }
 
@@ -291,7 +291,7 @@ S_StartSoundAtVolume
 		I_Error("Bad sfx #: %d", sfx_id);
 #endif
 
-	sfx = &S_sfx[sfx_id];
+	sfx = &S_sfx[sfx_id-1];
 
 	/* Initialize sound parameters */
 	if (sfx->link)
@@ -463,7 +463,7 @@ void S_UpdateSounds(const mobj_t* listener)
 
 	if (gametic > nextcleanup)
 	{
-		for (i=1 ; i<NUMSFX ; i++)
+		for (i=0 ; i<(int)CC_COUNT_OF(S_sfx) ; i++)
 		{
 			if (S_sfx[i].usefulness < 1
 				&& S_sfx[i].usefulness > -1)

@@ -235,9 +235,6 @@ const audiolumpname_t S_sfxnames[] =
 
 sfxinfo_t S_sfx[] =
 {
-	/* S_sfx[0] needs to be a dummy for odd reasons. */
-	{ cc_false,	0, NULL, -1, -1, NULL, 0, 0 },
-
 	{ cc_false, 64, NULL, -1, -1, NULL, 0, 0 },
 	{ cc_false, 64, NULL, -1, -1, NULL, 0, 0 },
 	{ cc_false, 64, NULL, -1, -1, NULL, 0, 0 },
