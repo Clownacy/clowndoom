@@ -64,8 +64,7 @@ struct sfxinfo_struct
 /* MusicInfo struct. */
 typedef struct
 {
-	/* up to 6-character name */
-	const char* name;
+	char name[8+1];
 
 } musicinfo_t;
 
