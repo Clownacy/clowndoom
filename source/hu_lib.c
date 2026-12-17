@@ -169,26 +169,16 @@ void HUlib_eraseTextLine(hu_textline_t* l)
 		x_offset = 0;
 
 		/* erase left border */
-		for (x = 0; x < viewwindowx; ++x)
-		{
-			R_VideoErase(l->y + x_offset, lh);
-			x_offset += SCREENHEIGHT;
-		}
+		R_VideoErase(x_offset, l->y, viewwindowx, lh);
+		x_offset += viewwindowx;
 		/* erase middle part (which may overlap the screen) */
 		if (count > 0)
 		{
-			for (; x < viewwindowx + scaledviewwidth; ++x)
-			{
-				R_VideoErase(top + x_offset, count);
-				x_offset += SCREENHEIGHT;
-			}
+			R_VideoErase(x_offset, l->y, scaledviewwidth, count);
+			x_offset += scaledviewwidth;
 		}
 		/* erase right border */
-		for (; x < SCREENWIDTH; ++x)
-		{
-			R_VideoErase(l->y + x_offset, lh);
-			x_offset += SCREENHEIGHT;
-		}
+		R_VideoErase(x_offset, l->y, SCREENWIDTH - x_offset, lh);
 	}
 
 	l->needsupdate = cc_false;

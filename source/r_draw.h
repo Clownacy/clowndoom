@@ -55,8 +55,10 @@ void    R_DrawTranslatedColumnLow (void);
 
 void
 R_VideoErase
-( unsigned      ofs,
-  int           count );
+( int           x,
+  int           y,
+  int           w,
+  int           h );
 
 extern int              ds_y;
 extern int              ds_x1;

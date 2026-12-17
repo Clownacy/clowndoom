@@ -668,15 +668,17 @@ void R_FillBackScreen (void)
 /* Copy a screen buffer. */
 void
 R_VideoErase
-( unsigned      ofs,
-  int           count )
+( int           x,
+  int           y,
+  int           w,
+  int           h )
 {
 	/* LFB copy. */
 	/* This might not be a good idea if memcpy */
 	/*  is not optiomal, e.g. byte by byte on */
 	/*  a 32bit CPU, as GNU GCC/Linux libc did */
 	/*  at one point. */
-	V_CopyRect(ofs / SCREENHEIGHT, ofs % SCREENHEIGHT, SCREEN_BACK, 1, count, ofs / SCREENHEIGHT, ofs % SCREENHEIGHT, SCREEN_FRAMEBUFFER);
+	V_CopyRect(x, y, SCREEN_BACK, w, h, x, y, SCREEN_FRAMEBUFFER);
 }
 
 
@@ -687,7 +689,6 @@ void R_DrawViewBorder (void)
 {
 	int         top;
 	int         side;
-	int         i;
 
 	if (scaledviewwidth == SCREENWIDTH)
 		return;
@@ -696,17 +697,12 @@ void R_DrawViewBorder (void)
 	side = (SCREENWIDTH-scaledviewwidth)/2;
 
 	/* Copy left side. */
-	for (i = 0; i < side; ++i)
-		R_VideoErase(i * SCREENHEIGHT, SCREENHEIGHT - SBARHEIGHT);
+	R_VideoErase(0, 0, side, SCREENHEIGHT - SBARHEIGHT);
 
 	/* Copy top and bottom. */
-	for (i = 0; i < scaledviewwidth; ++i)
-	{
-		R_VideoErase((side + i) * SCREENHEIGHT, top);
-		R_VideoErase((side + i) * SCREENHEIGHT + top + viewheight, top);
-	}
+	R_VideoErase(side, 0, scaledviewwidth, top);
+	R_VideoErase(side, top + viewheight, scaledviewwidth, top);
 
 	/* Copy right side. */
-	for (i = 0; i < side; ++i)
-		R_VideoErase((side + scaledviewwidth + i) * SCREENHEIGHT, SCREENHEIGHT - SBARHEIGHT);
+	R_VideoErase(side + scaledviewwidth, 0, side, SCREENHEIGHT - SBARHEIGHT);
 }
