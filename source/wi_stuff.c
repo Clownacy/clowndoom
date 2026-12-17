@@ -1525,6 +1525,7 @@ void WI_loadData(void)
 
 	/* background */
 	bg = (patch_t*)W_CacheLumpName(name, PU_CACHE);
+	V_ClearScreen(SCREEN_BACK);
 	V_DrawPatch(SCREENWIDTH/2-160*HUD_SCALE, SCREENHEIGHT/2-100*HUD_SCALE, SCREEN_BACK, bg);
 
 
