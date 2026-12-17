@@ -46,8 +46,7 @@ typedef struct
 	int         len;                    /* current line length */
 
 	/* whether this line needs to be udpated */
-	/* TODO: I think this was only an integer becaues of page-flipping; it should be okay to make it a boolean now. */
-	int         needsupdate;
+	cc_bool     needsupdate;
 
 } hu_textline_t;
 

@@ -38,7 +38,7 @@ void HUlib_clearTextLine(hu_textline_t* t)
 {
 	t->len = 0;
 	t->l[0] = '\0';
-	t->needsupdate = 1;
+	t->needsupdate = cc_true;
 }
 
 void
@@ -78,7 +78,7 @@ HUlib_addCharToTextLine
 	{
 		t->l[t->len++] = ch;
 		t->l[t->len] = '\0';
-		t->needsupdate = 4;
+		t->needsupdate = cc_true;
 		return cc_true;
 	}
 
@@ -91,7 +91,7 @@ cc_bool HUlib_delCharFromTextLine(hu_textline_t* t)
 	else
 	{
 		t->l[--t->len] = '\0';
-		t->needsupdate = 4;
+		t->needsupdate = cc_true;
 		return cc_true;
 	}
 
@@ -150,7 +150,7 @@ void HUlib_eraseTextLine(hu_textline_t* l)
 	/* (because of a recent change back from the automap) */
 
 	if (!automapactive &&
-		viewwindowx && l->needsupdate != 0)
+		viewwindowx && l->needsupdate)
 	{
 		int lh, top, bottom, count, x_offset;
 
@@ -191,8 +191,7 @@ void HUlib_eraseTextLine(hu_textline_t* l)
 		}
 	}
 
-	if (l->needsupdate != 0) l->needsupdate--;
-
+	l->needsupdate = cc_false;
 }
 
 void
@@ -234,7 +233,7 @@ void HUlib_addLineToSText(hu_stext_t* s)
 
 	/* everything needs updating */
 	for (i=0 ; i<s->h ; i++)
-		s->l[i].needsupdate = 4;
+		s->l[i].needsupdate = cc_true;
 
 	s->al = CC_MIN(s->al + 1, s->h);
 }
@@ -289,7 +288,7 @@ void HUlib_eraseSText(hu_stext_t* s)
 	{
 		if (s->laston && !*s->on)
 		{
-			s->l[i].needsupdate = 4;
+			s->l[i].needsupdate = cc_true;
 			s->al = 0;
 		}
 		HUlib_eraseTextLine(&s->l[i]);
@@ -379,7 +378,7 @@ void HUlib_drawIText(hu_itext_t* it)
 void HUlib_eraseIText(hu_itext_t* it)
 {
 	if (it->laston && !*it->on)
-		it->l.needsupdate = 4;
+		it->l.needsupdate = cc_true;
 	HUlib_eraseTextLine(&it->l);
 	it->laston = *it->on;
 }
