@@ -60,7 +60,9 @@ ExtractFileBase
 		I_Error("Filename base of '%s' is too long", path);
 
 	memcpy(dest, base_name, base_name_length);
-	memset(dest + base_name_length, '\0', dest_length - base_name_length);
+
+	if (base_name_length < dest_length)
+		dest[base_name_length] = '\0';
 }
 
 #define MAKE_U32LE(A, B, C, D) ((unsigned long)(A) << (8 * 0) | (unsigned long)(B) << (8 * 1) | (unsigned long)(C) << (8 * 2) | (unsigned long)(D) << (8 * 3))
@@ -204,19 +206,6 @@ void W_AddFile (const char *filename)
 			lump_p->position = ReadU32LE(handle);
 			lump_p->size     = ReadU32LE(handle);
 			I_FileRead(handle, lump_p->name, sizeof(lump_p->name));
-
-			/* Emulate the behaviour of the original code, which fills everything after the terminator byte with null characters. */
-			/* The original code used `strncpy` here, and PWADs such as Hell Revealed rely on its behaviour. */
-			{
-				size_t j = 0;
-
-				while (j < CC_COUNT_OF(lump_p->name))
-					if (lump_p->name[j++] == '\0')
-						break;
-
-				while (j < CC_COUNT_OF(lump_p->name))
-					lump_p->name[j++] = '\0';
-			}
 
 			/* overwrite existing entries so patch lump files take precedence */
 			AddToLumpDictionary(lump_p->name, CC_COUNT_OF(lump_p->name), i);
