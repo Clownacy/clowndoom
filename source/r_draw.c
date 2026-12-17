@@ -676,7 +676,7 @@ R_VideoErase
 	/*  is not optiomal, e.g. byte by byte on */
 	/*  a 32bit CPU, as GNU GCC/Linux libc did */
 	/*  at one point. */
-	memcpy (screens[SCREEN_FRAMEBUFFER]+ofs, screens[SCREEN_BACK]+ofs, count*sizeof(colourindex_t));
+	V_CopyRect(ofs / SCREENHEIGHT, ofs % SCREENHEIGHT, SCREEN_BACK, 1, count, ofs / SCREENHEIGHT, ofs % SCREENHEIGHT, SCREEN_FRAMEBUFFER);
 }
 
 
