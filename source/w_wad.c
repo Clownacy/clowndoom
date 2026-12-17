@@ -55,14 +55,11 @@ ExtractFileBase
 {
 	const char* const base_name = M_basename(path);
 	const size_t base_name_length = strcspn(base_name, ".");
-	size_t i;
 
 	if (base_name_length > dest_length)
 		I_Error("Filename base of '%s' is too long", path);
 
-	/* TODO: Make the dictionary case-insensitive so that this is redundant. */
-	for (i = 0; i < base_name_length; ++i)
-		dest[i] = toupper(base_name[i]);
+	memcpy(dest, base_name, base_name_length);
 	memset(dest + base_name_length, '\0', dest_length - base_name_length);
 }
 
@@ -75,11 +72,18 @@ static unsigned long ReadU32LE(I_File* handle)
 	return MAKE_U32LE(bytes[0], bytes[1], bytes[2], bytes[3]);
 }
 
+static size_t W_strnlen(const char* const str, const size_t strsz)
+{
+	const char* const end = memchr(str, '\0', strsz);
+
+	return end == NULL ? strsz : end - str;
+}
+
 static void AddToLumpDictionary(const char* const name, const size_t name_length, const unsigned long value)
 {
 	Dictionary_Entry* dictionary_entry;
 
-	if (!Dictionary_LookUpAndCreateIfNotExist(&lump_dictionary, name, name_length, &dictionary_entry))
+	if (!Dictionary_LookUpAndCreateIfNotExist(&lump_dictionary, name, W_strnlen(name, name_length), &dictionary_entry))
 		I_Error("Could not create lump dictionary entry");
 
 	dictionary_entry->shared.unsigned_long = value;
@@ -281,7 +285,7 @@ void W_Reload (void)
 /*  does override all earlier ones. */
 void W_InitMultipleFiles (const char** filenames)
 {
-	if (!Dictionary_Init(&lump_dictionary, cc_false))
+	if (!Dictionary_Init(&lump_dictionary, cc_true))
 		I_Error("Couldn't initialise dictionary");
 
 	/* open all the files, load headers, and count lumps */
@@ -332,15 +336,9 @@ int W_NumLumps (void)
 
 int W_CheckNumForName (const char* name)
 {
-	char name_upper[8];
 	Dictionary_Entry *dictionary_entry;
 
-	strncpy (name_upper,name,CC_COUNT_OF(name_upper));
-
-	/* case insensitive */
-	M_strnupr(name_upper, CC_COUNT_OF(name_upper));
-
-	dictionary_entry = Dictionary_LookUp(&lump_dictionary, name_upper, CC_COUNT_OF(name_upper));
+	dictionary_entry = Dictionary_LookUp(&lump_dictionary, name, W_strnlen(name, 8));
 
 	if (dictionary_entry != NULL)
 		return dictionary_entry->shared.unsigned_long;
