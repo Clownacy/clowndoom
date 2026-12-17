@@ -67,24 +67,24 @@ void I_UpdateSoundParams(int handle, int vol, int sep, int pitch);
 void I_SetMusicVolume(int volume);
 
 /* PAUSE game handling. */
-void I_PauseSong(int handle);
+void I_PauseSong(void);
 
-void I_ResumeSong(int handle);
+void I_ResumeSong(void);
 
 /* Registers a song handle to song data. */
-int I_RegisterSong(const void* data, size_t size);
+void I_RegisterSong(const void* data, size_t size);
 
 /* Called by anything that wishes to start music. */
 /*  plays a song, and when the song is done, */
 /*  starts playing it again in an endless loop. */
 /* Horrible thing to do, considering. */
-void I_PlaySong(int handle, cc_bool looping);
+void I_PlaySong(cc_bool looping);
 
 /* Stops a song over 3 seconds. */
-void I_StopSong(int handle);
+void I_StopSong(void);
 
 /* See above (register), then think backwards */
-void I_UnRegisterSong(int handle);
+void I_UnRegisterSong(void);
 
 
 #endif

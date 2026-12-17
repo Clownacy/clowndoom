@@ -558,12 +558,10 @@ void I_ShutdownSound(void)
 
 /* MUSIC API. */
 
-void I_PlaySong(int handle, cc_bool looping)
+void I_PlaySong(cc_bool looping)
 {
-	/* UNUSED. */
-	(void)handle;
-
 #ifndef WILDMIDI
+	/* UNUSED. */
 	(void)looping;
 #else
 	if (music_initialised)
@@ -583,11 +581,8 @@ void I_PlaySong(int handle, cc_bool looping)
 
 
 
-void I_PauseSong (int handle)
+void I_PauseSong (void)
 {
-	/* UNUSED. */
-	(void)handle;
-
 #ifdef WILDMIDI
 	if (music_initialised)
 	{
@@ -603,11 +598,8 @@ void I_PauseSong (int handle)
 
 
 
-void I_ResumeSong (int handle)
+void I_ResumeSong (void)
 {
-	/* UNUSED. */
-	(void)handle;
-
 #ifdef WILDMIDI
 	if (music_initialised)
 	{
@@ -623,11 +615,8 @@ void I_ResumeSong (int handle)
 
 
 
-void I_StopSong(int handle)
+void I_StopSong(void)
 {
-	/* UNUSED. */
-	(void)handle;
-
 #ifdef WILDMIDI
 	if (music_initialised)
 	{
@@ -646,11 +635,8 @@ void I_StopSong(int handle)
 
 
 
-void I_UnRegisterSong(int handle)
+void I_UnRegisterSong(void)
 {
-	/* UNUSED. */
-	(void)handle;
-
 #ifdef WILDMIDI
 	if (music_initialised)
 	{
@@ -669,7 +655,7 @@ void I_UnRegisterSong(int handle)
 
 
 
-int I_RegisterSong(const void* data, size_t size)
+void I_RegisterSong(const void* data, size_t size)
 {
 #ifndef WILDMIDI
 	(void)data;
@@ -686,26 +672,19 @@ int I_RegisterSong(const void* data, size_t size)
 		IB_UnlockSound();
 	}
 #endif
-
-	return 1;
 }
 
 
 
 
 /* Is the song playing? (unused) */
-cc_bool I_QrySongPlaying(int handle)
+cc_bool I_QrySongPlaying(void)
 {
-#ifdef WILDMIDI
-	cc_bool playing;
-#endif
-
-	/* UNUSED. */
-	(void)handle;
-
 #ifndef WILDMIDI
 	return cc_false;
 #else
+	cc_bool playing;
+
 	IB_LockSound();
 
 	playing = music_playing;

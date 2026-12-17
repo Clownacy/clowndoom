@@ -73,9 +73,6 @@ typedef struct
 	/* music data */
 	void*       data;
 
-	/* music handle once registered */
-	int handle;
-
 } musicinfo_t;
 
 

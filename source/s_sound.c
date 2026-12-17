@@ -497,7 +497,7 @@ void S_PauseSound(void)
 {
 	if (mus_playing != NULL && !mus_paused)
 	{
-		I_PauseSong(mus_playing->handle);
+		I_PauseSong();
 		mus_paused = cc_true;
 	}
 }
@@ -506,7 +506,7 @@ void S_ResumeSound(void)
 {
 	if (mus_playing != NULL && mus_paused)
 	{
-		I_ResumeSong(mus_playing->handle);
+		I_ResumeSong();
 		mus_paused = cc_false;
 	}
 }
@@ -666,10 +666,10 @@ S_ChangeMusic
 
 	/* load & register it */
 	music->data = W_CacheLumpNum(music->lumpnum, PU_STATIC);
-	music->handle = I_RegisterSong(music->data, W_LumpLength(music->lumpnum));
+	I_RegisterSong(music->data, W_LumpLength(music->lumpnum));
 
 	/* play it */
-	I_PlaySong(music->handle, looping);
+	I_PlaySong(looping);
 
 	mus_playing = music;
 }
@@ -680,10 +680,10 @@ void S_StopMusic(void)
 	if (mus_playing != NULL)
 	{
 		if (mus_paused)
-			I_ResumeSong(mus_playing->handle);
+			I_ResumeSong();
 
-		I_StopSong(mus_playing->handle);
-		I_UnRegisterSong(mus_playing->handle);
+		I_StopSong();
+		I_UnRegisterSong();
 		Z_ChangeTag(mus_playing->data, PU_CACHE);
 
 		mus_playing->data = NULL;
