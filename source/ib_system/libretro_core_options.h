@@ -171,9 +171,10 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		"general",
 		/* Values. */
 		{
-			{"2", "Doom v1.9"},
-			{"3", "Ultimate Doom"},
-			{"4", "Final Doom"},
+			{"-1", "None"},
+			{ "2", "Doom v1.9"},
+			{ "3", "Ultimate Doom"},
+			{ "4", "Final Doom"},
 			{NULL, NULL},
 		},
 		/* Default value. */
