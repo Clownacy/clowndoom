@@ -371,7 +371,7 @@ S_StartSoundAtVolume
 
 	/* get lumpnum if necessary */
 	if (sfx->lumpnum < 0)
-		sfx->lumpnum = I_GetSfxLumpNum(sfx);
+		sfx->lumpnum = W_CheckNumForName(sfx->name);
 
 	/* cache data if necessary */
 	if (sfx->data == NULL)
