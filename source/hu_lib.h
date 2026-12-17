@@ -28,6 +28,7 @@
 
 #define HU_MAXLINES             4
 #define HU_MAXLINELENGTH        80
+#define HU_FONTYSPACING(FONT) ((1 + SHORT((FONT)[0]->height)) * HUD_SCALE)
 
 /* Typedefs of widgets */
 

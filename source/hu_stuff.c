@@ -46,7 +46,7 @@
 #define HU_TITLET       (mapnamest[gamemap-1])
 #define HU_TITLEM       (gamemap-1 < CC_COUNT_OF(mapnamesm) ? mapnamesm[gamemap-1] : HU_TITLE2)
 #define HU_TITLEN       (gamemap-1 < CC_COUNT_OF(mapnamesn) ? mapnamesn[gamemap-1] : HU_TITLE2)
-#define HU_YSPACING     ((1 + SHORT(hu_font[0]->height)) * HUD_SCALE)
+#define HU_YSPACING     HU_FONTYSPACING(hu_font)
 #define HU_TITLEHEIGHT  1
 #define HU_TITLEX       0
 #define HU_TITLEY       (SCREENHEIGHT - ST_HEIGHT - HU_YSPACING)
