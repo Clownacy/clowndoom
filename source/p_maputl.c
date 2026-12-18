@@ -319,7 +319,9 @@ void P_LineOpening (line_t* linedef)
 
 static blockmapnode_t* P_GetThingBlockMapNode(mobj_t* const thing, const int blockx, const int blocky)
 {
-	return &thing->bnodes[blockx % CC_COUNT_OF(thing->bnodes)][blocky % CC_COUNT_OF(thing->bnodes[0])];
+	const int mask = complevel == COMPLEVEL_CUSTOM ? 1 : 0;
+
+	return &thing->bnodes[blockx & mask][blocky & mask];
 }
 
 
