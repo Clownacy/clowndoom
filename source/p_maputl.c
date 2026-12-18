@@ -319,6 +319,15 @@ void P_LineOpening (line_t* linedef)
 
 static blockmapnode_t* P_GetThingBlockMapNode(mobj_t* const thing, const int blockx, const int blocky)
 {
+	/* Technically, this check should not be necessary, and a mask of 1 could be hardcoded as a slight
+	   optimisation. However, this runs afoul of a bug within Doom, which results in demos desyncronising;
+	   Punisher 2's demo is a good example of this.
+	   The way this bug works is that a thing can relink itself from one blockmap list to another DURING
+	   iteration, causing the iteration to continue in a different (wrong) list.
+	   Vanilla Doom's things only had one node, so this iteration corruption occurred more often;
+	   ClownDoom's additional nodes make it occur less often, hence the demo desynchronisation.
+	   To resolve this, we force this function to behave as if there was only one node, just like in
+	   vanilla Doom. */
 	const int mask = complevel == COMPLEVEL_CUSTOM ? 1 : 0;
 
 	return &thing->bnodes[blockx & mask][blocky & mask];
