@@ -104,64 +104,75 @@ void R_InitPlanes (void)
 /* BASIC PRIMITIVE */
 void
 R_MapPlane
-( int           y,
-  int           x )
+( int           x,
+  int           y1,
+  int           y2 )
 {
 	angle_t     angle;
 	fixed_t     distance;
 	fixed_t     length;
 	unsigned    index;
+	int         y;
+
+	/* Reject sentinel nodes. */
+	if (y2<y1)
+		return;
 
 #ifdef RANGECHECK
 	if (x<0
 		|| x>=viewwidth
-		|| (unsigned)y>(unsigned)viewheight)
+		|| y1<0
+		|| (unsigned)y2>(unsigned)viewheight)
 	{
-		I_Error ("R_MapPlane: %i at %i",x,y);
+		I_Error ("R_MapPlane: %i to %i at %i",y1,y2,x);
 	}
 #endif
 
-	if (planeheight != cachedheight[y])
+	for (y = y1; y <= y2; ++y)
 	{
-		cachedheight[y] = planeheight;
-		distance = cacheddistance[y] = FixedMul (planeheight, yslope[y]);
+		if (planeheight != cachedheight[y])
+		{
+			cachedheight[y] = planeheight;
+			distance = cacheddistance[y] = FixedMul (planeheight, yslope[y]);
 #ifdef FAST_BASE_SCALE
-		ds_xstep = cachedxstep[y] = FixedMul (distance,basexscale);
-		ds_ystep = cachedystep[y] = FixedMul (distance,baseyscale);
+			ds_xstep = cachedxstep[y] = FixedMul (distance,basexscale);
+			ds_ystep = cachedystep[y] = FixedMul (distance,baseyscale);
 #else
-		ds_xstep = cachedxstep[y] = distance / basexscale;
-		ds_ystep = cachedystep[y] = distance / baseyscale;
+			ds_xstep = cachedxstep[y] = distance / basexscale;
+			ds_ystep = cachedystep[y] = distance / baseyscale;
 #endif
+		}
+		else
+		{
+			distance = cacheddistance[y];
+			ds_xstep = cachedxstep[y];
+			ds_ystep = cachedystep[y];
+		}
+
+		length = FixedMul (distance,distscale[x]);
+		angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
+		ds_xfrac = viewx + FixedMul(finecosine[angle], length);
+		ds_yfrac = -viewy - FixedMul(finesine[angle], length);
+
+		if (fixedcolormap)
+			ds_colormap = fixedcolormap;
+		else
+		{
+			index = distance / LIGHTZSHIFT;
+
+			if (index >= MAXLIGHTZ )
+				index = MAXLIGHTZ-1;
+
+			ds_colormap = planezlight[index];
+		}
+
+		ds_x = x;
+		ds_y1 = y;
+		ds_y2 = y+1;
+
+		/* high or low detail */
+		spanfunc ();
 	}
-	else
-	{
-		distance = cacheddistance[y];
-		ds_xstep = cachedxstep[y];
-		ds_ystep = cachedystep[y];
-	}
-
-	length = FixedMul (distance,distscale[x]);
-	angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
-	ds_xfrac = viewx + FixedMul(finecosine[angle], length);
-	ds_yfrac = -viewy - FixedMul(finesine[angle], length);
-
-	if (fixedcolormap)
-		ds_colormap = fixedcolormap;
-	else
-	{
-		index = distance / LIGHTZSHIFT;
-
-		if (index >= MAXLIGHTZ )
-			index = MAXLIGHTZ-1;
-
-		ds_colormap = planezlight[index];
-	}
-
-	ds_y = y;
-	ds_x = x;
-
-	/* high or low detail */
-	spanfunc ();
 }
 
 
@@ -398,13 +409,7 @@ void R_DrawPlanes (void)
 		stop = pl->maxx + 1;
 
 		for (x=pl->minx ; x<= stop ; x++)
-		{
-			int y;
-			for (y = pl->top[x]; y <= pl->bottom[x]; ++y)
-			{
-				R_MapPlane(y, x);
-			}
-		}
+			R_MapPlane(x, pl->top[x], pl->bottom[x]);
 
 		Z_ChangeTag (ds_source, PU_CACHE);
 	}

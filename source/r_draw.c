@@ -455,8 +455,9 @@ void R_InitTranslationTables (void)
 /*  the texture at an angle in all but a few cases. */
 /* In consequence, flats are not stored by column (like walls), */
 /*  and the inner loop has to step in texture space u and v. */
-int                     ds_y;
 int                     ds_x;
+int                     ds_y1;
+int                     ds_y2;
 
 colourindex_t*          ds_colormap;
 
@@ -487,10 +488,12 @@ void R_DrawSpan (void)
 #ifdef RANGECHECK
 	if (ds_x<0
 		|| ds_x>=SCREENWIDTH
-		|| ds_y>SCREENHEIGHT)
+		|| ds_y2<ds_y1
+		|| ds_y1<0
+		|| ds_y2>SCREENHEIGHT)
 	{
-		I_Error( "R_DrawSpan: %i at %i",
-				 ds_x,ds_y);
+		I_Error( "R_DrawSpan: %i to %i at %i",
+				 ds_y1,ds_y2,ds_x);
 	}
 /*      dscount++; */
 #endif
@@ -498,10 +501,10 @@ void R_DrawSpan (void)
 	xfrac = ds_xfrac;
 	yfrac = ds_yfrac;
 
-	dest = ylookup[ds_y] + columnofs[ds_x];
+	dest = ylookup[ds_y1] + columnofs[ds_x];
 
 	/* We do not check for zero spans here? */
-	count = 1;
+	count = ds_y2 - ds_y1;
 
 	do
 	{
@@ -533,10 +536,12 @@ void R_DrawSpanLow (void)
 #ifdef RANGECHECK
 	if (ds_x<0
 		|| ds_x>=SCREENWIDTH
-		|| ds_y>SCREENHEIGHT)
+		|| ds_y2<ds_y1
+		|| ds_y1<0
+		|| ds_y2>SCREENHEIGHT)
 	{
-		I_Error( "R_DrawSpanLow: %i at %i",
-				 ds_x,ds_y);
+		I_Error( "R_DrawSpanLow: %i to %i at %i",
+				 ds_y1,ds_y2,ds_x);
 	}
 /*      dscount++; */
 #endif
@@ -545,9 +550,9 @@ void R_DrawSpanLow (void)
 	yfrac = ds_yfrac;
 
 	/* Blocky mode, need to multiply by 2. */
-	dest = ylookup[ds_y] + columnofs[ds_x*2];
+	dest = ylookup[ds_y1] + columnofs[ds_x*2];
 
-	count = 1;
+	count = ds_y2-ds_y1;
 
 	do
 	{
@@ -564,6 +569,8 @@ void R_DrawSpanLow (void)
 
 	} while (count--);
 }
+
+
 
 /* R_InitBuffer */
 /* Creats lookup tables that avoid */
