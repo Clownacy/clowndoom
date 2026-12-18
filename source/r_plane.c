@@ -201,11 +201,11 @@ void R_ClearPlanes (void)
 
 	/* scale will be unit scale at SCREENWIDTH/2 distance */
 #ifdef FAST_BASE_SCALE
-	basexscale = FixedDiv (finecosine[angle], centerxfrac));
-	baseyscale = -FixedDiv (finesine[angle], centerxfrac);
+	basexscale = -FixedDiv (finesine[angle], centerxfrac));
+	baseyscale = FixedDiv (finecosine[angle], centerxfrac);
 #else
-	basexscale = FixedDiv (centerx, finecosine[angle]);
-	baseyscale = -FixedDiv (centerx, finesine[angle]);
+	basexscale = -FixedDiv (centerx, finesine[angle]);
+	baseyscale = FixedDiv (centerx, finecosine[angle]);
 #endif
 	basexscale = HORIZONTAL_FOV_CORRECTION(basexscale);
 	baseyscale = HORIZONTAL_FOV_CORRECTION(baseyscale);
