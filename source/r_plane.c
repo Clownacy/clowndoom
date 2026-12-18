@@ -64,11 +64,6 @@ int*                    lastopening;
 int                     floorclip[MAXIMUM_SCREENWIDTH];
 int                     ceilingclip[MAXIMUM_SCREENWIDTH];
 
-/* spanstart holds the start of a plane span */
-/* initialized to 0 at start */
-int                     spanstart[MAXIMUM_SCREENHEIGHT];
-int                     spanstop[MAXIMUM_SCREENHEIGHT];
-
 /* texture mapping */
 colourindex_t**          planezlight;
 fixed_t                 planeheight;
@@ -110,8 +105,7 @@ void R_InitPlanes (void)
 void
 R_MapPlane
 ( int           y,
-  int           x1,
-  int           x2 )
+  int           x )
 {
 	angle_t     angle;
 	fixed_t     distance;
@@ -119,12 +113,11 @@ R_MapPlane
 	unsigned    index;
 
 #ifdef RANGECHECK
-	if (x2 < x1
-		|| x1<0
-		|| x2>=viewwidth
+	if (x<0
+		|| x>=viewwidth
 		|| (unsigned)y>(unsigned)viewheight)
 	{
-		I_Error ("R_MapPlane: %i, %i at %i",x1,x2,y);
+		I_Error ("R_MapPlane: %i at %i",x,y);
 	}
 #endif
 
@@ -147,8 +140,8 @@ R_MapPlane
 		ds_ystep = cachedystep[y];
 	}
 
-	length = FixedMul (distance,distscale[x1]);
-	angle = (viewangle + xtoviewangle[x1])>>ANGLETOFINESHIFT;
+	length = FixedMul (distance,distscale[x]);
+	angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
 	ds_xfrac = viewx + FixedMul(finecosine[angle], length);
 	ds_yfrac = -viewy - FixedMul(finesine[angle], length);
 
@@ -165,8 +158,7 @@ R_MapPlane
 	}
 
 	ds_y = y;
-	ds_x1 = x1;
-	ds_x2 = x2;
+	ds_x = x;
 
 	/* high or low detail */
 	spanfunc ();
@@ -327,40 +319,6 @@ R_CheckPlane
 }
 
 
-/* R_MakeSpans */
-void
-R_MakeSpans
-( int           x,
-  int           t1,
-  int           b1,
-  int           t2,
-  int           b2 )
-{
-	while (t1 < t2 && t1<=b1)
-	{
-		R_MapPlane (t1,spanstart[t1],x-1);
-		t1++;
-	}
-	while (b1 > b2 && b1>=t1)
-	{
-		R_MapPlane (b1,spanstart[b1],x-1);
-		b1--;
-	}
-
-	while (t2 < t1 && t2<=b2)
-	{
-		spanstart[t2] = x;
-		t2++;
-	}
-	while (b2 > b1 && b2>=t2)
-	{
-		spanstart[b2] = x;
-		b2--;
-	}
-}
-
-
-
 /* R_DrawPlanes */
 /* At the end of each frame. */
 void R_DrawPlanes (void)
@@ -441,10 +399,11 @@ void R_DrawPlanes (void)
 
 		for (x=pl->minx ; x<= stop ; x++)
 		{
-			R_MakeSpans(x,pl->top[x-1],
-						pl->bottom[x-1],
-						pl->top[x],
-						pl->bottom[x]);
+			int y;
+			for (y = pl->top[x]; y <= pl->bottom[x]; ++y)
+			{
+				R_MapPlane(y, x);
+			}
 		}
 
 		Z_ChangeTag (ds_source, PU_CACHE);

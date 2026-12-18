@@ -456,8 +456,7 @@ void R_InitTranslationTables (void)
 /* In consequence, flats are not stored by column (like walls), */
 /*  and the inner loop has to step in texture space u and v. */
 int                     ds_y;
-int                     ds_x1;
-int                     ds_x2;
+int                     ds_x;
 
 colourindex_t*          ds_colormap;
 
@@ -486,13 +485,12 @@ void R_DrawSpan (void)
 	int                 spot;
 
 #ifdef RANGECHECK
-	if (ds_x2 < ds_x1
-		|| ds_x1<0
-		|| ds_x2>=SCREENWIDTH
+	if (ds_x<0
+		|| ds_x>=SCREENWIDTH
 		|| ds_y>SCREENHEIGHT)
 	{
-		I_Error( "R_DrawSpan: %i to %i at %i",
-				 ds_x1,ds_x2,ds_y);
+		I_Error( "R_DrawSpan: %i at %i",
+				 ds_x,ds_y);
 	}
 /*      dscount++; */
 #endif
@@ -500,10 +498,10 @@ void R_DrawSpan (void)
 	xfrac = ds_xfrac;
 	yfrac = ds_yfrac;
 
-	dest = ylookup[ds_y] + columnofs[ds_x1];
+	dest = ylookup[ds_y] + columnofs[ds_x];
 
 	/* We do not check for zero spans here? */
-	count = ds_x2 - ds_x1;
+	count = 1;
 
 	do
 	{
@@ -512,9 +510,7 @@ void R_DrawSpan (void)
 
 		/* Lookup pixel from flat texture tile, */
 		/*  re-index using light/colormap. */
-		*dest = ds_colormap[ds_source[spot]];
-
-		dest += SCREENHEIGHT; /* TODO: Is there a way to make this linear again? */
+		*dest++ = ds_colormap[ds_source[spot]];
 
 		/* Next step in u,v. */
 		xfrac += ds_xstep;
@@ -535,13 +531,12 @@ void R_DrawSpanLow (void)
 	int                 spot;
 
 #ifdef RANGECHECK
-	if (ds_x2 < ds_x1
-		|| ds_x1<0
-		|| ds_x2>=SCREENWIDTH
+	if (ds_x<0
+		|| ds_x>=SCREENWIDTH
 		|| ds_y>SCREENHEIGHT)
 	{
-		I_Error( "R_DrawSpanLow: %i to %i at %i",
-				 ds_x1,ds_x2,ds_y);
+		I_Error( "R_DrawSpanLow: %i at %i",
+				 ds_x,ds_y);
 	}
 /*      dscount++; */
 #endif
@@ -550,22 +545,18 @@ void R_DrawSpanLow (void)
 	yfrac = ds_yfrac;
 
 	/* Blocky mode, need to multiply by 2. */
-	dest = ylookup[ds_y] + columnofs[ds_x1*2];
+	dest = ylookup[ds_y] + columnofs[ds_x*2];
 
-	count = ds_x2 - ds_x1;
+	count = 1;
 
 	do
 	{
-		colourindex_t pixel;
 		/* Current texture index in u,v. */
 		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK);
+
 		/* Lowres/blocky mode does it twice, */
 		/*  while scale is adjusted appropriately. */
-		pixel = ds_colormap[ds_source[spot]];
-		*dest = pixel;
-		dest += SCREENHEIGHT; /* TODO: Can this be made linear again? */
-		*dest = pixel;
-		dest += SCREENHEIGHT;
+		*dest++ = ds_colormap[ds_source[spot]];
 
 		/* Next step in u,v. */
 		xfrac += ds_xstep;

@@ -46,8 +46,7 @@ void R_ClearPlanes (void);
 void
 R_MapPlane
 ( int           y,
-  int           x1,
-  int           x2 );
+  int           x );
 
 void
 R_MakeSpans
