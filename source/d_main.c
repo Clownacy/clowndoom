@@ -1116,7 +1116,7 @@ void D_DoomMain (int argc, char **argv)
 	p = M_CheckParm ("-timedemo");
 	if (p && p < myargc-1)
 	{
-		G_TimeDemo (myargv[p+1]);
+		G_TimeDemo (M_basename(myargv[p+1]));
 		D_DoomLoop ();  /* never returns */
 	}
 
