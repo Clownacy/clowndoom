@@ -475,12 +475,15 @@ extern fixed_t                 columncos[MAXIMUM_SCREENWIDTH];
 extern fixed_t                 columnsin[MAXIMUM_SCREENWIDTH];
 extern fixed_t                 cachedheight[MAXIMUM_SCREENHEIGHT];
 extern fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
+extern colourindex_t*          cachedlight[MAXIMUM_SCREENHEIGHT];
 extern colourindex_t**          planezlight;
 extern fixed_t                 planeheight;
 
 /* Draws the actual span. */
 void R_DrawSpan (void)
 {
+	/* Vertical span drawing, as described in Rum & Raisin Doom's documentation. */
+	/* https://github.com/GooberMan/rum-and-raisin-doom/wiki/Rendering-Visplanes-by-Column */
 	fixed_t             nextxfrac,xfrac;
 	fixed_t             nextyfrac,yfrac;
 	fixed_t             xstep,ystep;
@@ -500,6 +503,11 @@ void R_DrawSpan (void)
 	}
 #endif
 
+	/* Compute the bounds of this span. */
+	/* TODO: This has GOT to be redundant... */
+	int miny = MAXIMUM_SCREENHEIGHT;
+	int maxy = 0;
+
 	for (x=ds_x1 ; x<= ds_x2; x++)
 	{
 		int y1 = ds_pl->top[x];
@@ -509,40 +517,51 @@ void R_DrawSpan (void)
 		if (y2<y1)
 			continue;
 
+		if (miny > y1)
+			miny = y1;
+		if (maxy < y2)
+			maxy = y2;
+	}
+
+	/* Do a prepass where we compute the heights and, more importantly, the lighting. */
+	for (y = miny; y <= maxy; ++y)
+	{
+		if (planeheight != cachedheight[y])
 		{
-
-			if (planeheight != cachedheight[y1])
-			{
-				cachedheight[y1] = planeheight;
-				cacheddistance[y1] = FixedMul (planeheight, yslope[y1]);
-			}
-
-			int distance = cacheddistance[y1];
-			xfrac = viewx + FixedMul(columncos[x], distance);
-			yfrac = -viewy - FixedMul(columnsin[x], distance);
-
-			if (fixedcolormap)
-				colormap = fixedcolormap;
-			else
-			{
-				int index = distance / LIGHTZSHIFT;
-
-				if (index >= MAXLIGHTZ )
-					index = MAXLIGHTZ-1;
-
-				colormap = planezlight[index];
-			}
+			cachedheight[y] = planeheight;
+			cacheddistance[y] = FixedMul (planeheight, yslope[y]);
 		}
+
+		if (fixedcolormap)
+			cachedlight[y] = fixedcolormap;
+		else
+		{
+			int index = cacheddistance[y] / LIGHTZSHIFT;
+
+			if (index >= MAXLIGHTZ )
+				index = MAXLIGHTZ-1;
+
+			cachedlight[y] = planezlight[index];
+		}
+	}
+
+	for (x=ds_x1 ; x<= ds_x2; x++)
+	{
+		int y1 = ds_pl->top[x];
+		int y2 = ds_pl->bottom[x];
+
+		/* Reject sentinel nodes. */
+		if (y2<y1)
+			continue;
 
 		dest = ylookup[y1] + columnofs[x];
 
+		int distance = cacheddistance[y1];
+		xfrac = viewx + FixedMul(columncos[x], distance);
+		yfrac = -viewy - FixedMul(columnsin[x], distance);
+
 		for (y = y1; y <= y2 - spacing; y += spacing)
 		{
-			if (planeheight != cachedheight[y+spacing])
-			{
-				cachedheight[y+spacing] = planeheight;
-				cacheddistance[y+spacing] = FixedMul (planeheight, yslope[y+spacing]);
-			}
 			int distance = cacheddistance[y+spacing];
 
 			nextxfrac = viewx + FixedMul(columncos[x], distance);
@@ -556,7 +575,7 @@ void R_DrawSpan (void)
 			spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
 			/* Lookup pixel from flat texture tile, */ \
 			/*  re-index using light/colormap. */ \
-			*dest++ = colormap[source[spot]]; \
+			*dest++ = cachedlight[y][source[spot]]; \
 			/* Next step in u,v. */ \
 			xfrac += xstep; \
 			yfrac += ystep;
@@ -605,11 +624,6 @@ void R_DrawSpan (void)
 			if (remaining <= 0)
 				continue;
 
-			if (planeheight != cachedheight[y2])
-			{
-				cachedheight[y2] = planeheight;
-				cacheddistance[y2] = FixedMul (planeheight, yslope[y2]);
-			}
 			int distance = cacheddistance[y2];
 
 			nextxfrac = viewx + FixedMul(columncos[x], distance);

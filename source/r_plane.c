@@ -67,6 +67,7 @@ fixed_t                 distscale[MAXIMUM_SCREENWIDTH];
 
 fixed_t                 cachedheight[MAXIMUM_SCREENHEIGHT];
 fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
+colourindex_t*          cachedlight[MAXIMUM_SCREENHEIGHT];
 fixed_t                 columncos[MAXIMUM_SCREENWIDTH];
 fixed_t                 columnsin[MAXIMUM_SCREENWIDTH];
 
