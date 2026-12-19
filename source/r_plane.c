@@ -67,6 +67,8 @@ fixed_t                 distscale[MAXIMUM_SCREENWIDTH];
 
 fixed_t                 cachedheight[MAXIMUM_SCREENHEIGHT];
 fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
+fixed_t                 columncos[MAXIMUM_SCREENWIDTH];
+fixed_t                 columnsin[MAXIMUM_SCREENWIDTH];
 
 
 
@@ -240,6 +242,13 @@ void R_DrawPlanes (void)
 		I_Error ("R_DrawPlanes: opening overflow (%li)",
 				 (unsigned long)(lastopening - openings));
 #endif
+
+	for (x = 0; x < viewwidth; ++x)
+	{
+		angle_t angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
+		columncos[x] = FixedMul(finecosine[angle], distscale[x]);
+		columnsin[x] = FixedMul(finesine[angle], distscale[x]);
+	}
 
 	for (pl = visplanes ; pl < lastvisplane ; pl++)
 	{

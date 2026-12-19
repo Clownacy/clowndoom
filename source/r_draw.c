@@ -471,6 +471,8 @@ unsigned char*          ds_source;
 #define SPAN_DIMENSION (1 << SPAN_DIMENSION_SHIFT)
 #define SPAN_DIMENSION_MASK (SPAN_DIMENSION - 1)
 
+extern fixed_t                 columncos[MAXIMUM_SCREENWIDTH];
+extern fixed_t                 columnsin[MAXIMUM_SCREENWIDTH];
 extern fixed_t                 cachedheight[MAXIMUM_SCREENHEIGHT];
 extern fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
 extern colourindex_t**          planezlight;
@@ -507,8 +509,6 @@ void R_DrawSpan (void)
 		if (y2<y1)
 			continue;
 
-		angle_t angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
-
 		{
 
 			if (planeheight != cachedheight[y1])
@@ -518,9 +518,8 @@ void R_DrawSpan (void)
 			}
 
 			int distance = cacheddistance[y1];
-			int length = FixedMul (distance,distscale[x]);
-			xfrac = viewx + FixedMul(finecosine[angle], length);
-			yfrac = -viewy - FixedMul(finesine[angle], length);
+			xfrac = viewx + FixedMul(columncos[x], distance);
+			yfrac = -viewy - FixedMul(columnsin[x], distance);
 
 			if (fixedcolormap)
 				colormap = fixedcolormap;
@@ -545,13 +544,12 @@ void R_DrawSpan (void)
 				cacheddistance[y+spacing] = FixedMul (planeheight, yslope[y+spacing]);
 			}
 			int distance = cacheddistance[y+spacing];
-			int length = FixedMul (distance,distscale[x]);
 
 			previousxfrac = xfrac;
 			previousyfrac = yfrac;
 
-			xfrac = viewx + FixedMul(finecosine[angle], length);
-			yfrac = -viewy - FixedMul(finesine[angle], length);
+			xfrac = viewx + FixedMul(columncos[x], distance);
+			yfrac = -viewy - FixedMul(columnsin[x], distance);
 
 			xstep = (xfrac - previousxfrac) / spacing;
 			ystep = (yfrac - previousyfrac) / spacing;
