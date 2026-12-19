@@ -488,6 +488,7 @@ void R_DrawSpan (void)
 	colourindex_t*      dest;
 	int                 spot;
 	int                 x,y;
+	int                 distance;
 	const int spacing = 32;
 
 	unsigned char*          source = ds_source;
@@ -506,14 +507,20 @@ void R_DrawSpan (void)
 		if (planeheight != cachedheight[y])
 		{
 			cachedheight[y] = planeheight;
-			cacheddistance[y] = FixedMul (planeheight, yslope[y]);
+			distance = cacheddistance[y] = FixedMul (planeheight, yslope[y]);
 		}
-
-		if (fixedcolormap)
-			cachedlight[y] = fixedcolormap;
 		else
 		{
-			int index = cacheddistance[y] / LIGHTZSHIFT;
+			distance = cacheddistance[y];
+		}
+
+		if (fixedcolormap != NULL)
+		{
+			cachedlight[y] = fixedcolormap;
+		}
+		else
+		{
+			int index = distance / LIGHTZSHIFT;
 
 			if (index >= MAXLIGHTZ )
 				index = MAXLIGHTZ-1;
@@ -524,39 +531,47 @@ void R_DrawSpan (void)
 
 	for (x=ds_x1 ; x<= ds_x2; x++)
 	{
-		int y1 = ds_pl->top[x];
-		int y2 = ds_pl->bottom[x];
+		colourindex_t** light;
+
+		const int y1 = ds_pl->top[x];
+		const int y2 = ds_pl->bottom[x];
 
 		/* Reject sentinel nodes. */
 		if (y2<y1)
 			continue;
 
 		dest = ylookup[y1] + columnofs[x];
-		colourindex_t** light = &cachedlight[y1];
+		light = &cachedlight[y1];
 
-		int distance = cacheddistance[y1];
-		xfrac = viewx + FixedMul(columncos[x], distance);
-		yfrac = -viewy - FixedMul(columnsin[x], distance);
+	#define GET_UV(XFRAC, YFRAC, Y) \
+		do \
+		{ \
+			const int distance = cacheddistance[Y]; \
+			XFRAC = viewx + FixedMul(columncos[x], distance); \
+			YFRAC = -viewy - FixedMul(columnsin[x], distance); \
+		} while (0)
+
+		GET_UV(xfrac, yfrac, y1);
 
 		for (y = y1; y <= y2 - spacing; y += spacing)
 		{
-			int distance = cacheddistance[y+spacing];
-
-			nextxfrac = viewx + FixedMul(columncos[x], distance);
-			nextyfrac = -viewy - FixedMul(columnsin[x], distance);
+			GET_UV(nextxfrac, nextyfrac, y + spacing);
 
 			xstep = (nextxfrac - xfrac) / spacing;
 			ystep = (nextyfrac - yfrac) / spacing;
 
 		#define DO_PIXEL \
-			/* Current texture index in u,v. */ \
-			spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
-			/* Lookup pixel from flat texture tile, */ \
-			/*  re-index using light/colormap. */ \
-			*dest++ = (*light++)[source[spot]]; \
-			/* Next step in u,v. */ \
-			xfrac += xstep; \
-			yfrac += ystep;
+			do \
+			{ \
+				/* Current texture index in u,v. */ \
+				spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
+				/* Lookup pixel from flat texture tile, */ \
+				/*  re-index using light/colormap. */ \
+				*dest++ = (*light++)[source[spot]]; \
+				/* Next step in u,v. */ \
+				xfrac += xstep; \
+				yfrac += ystep; \
+			} while (0) 
 
 			DO_PIXEL;
 			DO_PIXEL;
@@ -602,18 +617,13 @@ void R_DrawSpan (void)
 			if (remaining <= 0)
 				continue;
 
-			int distance = cacheddistance[y2];
-
-			nextxfrac = viewx + FixedMul(columncos[x], distance);
-			nextyfrac = -viewy - FixedMul(columnsin[x], distance);
+			GET_UV(nextxfrac, nextyfrac, y2);
 
 			xstep = (nextxfrac - xfrac) / remaining;
 			ystep = (nextyfrac - yfrac) / remaining;
 
 			while (remaining-- != 0)
-			{
 				DO_PIXEL;
-			}
 		}
 	}
 }
