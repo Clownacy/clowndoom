@@ -655,33 +655,21 @@ void R_ExecuteSetViewSize (void)
 		transcolfunc = R_DrawTranslatedColumnLow;
 	}
 
-	switch (viewheight / 128)
+	switch (viewheight / 256)
 	{
 		case 0:
-		case 1:
 			spanfunc = detailshift ? R_DrawSpanLow4 : R_DrawSpan4;
+			break;
+
+		case 1:
+			spanfunc = detailshift ? R_DrawSpanLow8 : R_DrawSpan8;
 			break;
 
 		case 2:
 		case 3:
-			spanfunc = detailshift ? R_DrawSpanLow8 : R_DrawSpan8;
-			break;
-
-		case 4:
-		case 5:
-		case 6:
-		case 7:
 			spanfunc = detailshift ? R_DrawSpanLow16 : R_DrawSpan16;
 			break;
 
-		case 8:
-		case 9:
-		case 10:
-		case 11:
-		case 12:
-		case 13:
-		case 14:
-		case 15:
 		default:
 			spanfunc = detailshift ? R_DrawSpanLow32 : R_DrawSpan32;
 			break;
