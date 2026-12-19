@@ -79,7 +79,10 @@ void    R_DrawSpan16 (void);
 void    R_DrawSpan32 (void);
 
 /* Low resolution mode, 160x200? */
-void    R_DrawSpanLow (void);
+void    R_DrawSpanLow4 (void);
+void    R_DrawSpanLow8 (void);
+void    R_DrawSpanLow16 (void);
+void    R_DrawSpanLow32 (void);
 
 
 void

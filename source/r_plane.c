@@ -322,36 +322,7 @@ void R_DrawPlanes (void)
 	#endif
 
 		/* high or low detail */
-		switch (viewheight / 128)
-		{
-			case 0:
-			case 1:
-				R_DrawSpan4 ();
-				break;
-
-			case 2:
-			case 3:
-				R_DrawSpan8 ();
-				break;
-
-			case 4:
-			case 5:
-			case 6:
-			case 7:
-				R_DrawSpan16 ();
-				break;
-
-			case 8:
-			case 9:
-			case 10:
-			case 11:
-			case 12:
-			case 13:
-			case 14:
-			case 15:
-				R_DrawSpan32 ();
-				break;
-		}
+		spanfunc();
 
 		Z_ChangeTag (ds_source, PU_CACHE);
 	}

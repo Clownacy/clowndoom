@@ -647,14 +647,44 @@ void R_ExecuteSetViewSize (void)
 		colfunc = basecolfunc = R_DrawColumn;
 		fuzzcolfunc = R_DrawFuzzColumn;
 		transcolfunc = R_DrawTranslatedColumn;
-		spanfunc = R_DrawSpan32;
 	}
 	else
 	{
 		colfunc = basecolfunc = R_DrawColumnLow;
 		fuzzcolfunc = R_DrawFuzzColumnLow;
 		transcolfunc = R_DrawTranslatedColumnLow;
-		spanfunc = R_DrawSpanLow;
+	}
+
+	switch (viewheight / 128)
+	{
+		case 0:
+		case 1:
+			spanfunc = detailshift ? R_DrawSpanLow4 : R_DrawSpan4;
+			break;
+
+		case 2:
+		case 3:
+			spanfunc = detailshift ? R_DrawSpanLow8 : R_DrawSpan8;
+			break;
+
+		case 4:
+		case 5:
+		case 6:
+		case 7:
+			spanfunc = detailshift ? R_DrawSpanLow16 : R_DrawSpan16;
+			break;
+
+		case 8:
+		case 9:
+		case 10:
+		case 11:
+		case 12:
+		case 13:
+		case 14:
+		case 15:
+		default:
+			spanfunc = detailshift ? R_DrawSpanLow32 : R_DrawSpan32;
+			break;
 	}
 
 	R_InitBuffer (scaledviewwidth, viewheight);

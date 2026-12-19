@@ -480,6 +480,26 @@ extern fixed_t                 planeheight;
 /* Behold - Templated C. */
 /* Absolutely disgusting. */
 
+#define DECLARE_DEST_VARIABLES \
+	colourindex_t*      dest
+
+#define DECLARE_DEST_VARIABLES_LOW \
+	colourindex_t*      dest; \
+	colourindex_t*      dest2
+
+#define INITIALISE_DEST_VARIABLES \
+	dest = ylookup[y1] + columnofs[x]
+
+#define INITIALISE_DEST_VARIABLES_LOW \
+	dest = ylookup[y1] + columnofs[x * 2]; \
+	dest2 = dest + SCREENHEIGHT
+
+#define WRITE_DEST_VARIABLES(VALUE) \
+	*dest++ = (VALUE)
+
+#define WRITE_DEST_VARIABLES_LOW(VALUE) \
+	*dest++ = *dest2++ = (VALUE)
+
 #define GET_UV(XFRAC, YFRAC, Y) \
 	do \
 	{ \
@@ -488,20 +508,20 @@ extern fixed_t                 planeheight;
 		YFRAC = -viewy - FixedMul(columnsin[x], distance); \
 	} while (0)
 
-#define DO_PIXEL \
+#define DO_PIXEL(WRITE_DEST) \
 	do \
 	{ \
 		/* Current texture index in u,v. */ \
 		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
 		/* Lookup pixel from flat texture tile, */ \
 		/*  re-index using light/colormap. */ \
-		*dest++ = (*light++)[source[spot]]; \
+		WRITE_DEST((*light++)[source[spot]]); \
 		/* Next step in u,v. */ \
 		xfrac += xstep; \
 		yfrac += ystep; \
 	} while (0)
 
-#define DO_PIXEL_RUN(END_Y, COUNT) \
+#define DO_PIXEL_RUN(END_Y, COUNT, WRITE_DEST) \
 	do \
 	{ \
 		int i; \
@@ -513,19 +533,19 @@ extern fixed_t                 planeheight;
 		ystep = (nextyfrac - yfrac) / count; \
 \
 		for (i = 0; i < count; ++i) \
-			DO_PIXEL; \
+			DO_PIXEL(WRITE_DEST); \
 	} while (0)
 
-#define MAKE_DRAW_SPAN_FUNCTION(UNROLL_COUNT) \
+#define MAKE_DRAW_SPAN_FUNCTION(NAME, UNROLL_COUNT, DECLARE_DEST, INITIALISE_DEST, WRITE_DEST) \
 /* Draws the actual span. */ \
-void R_DrawSpan##UNROLL_COUNT (void) \
+void NAME (void) \
 { \
 	/* Vertical span drawing, as described in Rum & Raisin Doom's documentation. */ \
 	/* https://github.com/GooberMan/rum-and-raisin-doom/wiki/Rendering-Visplanes-by-Column */ \
 	fixed_t             nextxfrac,xfrac; \
 	fixed_t             nextyfrac,yfrac; \
 	fixed_t             xstep,ystep; \
-	colourindex_t*      dest; \
+	DECLARE_DEST; \
 	int                 spot; \
 	int                 x,y; \
 	int                 distance; \
@@ -571,7 +591,7 @@ void R_DrawSpan##UNROLL_COUNT (void) \
 		if (y2<y1) \
 			continue; \
  \
-		dest = ylookup[y1] + columnofs[x]; \
+		INITIALISE_DEST; \
 		light = &cachedlight[y1]; \
  \
 		/* Initialise UV coordinates. */ \
@@ -580,69 +600,25 @@ void R_DrawSpan##UNROLL_COUNT (void) \
 		/* Process in batches of [UNROLL_COUNT]; we are hoping that the compiler will emit an optimised, unrolled loop. */ \
 		for (y = y1; y <= y2 - UNROLL_COUNT; y += UNROLL_COUNT) \
 		{ \
-			DO_PIXEL_RUN(y + UNROLL_COUNT, UNROLL_COUNT); \
+			DO_PIXEL_RUN(y + UNROLL_COUNT, UNROLL_COUNT, WRITE_DEST); \
  \
 			xfrac = nextxfrac; \
 			yfrac = nextyfrac; \
 		} \
  \
 		/* Clean-up the remaining pixels which do not fit within a batch. */ \
-		DO_PIXEL_RUN(y2, y2 - y + 1); \
+		DO_PIXEL_RUN(y2, y2 - y + 1, WRITE_DEST); \
 	} \
 }
 
-MAKE_DRAW_SPAN_FUNCTION(4)
-MAKE_DRAW_SPAN_FUNCTION(8)
-MAKE_DRAW_SPAN_FUNCTION(16)
-MAKE_DRAW_SPAN_FUNCTION(32)
+#define MAKE_DRAW_SPAN_FUNCTIONS(UNROLL_COUNT) \
+	MAKE_DRAW_SPAN_FUNCTION(R_DrawSpan##UNROLL_COUNT, UNROLL_COUNT, DECLARE_DEST_VARIABLES, INITIALISE_DEST_VARIABLES, WRITE_DEST_VARIABLES) \
+	MAKE_DRAW_SPAN_FUNCTION(R_DrawSpanLow##UNROLL_COUNT, UNROLL_COUNT, DECLARE_DEST_VARIABLES_LOW, INITIALISE_DEST_VARIABLES_LOW, WRITE_DEST_VARIABLES_LOW)
 
-/* Again.. */
-void R_DrawSpanLow (void)
-{
-#if 0
-	fixed_t             xfrac;
-	fixed_t             yfrac;
-	colourindex_t*      dest;
-	int                 count;
-	int                 spot;
-
-#ifdef RANGECHECK
-	if (ds_x<0
-		|| ds_x>=SCREENWIDTH
-		|| ds_y2<ds_y1
-		|| ds_y1<0
-		|| ds_y2>SCREENHEIGHT)
-	{
-		I_Error( "R_DrawSpanLow: %i to %i at %i",
-				 ds_y1,ds_y2,ds_x);
-	}
-/*      dscount++; */
-#endif
-
-	xfrac = ds_xfrac;
-	yfrac = ds_yfrac;
-
-	/* Blocky mode, need to multiply by 2. */
-	dest = ylookup[ds_y1] + columnofs[ds_x*2];
-
-	count = ds_y2-ds_y1;
-
-	do
-	{
-		/* Current texture index in u,v. */
-		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK);
-
-		/* Lowres/blocky mode does it twice, */
-		/*  while scale is adjusted appropriately. */
-		*dest++ = ds_colormap[ds_source[spot]];
-
-		/* Next step in u,v. */
-		xfrac += ds_xstep;
-		yfrac += ds_ystep;
-
-	} while (count--);
-#endif
-}
+MAKE_DRAW_SPAN_FUNCTIONS(4)
+MAKE_DRAW_SPAN_FUNCTIONS(8)
+MAKE_DRAW_SPAN_FUNCTIONS(16)
+MAKE_DRAW_SPAN_FUNCTIONS(32)
 
 
 
