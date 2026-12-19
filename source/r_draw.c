@@ -537,7 +537,7 @@ void R_DrawSpan (void)
 
 		dest = ylookup[y1] + columnofs[x];
 
-		for (y = y1; y < y2 - spacing; y += spacing)
+		for (y = y1; y <= y2 - spacing; y += spacing)
 		{
 			if (planeheight != cachedheight[y+spacing])
 			{
@@ -603,12 +603,10 @@ void R_DrawSpan (void)
 		}
 
 		{
-			int remaining = y2-y;
+			int remaining = y2 - y + 1;
 
 			if (remaining <= 0)
 				continue;
-
-			++remaining;
 
 			while (remaining-- != 0)
 			{
