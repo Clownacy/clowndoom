@@ -71,7 +71,7 @@ extern int aspect_ratio_correction;
 extern int full_colour;
 extern int prototype_light_amplification_visor_effect;
 extern int automap_stats;
-extern int message_box_lines;
+extern int maximum_messages;
 
 extern int musicVolume;
 extern int sfxVolume;

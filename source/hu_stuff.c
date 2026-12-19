@@ -54,7 +54,7 @@
 #define HU_TOTALSY      (SCREENHEIGHT - ST_HEIGHT - HU_YSPACING * 3)
 
 #define HU_MSGWIDTH     64      /* in characters */
-#define HU_MSGHEIGHT    message_box_lines
+#define HU_MSGHEIGHT    maximum_messages
 
 #define HU_INPUTTOGGLE  't'
 #define HU_INPUTX       HU_MSGX

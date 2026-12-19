@@ -112,11 +112,11 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 	},
 	{
 		/* Key. */
-		"clowndoom_total_messages",
+		"clowndoom_maximum_messages",
 		/* Label. */
-		"General > Total Messages",
+		"General > Maximum Messages",
 		/* Categorised label. */
-		"Total Messages",
+		"Maximum Messages",
 		/* Description. */
 		"How many messages the HUD can display at once. Restart to apply.",
 		/* Categorised description. */
@@ -125,10 +125,10 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		"general",
 		/* Values. */
 		{
-			{ "1",  "1 Line"},
-			{ "2",  "2 Lines"},
-			{ "3",  "3 Lines"},
-			{ "4",  "4 Lines"},
+			{ "1",  NULL},
+			{ "2",  NULL},
+			{ "3",  NULL},
+			{ "4",  NULL},
 			{NULL, NULL},
 		},
 		/* Default value. */
