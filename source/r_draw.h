@@ -73,7 +73,10 @@ extern unsigned char            *dc_translation;
 
 /* Span blitting for rows, floor/ceiling. */
 /* No Sepctre effect needed. */
-void    R_DrawSpan (void);
+void    R_DrawSpan4 (void);
+void    R_DrawSpan8 (void);
+void    R_DrawSpan16 (void);
+void    R_DrawSpan32 (void);
 
 /* Low resolution mode, 160x200? */
 void    R_DrawSpanLow (void);

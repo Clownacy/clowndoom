@@ -647,7 +647,7 @@ void R_ExecuteSetViewSize (void)
 		colfunc = basecolfunc = R_DrawColumn;
 		fuzzcolfunc = R_DrawFuzzColumn;
 		transcolfunc = R_DrawTranslatedColumn;
-		spanfunc = R_DrawSpan;
+		spanfunc = R_DrawSpan32;
 	}
 	else
 	{

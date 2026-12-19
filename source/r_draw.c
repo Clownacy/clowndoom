@@ -477,158 +477,124 @@ extern colourindex_t*          cachedlight[MAXIMUM_SCREENHEIGHT];
 extern colourindex_t**          planezlight;
 extern fixed_t                 planeheight;
 
-/* Draws the actual span. */
-void R_DrawSpan (void)
-{
-	/* Vertical span drawing, as described in Rum & Raisin Doom's documentation. */
-	/* https://github.com/GooberMan/rum-and-raisin-doom/wiki/Rendering-Visplanes-by-Column */
-	fixed_t             nextxfrac,xfrac;
-	fixed_t             nextyfrac,yfrac;
-	fixed_t             xstep,ystep;
-	colourindex_t*      dest;
-	int                 spot;
-	int                 x,y;
-	int                 distance;
-	const int spacing = 32;
+/* Behold - Templated C. */
+/* Absolutely disgusting. */
 
-	unsigned char*          source = ds_source;
+#define GET_UV(XFRAC, YFRAC, Y) \
+	do \
+	{ \
+		const int distance = cacheddistance[Y]; \
+		XFRAC = viewx + FixedMul(columncos[x], distance); \
+		YFRAC = -viewy - FixedMul(columnsin[x], distance); \
+	} while (0)
 
-#ifdef RANGECHECK
-	if (ds_x1<0
-		|| ds_x2>viewwidth)
-	{
-		I_Error ("R_MapPlane: %i to %i",ds_x1,ds_x2);
-	}
-#endif
+#define DO_PIXEL \
+	do \
+	{ \
+		/* Current texture index in u,v. */ \
+		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
+		/* Lookup pixel from flat texture tile, */ \
+		/*  re-index using light/colormap. */ \
+		*dest++ = (*light++)[source[spot]]; \
+		/* Next step in u,v. */ \
+		xfrac += xstep; \
+		yfrac += ystep; \
+	} while (0)
 
-	/* Do a prepass where we compute the heights and, more importantly, the lighting. */
-	for (y = ds_pl->miny; y <= ds_pl->maxy; ++y)
-	{
-		if (planeheight != cachedheight[y])
-		{
-			cachedheight[y] = planeheight;
-			distance = cacheddistance[y] = FixedMul (planeheight, yslope[y]);
-		}
-		else
-		{
-			distance = cacheddistance[y];
-		}
+#define DO_PIXEL_RUN(END_Y, COUNT) \
+	do \
+	{ \
+		int i; \
+		const int count = (COUNT); \
+\
+		GET_UV(nextxfrac, nextyfrac, END_Y); \
+\
+		xstep = (nextxfrac - xfrac) / count; \
+		ystep = (nextyfrac - yfrac) / count; \
+\
+		for (i = 0; i < count; ++i) \
+			DO_PIXEL; \
+	} while (0)
 
-		if (fixedcolormap != NULL)
-		{
-			cachedlight[y] = fixedcolormap;
-		}
-		else
-		{
-			int index = distance / LIGHTZSHIFT;
-
-			if (index >= MAXLIGHTZ )
-				index = MAXLIGHTZ-1;
-
-			cachedlight[y] = planezlight[index];
-		}
-	}
-
-	for (x=ds_x1 ; x<= ds_x2; x++)
-	{
-		colourindex_t** light;
-
-		const int y1 = ds_pl->top[x];
-		const int y2 = ds_pl->bottom[x];
-
-		/* Reject sentinel nodes. */
-		if (y2<y1)
-			continue;
-
-		dest = ylookup[y1] + columnofs[x];
-		light = &cachedlight[y1];
-
-	#define GET_UV(XFRAC, YFRAC, Y) \
-		do \
+#define MAKE_DRAW_SPAN_FUNCTION(UNROLL_COUNT) \
+/* Draws the actual span. */ \
+void R_DrawSpan##UNROLL_COUNT (void) \
+{ \
+	/* Vertical span drawing, as described in Rum & Raisin Doom's documentation. */ \
+	/* https://github.com/GooberMan/rum-and-raisin-doom/wiki/Rendering-Visplanes-by-Column */ \
+	fixed_t             nextxfrac,xfrac; \
+	fixed_t             nextyfrac,yfrac; \
+	fixed_t             xstep,ystep; \
+	colourindex_t*      dest; \
+	int                 spot; \
+	int                 x,y; \
+	int                 distance; \
+ \
+	unsigned char*          source = ds_source; \
+ \
+	/* Do a prepass where we compute the heights and, more importantly, the lighting. */ \
+	for (y = ds_pl->miny; y <= ds_pl->maxy; ++y) \
+	{ \
+		if (planeheight != cachedheight[y]) \
 		{ \
-			const int distance = cacheddistance[Y]; \
-			XFRAC = viewx + FixedMul(columncos[x], distance); \
-			YFRAC = -viewy - FixedMul(columnsin[x], distance); \
-		} while (0)
-
-		GET_UV(xfrac, yfrac, y1);
-
-		for (y = y1; y <= y2 - spacing; y += spacing)
-		{
-			GET_UV(nextxfrac, nextyfrac, y + spacing);
-
-			xstep = (nextxfrac - xfrac) / spacing;
-			ystep = (nextyfrac - yfrac) / spacing;
-
-		#define DO_PIXEL \
-			do \
-			{ \
-				/* Current texture index in u,v. */ \
-				spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
-				/* Lookup pixel from flat texture tile, */ \
-				/*  re-index using light/colormap. */ \
-				*dest++ = (*light++)[source[spot]]; \
-				/* Next step in u,v. */ \
-				xfrac += xstep; \
-				yfrac += ystep; \
-			} while (0) 
-
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-			DO_PIXEL;
-
-			xfrac = nextxfrac;
-			yfrac = nextyfrac;
-		}
-
-		{
-			int remaining = y2 - y + 1;
-
-			if (remaining <= 0)
-				continue;
-
-			GET_UV(nextxfrac, nextyfrac, y2);
-
-			xstep = (nextxfrac - xfrac) / remaining;
-			ystep = (nextyfrac - yfrac) / remaining;
-
-			while (remaining-- != 0)
-				DO_PIXEL;
-		}
-	}
+			cachedheight[y] = planeheight; \
+			distance = cacheddistance[y] = FixedMul (planeheight, yslope[y]); \
+		} \
+		else \
+		{ \
+			distance = cacheddistance[y]; \
+		} \
+ \
+		if (fixedcolormap != NULL) \
+		{ \
+			cachedlight[y] = fixedcolormap; \
+		} \
+		else \
+		{ \
+			int index = distance / LIGHTZSHIFT; \
+ \
+			if (index >= MAXLIGHTZ ) \
+				index = MAXLIGHTZ-1; \
+ \
+			cachedlight[y] = planezlight[index]; \
+		} \
+	} \
+ \
+	for (x=ds_x1 ; x<= ds_x2; x++) \
+	{ \
+		colourindex_t** light; \
+ \
+		const int y1 = ds_pl->top[x]; \
+		const int y2 = ds_pl->bottom[x]; \
+ \
+		/* Reject sentinel nodes. */ \
+		if (y2<y1) \
+			continue; \
+ \
+		dest = ylookup[y1] + columnofs[x]; \
+		light = &cachedlight[y1]; \
+ \
+		/* Initialise UV coordinates. */ \
+		GET_UV(xfrac, yfrac, y1); \
+ \
+		/* Process in batches of [UNROLL_COUNT]; we are hoping that the compiler will emit an optimised, unrolled loop. */ \
+		for (y = y1; y <= y2 - UNROLL_COUNT; y += UNROLL_COUNT) \
+		{ \
+			DO_PIXEL_RUN(y + UNROLL_COUNT, UNROLL_COUNT); \
+ \
+			xfrac = nextxfrac; \
+			yfrac = nextyfrac; \
+		} \
+ \
+		/* Clean-up the remaining pixels which do not fit within a batch. */ \
+		DO_PIXEL_RUN(y2, y2 - y + 1); \
+	} \
 }
 
-
+MAKE_DRAW_SPAN_FUNCTION(4)
+MAKE_DRAW_SPAN_FUNCTION(8)
+MAKE_DRAW_SPAN_FUNCTION(16)
+MAKE_DRAW_SPAN_FUNCTION(32)
 
 /* Again.. */
 void R_DrawSpanLow (void)
