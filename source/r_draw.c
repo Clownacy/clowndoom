@@ -532,6 +532,7 @@ void R_DrawSpan (void)
 			continue;
 
 		dest = ylookup[y1] + columnofs[x];
+		colourindex_t** light = &cachedlight[y1];
 
 		int distance = cacheddistance[y1];
 		xfrac = viewx + FixedMul(columncos[x], distance);
@@ -552,7 +553,7 @@ void R_DrawSpan (void)
 			spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
 			/* Lookup pixel from flat texture tile, */ \
 			/*  re-index using light/colormap. */ \
-			*dest++ = cachedlight[y][source[spot]]; \
+			*dest++ = (*light++)[source[spot]]; \
 			/* Next step in u,v. */ \
 			xfrac += xstep; \
 			yfrac += ystep;
