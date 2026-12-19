@@ -481,8 +481,8 @@ extern fixed_t                 planeheight;
 /* Draws the actual span. */
 void R_DrawSpan (void)
 {
-	fixed_t             xfrac,previousxfrac;
-	fixed_t             yfrac,previousyfrac;
+	fixed_t             nextxfrac,xfrac;
+	fixed_t             nextyfrac,yfrac;
 	fixed_t             xstep,ystep;
 	colourindex_t*      dest;
 	int                 spot;
@@ -545,24 +545,21 @@ void R_DrawSpan (void)
 			}
 			int distance = cacheddistance[y+spacing];
 
-			previousxfrac = xfrac;
-			previousyfrac = yfrac;
+			nextxfrac = viewx + FixedMul(columncos[x], distance);
+			nextyfrac = -viewy - FixedMul(columnsin[x], distance);
 
-			xfrac = viewx + FixedMul(columncos[x], distance);
-			yfrac = -viewy - FixedMul(columnsin[x], distance);
-
-			xstep = (xfrac - previousxfrac) / spacing;
-			ystep = (yfrac - previousyfrac) / spacing;
+			xstep = (nextxfrac - xfrac) / spacing;
+			ystep = (nextyfrac - yfrac) / spacing;
 
 		#define DO_PIXEL \
 			/* Current texture index in u,v. */ \
-			spot = ((previousyfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((previousxfrac>>16)&SPAN_DIMENSION_MASK); \
+			spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
 			/* Lookup pixel from flat texture tile, */ \
 			/*  re-index using light/colormap. */ \
 			*dest++ = colormap[source[spot]]; \
 			/* Next step in u,v. */ \
-			previousxfrac += xstep; \
-			previousyfrac += ystep;
+			xfrac += xstep; \
+			yfrac += ystep;
 
 			DO_PIXEL;
 			DO_PIXEL;
@@ -598,6 +595,8 @@ void R_DrawSpan (void)
 			DO_PIXEL;
 			DO_PIXEL;
 
+			xfrac = nextxfrac;
+			yfrac = nextyfrac;
 		}
 
 		{
@@ -605,6 +604,19 @@ void R_DrawSpan (void)
 
 			if (remaining <= 0)
 				continue;
+
+			if (planeheight != cachedheight[y2])
+			{
+				cachedheight[y2] = planeheight;
+				cacheddistance[y2] = FixedMul (planeheight, yslope[y2]);
+			}
+			int distance = cacheddistance[y2];
+
+			nextxfrac = viewx + FixedMul(columncos[x], distance);
+			nextyfrac = -viewy - FixedMul(columnsin[x], distance);
+
+			xstep = (nextxfrac - xfrac) / remaining;
+			ystep = (nextyfrac - yfrac) / remaining;
 
 			while (remaining-- != 0)
 			{
