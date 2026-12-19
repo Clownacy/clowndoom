@@ -64,8 +64,6 @@ extern int              ds_x1;
 extern int              ds_x2;
 extern visplane_t*      ds_pl;
 
-extern colourindex_t*   ds_colormap;
-
 /* start of a 64*64 tile image */
 extern unsigned char*            ds_source;
 

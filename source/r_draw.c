@@ -459,8 +459,6 @@ int                     ds_x1;
 int                     ds_x2;
 visplane_t*             ds_pl;
 
-colourindex_t*          ds_colormap;
-
 /* start of a 64*64 tile image */
 unsigned char*          ds_source;
 
@@ -492,14 +490,13 @@ void R_DrawSpan (void)
 	int                 x,y;
 	const int spacing = 32;
 
-	colourindex_t*          colormap = ds_colormap;
 	unsigned char*          source = ds_source;
 
 #ifdef RANGECHECK
-	if (x1<0
-		|| x2>=viewwidth)
+	if (ds_x1<0
+		|| ds_x2>viewwidth)
 	{
-		I_Error ("R_MapPlane: %i to %i",x1,x2);
+		I_Error ("R_MapPlane: %i to %i",ds_x1,ds_x2);
 	}
 #endif
 

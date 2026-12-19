@@ -132,9 +132,6 @@ void I_Error (const char *error, ...)
 	if (demorecording)
 		G_CheckDemoStatus();
 
-	D_QuitNetGame ();
-	I_ShutdownGraphics();
-
 	I_Quit(-1);
 }
 
