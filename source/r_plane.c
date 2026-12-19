@@ -78,54 +78,6 @@ void R_InitPlanes (void)
 }
 
 
-/* R_MapPlane */
-/* Uses global vars: */
-/*  planeheight */
-/*  ds_source */
-/*  viewx */
-/*  viewy */
-/* BASIC PRIMITIVE */
-void
-R_MapPlane
-( int           x,
-  int           y1,
-  int           y2 )
-{
-	unsigned    index;
-	int         y;
-
-	/* Reject sentinel nodes. */
-	if (y2<y1)
-		return;
-
-#ifdef RANGECHECK
-	if (x<0
-		|| x>=viewwidth
-		|| y1<0
-		|| (unsigned)y2>(unsigned)viewheight)
-	{
-		I_Error ("R_MapPlane: %i to %i at %i",y1,y2,x);
-	}
-#endif
-
-	for (y = y1; y <= y2; ++y)
-	{
-		if (planeheight != cachedheight[y])
-		{
-			cachedheight[y] = planeheight;
-			cacheddistance[y] = FixedMul (planeheight, yslope[y]);
-		}
-	}
-
-	ds_x = x;
-	ds_y1 = y1;
-	ds_y2 = y2;
-
-	/* high or low detail */
-	R_DrawSpan ();
-}
-
-
 /* R_ClearPlanes */
 /* At begining of frame. */
 void R_ClearPlanes (void)
@@ -343,8 +295,12 @@ void R_DrawPlanes (void)
 
 		stop = pl->maxx + 1;
 
-		for (x=pl->minx ; x<= stop ; x++)
-			R_MapPlane(x, pl->top[x], pl->bottom[x]);
+		ds_x1 = pl->minx;
+		ds_x2 = stop;
+		ds_pl = pl;
+
+		/* high or low detail */
+		R_DrawSpan ();
 
 		Z_ChangeTag (ds_source, PU_CACHE);
 	}

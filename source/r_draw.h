@@ -60,9 +60,9 @@ R_VideoErase
   int           w,
   int           h );
 
-extern int              ds_x;
-extern int              ds_y1;
-extern int              ds_y2;
+extern int              ds_x1;
+extern int              ds_x2;
+extern visplane_t*      ds_pl;
 
 extern colourindex_t*   ds_colormap;
 

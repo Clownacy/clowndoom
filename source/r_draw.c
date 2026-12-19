@@ -455,9 +455,9 @@ void R_InitTranslationTables (void)
 /*  the texture at an angle in all but a few cases. */
 /* In consequence, flats are not stored by column (like walls), */
 /*  and the inner loop has to step in texture space u and v. */
-int                     ds_x;
-int                     ds_y1;
-int                     ds_y2;
+int                     ds_x1;
+int                     ds_x2;
+visplane_t*             ds_pl;
 
 colourindex_t*          ds_colormap;
 
@@ -471,117 +471,149 @@ unsigned char*          ds_source;
 #define SPAN_DIMENSION (1 << SPAN_DIMENSION_SHIFT)
 #define SPAN_DIMENSION_MASK (SPAN_DIMENSION - 1)
 
+extern fixed_t                 cachedheight[MAXIMUM_SCREENHEIGHT];
 extern fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
 extern colourindex_t**          planezlight;
+extern fixed_t                 planeheight;
 
 /* Draws the actual span. */
 void R_DrawSpan (void)
 {
-	fixed_t             previousxfrac;
-	fixed_t             previousyfrac;
+	fixed_t             xfrac,previousxfrac;
+	fixed_t             yfrac,previousyfrac;
+	fixed_t             xstep,ystep;
 	colourindex_t*      dest;
 	int                 spot;
-	int                 y;
-	const int spacing = 16;
+	int                 x,y;
+	const int spacing = 32;
 
-	angle_t angle = (viewangle + xtoviewangle[ds_x])>>ANGLETOFINESHIFT;
+	colourindex_t*          colormap = ds_colormap;
+	unsigned char*          source = ds_source;
 
+#ifdef RANGECHECK
+	if (x1<0
+		|| x2>=viewwidth)
 	{
-		int distance = cacheddistance[ds_y1];
-		int length = FixedMul (distance,distscale[ds_x]);
-		previousxfrac = viewx + FixedMul(finecosine[angle], length);
-		previousyfrac = -viewy - FixedMul(finesine[angle], length);
+		I_Error ("R_MapPlane: %i to %i",x1,x2);
 	}
+#endif
 
-	dest = ylookup[ds_y1] + columnofs[ds_x];
-
-	for (y = ds_y1; y < ds_y2 - spacing; y += spacing)
+	for (x=ds_x1 ; x<= ds_x2; x++)
 	{
-		int distance = cacheddistance[y+spacing];
-		int length = FixedMul (distance,distscale[ds_x]);
-		fixed_t xfrac = viewx + FixedMul(finecosine[angle], length);
-		fixed_t yfrac = -viewy - FixedMul(finesine[angle], length);
+		int y1 = ds_pl->top[x];
+		int y2 = ds_pl->bottom[x];
 
-		fixed_t xstep = (xfrac - previousxfrac) / spacing;
-		fixed_t ystep = (yfrac - previousyfrac) / spacing;
+		/* Reject sentinel nodes. */
+		if (y2<y1)
+			continue;
 
-		previousxfrac = xfrac;
-		previousyfrac = yfrac;
+		angle_t angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
 
-		if (fixedcolormap)
-			ds_colormap = fixedcolormap;
-		else
 		{
-			int index = distance / LIGHTZSHIFT;
 
-			if (index >= MAXLIGHTZ )
-				index = MAXLIGHTZ-1;
+			if (planeheight != cachedheight[y1])
+			{
+				cachedheight[y1] = planeheight;
+				cacheddistance[y1] = FixedMul (planeheight, yslope[y1]);
+			}
 
-			ds_colormap = planezlight[index];
+			int distance = cacheddistance[y1];
+			int length = FixedMul (distance,distscale[x]);
+			xfrac = viewx + FixedMul(finecosine[angle], length);
+			yfrac = -viewy - FixedMul(finesine[angle], length);
+
+			if (fixedcolormap)
+				colormap = fixedcolormap;
+			else
+			{
+				int index = distance / LIGHTZSHIFT;
+
+				if (index >= MAXLIGHTZ )
+					index = MAXLIGHTZ-1;
+
+				colormap = planezlight[index];
+			}
 		}
 
-	#define DO_PIXEL \
-		/* Current texture index in u,v. */ \
-		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
-		/* Lookup pixel from flat texture tile, */ \
-		/*  re-index using light/colormap. */ \
-		*dest++ = ds_colormap[ds_source[spot]]; \
-		/* Next step in u,v. */ \
-		xfrac += xstep; \
-		yfrac += ystep;
+		dest = ylookup[y1] + columnofs[x];
 
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-		DO_PIXEL;
-	}
-
-	{
-		int remaining = ds_y2-y;
-
-		if (remaining <= 0)
-			return;
-
-		int distance = cacheddistance[y+remaining-1];
-		int length = FixedMul (distance,distscale[ds_x]);
-		fixed_t xfrac = viewx + FixedMul(finecosine[angle], length);
-		fixed_t yfrac = -viewy - FixedMul(finesine[angle], length);
-
-		fixed_t xstep = (xfrac - previousxfrac) / remaining;
-		fixed_t ystep = (yfrac - previousyfrac) / remaining;
-
-		previousxfrac = xfrac;
-		previousyfrac = yfrac;
-
-		if (fixedcolormap)
-			ds_colormap = fixedcolormap;
-		else
+		for (y = y1; y < y2 - spacing; y += spacing)
 		{
-			int index = distance / LIGHTZSHIFT;
+			if (planeheight != cachedheight[y+spacing])
+			{
+				cachedheight[y+spacing] = planeheight;
+				cacheddistance[y+spacing] = FixedMul (planeheight, yslope[y+spacing]);
+			}
+			int distance = cacheddistance[y+spacing];
+			int length = FixedMul (distance,distscale[x]);
 
-			if (index >= MAXLIGHTZ )
-				index = MAXLIGHTZ-1;
+			previousxfrac = xfrac;
+			previousyfrac = yfrac;
 
-			ds_colormap = planezlight[index];
-		}
+			xfrac = viewx + FixedMul(finecosine[angle], length);
+			yfrac = -viewy - FixedMul(finesine[angle], length);
 
-		++remaining;
+			xstep = (xfrac - previousxfrac) / spacing;
+			ystep = (yfrac - previousyfrac) / spacing;
 
-		while (remaining-- != 0)
-		{
+		#define DO_PIXEL \
+			/* Current texture index in u,v. */ \
+			spot = ((previousyfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((previousxfrac>>16)&SPAN_DIMENSION_MASK); \
+			/* Lookup pixel from flat texture tile, */ \
+			/*  re-index using light/colormap. */ \
+			*dest++ = colormap[source[spot]]; \
+			/* Next step in u,v. */ \
+			previousxfrac += xstep; \
+			previousyfrac += ystep;
+
 			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+			DO_PIXEL;
+
+		}
+
+		{
+			int remaining = y2-y;
+
+			if (remaining <= 0)
+				continue;
+
+			++remaining;
+
+			while (remaining-- != 0)
+			{
+				DO_PIXEL;
+			}
 		}
 	}
 }
