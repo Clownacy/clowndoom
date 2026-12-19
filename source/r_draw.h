@@ -66,11 +66,6 @@ extern int              ds_y2;
 
 extern colourindex_t*   ds_colormap;
 
-extern fixed_t          ds_xfrac;
-extern fixed_t          ds_yfrac;
-extern fixed_t          ds_xstep;
-extern fixed_t          ds_ystep;
-
 /* start of a 64*64 tile image */
 extern unsigned char*            ds_source;
 

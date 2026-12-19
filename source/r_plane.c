@@ -33,12 +33,6 @@
 #include "r_local.h"
 #include "r_sky.h"
 
-/* Replaces a division with a fixed-point multiplication to improve performance. */
-/* This is disabled because it causes flats to 'wobble' at high resolutions as the camera is turned. */
-#ifdef LOW_END
-#define FAST_BASE_SCALE
-#endif
-
 
 planefunction_t         floorfunc;
 planefunction_t         ceilingfunc;
@@ -70,18 +64,9 @@ fixed_t                 planeheight;
 
 fixed_t                 yslope[MAXIMUM_SCREENHEIGHT];
 fixed_t                 distscale[MAXIMUM_SCREENWIDTH];
-#ifdef FAST_BASE_SCALE
-fixed_t                 basexscale;
-fixed_t                 baseyscale;
-#else
-long                    basexscale;
-long                    baseyscale;
-#endif
 
 fixed_t                 cachedheight[MAXIMUM_SCREENHEIGHT];
 fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
-fixed_t                 cachedxstep[MAXIMUM_SCREENHEIGHT];
-fixed_t                 cachedystep[MAXIMUM_SCREENHEIGHT];
 
 
 
@@ -97,8 +82,6 @@ void R_InitPlanes (void)
 /* Uses global vars: */
 /*  planeheight */
 /*  ds_source */
-/*  basexscale */
-/*  baseyscale */
 /*  viewx */
 /*  viewy */
 /* BASIC PRIMITIVE */
@@ -108,9 +91,6 @@ R_MapPlane
   int           y1,
   int           y2 )
 {
-	angle_t     angle;
-	fixed_t     distance;
-	fixed_t     length;
 	unsigned    index;
 	int         y;
 
@@ -128,51 +108,21 @@ R_MapPlane
 	}
 #endif
 
-	for (y = y1; y <= y2; ++y)
+	for (y = y1; y < y2; ++y)
 	{
 		if (planeheight != cachedheight[y])
 		{
 			cachedheight[y] = planeheight;
-			distance = cacheddistance[y] = FixedMul (planeheight, yslope[y]);
-#ifdef FAST_BASE_SCALE
-			ds_xstep = cachedxstep[y] = FixedMul (distance,basexscale);
-			ds_ystep = cachedystep[y] = FixedMul (distance,baseyscale);
-#else
-			ds_xstep = cachedxstep[y] = distance / basexscale;
-			ds_ystep = cachedystep[y] = distance / baseyscale;
-#endif
+			cacheddistance[y] = FixedMul (planeheight, yslope[y]);
 		}
-		else
-		{
-			distance = cacheddistance[y];
-			ds_xstep = cachedxstep[y];
-			ds_ystep = cachedystep[y];
-		}
-
-		length = FixedMul (distance,distscale[x]);
-		angle = (viewangle + xtoviewangle[x])>>ANGLETOFINESHIFT;
-		ds_xfrac = viewx + FixedMul(finecosine[angle], length);
-		ds_yfrac = -viewy - FixedMul(finesine[angle], length);
-
-		if (fixedcolormap)
-			ds_colormap = fixedcolormap;
-		else
-		{
-			index = distance / LIGHTZSHIFT;
-
-			if (index >= MAXLIGHTZ )
-				index = MAXLIGHTZ-1;
-
-			ds_colormap = planezlight[index];
-		}
-
-		ds_x = x;
-		ds_y1 = y;
-		ds_y2 = y+1;
-
-		/* high or low detail */
-		spanfunc ();
 	}
+
+	ds_x = x;
+	ds_y1 = y1;
+	ds_y2 = y2;
+
+	/* high or low detail */
+	R_DrawSpan ();
 }
 
 
@@ -181,7 +131,6 @@ R_MapPlane
 void R_ClearPlanes (void)
 {
 	int         i;
-	angle_t     angle;
 
 	/* opening / clipping determination */
 	for (i=0 ; i<viewwidth ; i++)
@@ -195,20 +144,6 @@ void R_ClearPlanes (void)
 
 	/* texture calculation */
 	memset (cachedheight, 0, sizeof(cachedheight));
-
-	/* left to right mapping */
-	angle = (viewangle-ANG90)>>ANGLETOFINESHIFT;
-
-	/* scale will be unit scale at SCREENWIDTH/2 distance */
-#ifdef FAST_BASE_SCALE
-	basexscale = -FixedDiv (finesine[angle], centerxfrac));
-	baseyscale = FixedDiv (finecosine[angle], centerxfrac);
-#else
-	basexscale = -FixedDiv (centerx, finesine[angle]);
-	baseyscale = FixedDiv (centerx, finecosine[angle]);
-#endif
-	basexscale = HORIZONTAL_FOV_CORRECTION(basexscale);
-	baseyscale = HORIZONTAL_FOV_CORRECTION(baseyscale);
 }
 
 

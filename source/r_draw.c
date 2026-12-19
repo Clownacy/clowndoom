@@ -461,11 +461,6 @@ int                     ds_y2;
 
 colourindex_t*          ds_colormap;
 
-fixed_t                 ds_xfrac;
-fixed_t                 ds_yfrac;
-fixed_t                 ds_xstep;
-fixed_t                 ds_ystep;
-
 /* start of a 64*64 tile image */
 unsigned char*          ds_source;
 
@@ -476,50 +471,72 @@ unsigned char*          ds_source;
 #define SPAN_DIMENSION (1 << SPAN_DIMENSION_SHIFT)
 #define SPAN_DIMENSION_MASK (SPAN_DIMENSION - 1)
 
+extern fixed_t                 cacheddistance[MAXIMUM_SCREENHEIGHT];
+extern colourindex_t**          planezlight;
+
 /* Draws the actual span. */
 void R_DrawSpan (void)
 {
-	fixed_t             xfrac;
-	fixed_t             yfrac;
+	fixed_t             previousxfrac;
+	fixed_t             previousyfrac;
 	colourindex_t*      dest;
-	int                 count;
 	int                 spot;
+	int                 y;
+	const int spacing = 16;
 
-#ifdef RANGECHECK
-	if (ds_x<0
-		|| ds_x>=SCREENWIDTH
-		|| ds_y2<ds_y1
-		|| ds_y1<0
-		|| ds_y2>SCREENHEIGHT)
+	angle_t angle = (viewangle + xtoviewangle[ds_x])>>ANGLETOFINESHIFT;
+
 	{
-		I_Error( "R_DrawSpan: %i to %i at %i",
-				 ds_y1,ds_y2,ds_x);
+		int distance = cacheddistance[ds_y1];
+		int length = FixedMul (distance,distscale[ds_x]);
+		previousxfrac = viewx + FixedMul(finecosine[angle], length);
+		previousyfrac = -viewy - FixedMul(finesine[angle], length);
 	}
-/*      dscount++; */
-#endif
-
-	xfrac = ds_xfrac;
-	yfrac = ds_yfrac;
 
 	dest = ylookup[ds_y1] + columnofs[ds_x];
 
-	/* We do not check for zero spans here? */
-	count = ds_y2 - ds_y1;
-
-	do
+	for (y = ds_y1; y < ds_y2; y += spacing)
 	{
-		/* Current texture index in u,v. */
-		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK);
+		int batch_size = CC_MIN(spacing,ds_y2-y);
 
-		/* Lookup pixel from flat texture tile, */
-		/*  re-index using light/colormap. */
-		*dest++ = ds_colormap[ds_source[spot]];
+		int distance = cacheddistance[y+batch_size];
+		int length = FixedMul (distance,distscale[ds_x]);
+		fixed_t xfrac = viewx + FixedMul(finecosine[angle], length);
+		fixed_t yfrac = -viewy - FixedMul(finesine[angle], length);
 
-		/* Next step in u,v. */
-		xfrac += ds_xstep;
-		yfrac += ds_ystep;
+		fixed_t xstep = (xfrac - previousxfrac) / batch_size;
+		fixed_t ystep = (yfrac - previousyfrac) / batch_size;
 
-	} while (count--);
+		previousxfrac = xfrac;
+		previousyfrac = yfrac;
+
+		if (fixedcolormap)
+			ds_colormap = fixedcolormap;
+		else
+		{
+			int index = distance / LIGHTZSHIFT;
+
+			if (index >= MAXLIGHTZ )
+				index = MAXLIGHTZ-1;
+
+			ds_colormap = planezlight[index];
+		}
+
+		do
+		{
+			/* Current texture index in u,v. */
+			spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK);
+
+			/* Lookup pixel from flat texture tile, */
+			/*  re-index using light/colormap. */
+			*dest++ = ds_colormap[ds_source[spot]];
+
+			/* Next step in u,v. */
+			xfrac += xstep;
+			yfrac += ystep;
+
+		} while (batch_size--);
+	}
 }
 
 
@@ -527,6 +544,7 @@ void R_DrawSpan (void)
 /* Again.. */
 void R_DrawSpanLow (void)
 {
+#if 0
 	fixed_t             xfrac;
 	fixed_t             yfrac;
 	colourindex_t*      dest;
@@ -568,6 +586,7 @@ void R_DrawSpanLow (void)
 		yfrac += ds_ystep;
 
 	} while (count--);
+#endif
 }
 
 
