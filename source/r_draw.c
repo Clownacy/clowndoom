@@ -495,17 +495,15 @@ void R_DrawSpan (void)
 
 	dest = ylookup[ds_y1] + columnofs[ds_x];
 
-	for (y = ds_y1; y < ds_y2; y += spacing)
+	for (y = ds_y1; y < ds_y2 - spacing; y += spacing)
 	{
-		int batch_size = CC_MIN(spacing,ds_y2-y);
-
-		int distance = cacheddistance[y+batch_size];
+		int distance = cacheddistance[y+spacing];
 		int length = FixedMul (distance,distscale[ds_x]);
 		fixed_t xfrac = viewx + FixedMul(finecosine[angle], length);
 		fixed_t yfrac = -viewy - FixedMul(finesine[angle], length);
 
-		fixed_t xstep = (xfrac - previousxfrac) / batch_size;
-		fixed_t ystep = (yfrac - previousyfrac) / batch_size;
+		fixed_t xstep = (xfrac - previousxfrac) / spacing;
+		fixed_t ystep = (yfrac - previousyfrac) / spacing;
 
 		previousxfrac = xfrac;
 		previousyfrac = yfrac;
@@ -522,20 +520,69 @@ void R_DrawSpan (void)
 			ds_colormap = planezlight[index];
 		}
 
-		do
+	#define DO_PIXEL \
+		/* Current texture index in u,v. */ \
+		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
+		/* Lookup pixel from flat texture tile, */ \
+		/*  re-index using light/colormap. */ \
+		*dest++ = ds_colormap[ds_source[spot]]; \
+		/* Next step in u,v. */ \
+		xfrac += xstep; \
+		yfrac += ystep;
+
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+		DO_PIXEL;
+	}
+
+	{
+		int remaining = ds_y2-y;
+
+		if (remaining <= 0)
+			return;
+
+		int distance = cacheddistance[y+remaining-1];
+		int length = FixedMul (distance,distscale[ds_x]);
+		fixed_t xfrac = viewx + FixedMul(finecosine[angle], length);
+		fixed_t yfrac = -viewy - FixedMul(finesine[angle], length);
+
+		fixed_t xstep = (xfrac - previousxfrac) / remaining;
+		fixed_t ystep = (yfrac - previousyfrac) / remaining;
+
+		previousxfrac = xfrac;
+		previousyfrac = yfrac;
+
+		if (fixedcolormap)
+			ds_colormap = fixedcolormap;
+		else
 		{
-			/* Current texture index in u,v. */
-			spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK);
+			int index = distance / LIGHTZSHIFT;
 
-			/* Lookup pixel from flat texture tile, */
-			/*  re-index using light/colormap. */
-			*dest++ = ds_colormap[ds_source[spot]];
+			if (index >= MAXLIGHTZ )
+				index = MAXLIGHTZ-1;
 
-			/* Next step in u,v. */
-			xfrac += xstep;
-			yfrac += ystep;
+			ds_colormap = planezlight[index];
+		}
 
-		} while (batch_size--);
+		++remaining;
+
+		while (remaining-- != 0)
+		{
+			DO_PIXEL;
+		}
 	}
 }
 

@@ -108,7 +108,7 @@ R_MapPlane
 	}
 #endif
 
-	for (y = y1; y < y2; ++y)
+	for (y = y1; y <= y2; ++y)
 	{
 		if (planeheight != cachedheight[y])
 		{
