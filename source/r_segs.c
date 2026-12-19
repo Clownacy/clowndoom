@@ -259,6 +259,19 @@ void R_RenderMaskedSegRange(drawseg_t *ds, int x1, int x2)
 
 }
 
+static void R_SetPlaneTopAndBottom(visplane_t* const pl, int x, int top, int bottom)
+{
+	if (top <= bottom)
+	{
+		pl->top[x] = top;
+		pl->bottom[x] = bottom;
+		if (pl->miny > top)
+			pl->miny = top;
+		if (pl->maxy < bottom)
+			pl->maxy = bottom;
+	}
+}
+
 /* R_RenderSegLoop */
 /* Draws zero, one, or two textures (and possibly a masked */
 /*  texture) for walls. */
@@ -295,11 +308,7 @@ void R_RenderSegLoop (void)
 			if (bottom >= floorclip[rw_x])
 				bottom = floorclip[rw_x] - 1;
 
-			if (top <= bottom)
-			{
-				ceilingplane->top[rw_x] = top;
-				ceilingplane->bottom[rw_x] = bottom;
-			}
+			R_SetPlaneTopAndBottom(ceilingplane, rw_x, top, bottom);
 		}
 
 		yh = bottomfrac>>heightbits;
@@ -313,11 +322,7 @@ void R_RenderSegLoop (void)
 			bottom = floorclip[rw_x] - 1;
 			if (top <= ceilingclip[rw_x])
 				top = ceilingclip[rw_x] + 1;
-			if (top <= bottom)
-			{
-				floorplane->top[rw_x] = top;
-				floorplane->bottom[rw_x] = bottom;
-			}
+			R_SetPlaneTopAndBottom(floorplane, rw_x, top, bottom);
 		}
 
 		/* texturecolumn and lighting are independent of wall tiers */

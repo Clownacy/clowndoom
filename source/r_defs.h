@@ -428,6 +428,8 @@ typedef struct
   int     lightlevel;
   int     minx;
   int     maxx;
+  int     miny;
+  int     maxy;
 
   /* leave pads for [minx-1]/[maxx+1] */
 

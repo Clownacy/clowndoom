@@ -144,6 +144,8 @@ R_FindPlane
 	check->lightlevel = lightlevel;
 	check->minx = SCREENWIDTH;
 	check->maxx = -1;
+	check->miny = SCREENHEIGHT;
+	check->maxy = -1;
 
 	for (i = 0; i < CC_COUNT_OF(check->top); ++i)
 		check->top[i] = INT_MAX;
@@ -212,6 +214,8 @@ R_CheckPlane
 	pl = lastvisplane++;
 	pl->minx = start;
 	pl->maxx = stop;
+	pl->miny = SCREENHEIGHT;
+	pl->maxy = -1;
 
 	for (i = 0; i < CC_COUNT_OF(pl->top); ++i)
 		pl->top[i] = INT_MAX;

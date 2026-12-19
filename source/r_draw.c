@@ -503,28 +503,8 @@ void R_DrawSpan (void)
 	}
 #endif
 
-	/* Compute the bounds of this span. */
-	/* TODO: This has GOT to be redundant... */
-	int miny = MAXIMUM_SCREENHEIGHT;
-	int maxy = 0;
-
-	for (x=ds_x1 ; x<= ds_x2; x++)
-	{
-		int y1 = ds_pl->top[x];
-		int y2 = ds_pl->bottom[x];
-
-		/* Reject sentinel nodes. */
-		if (y2<y1)
-			continue;
-
-		if (miny > y1)
-			miny = y1;
-		if (maxy < y2)
-			maxy = y2;
-	}
-
 	/* Do a prepass where we compute the heights and, more importantly, the lighting. */
-	for (y = miny; y <= maxy; ++y)
+	for (y = ds_pl->miny; y <= ds_pl->maxy; ++y)
 	{
 		if (planeheight != cachedheight[y])
 		{
