@@ -503,7 +503,7 @@ extern fixed_t                 planeheight;
 #define GET_UV(XFRAC, YFRAC, Y) \
 	do \
 	{ \
-		const int distance = cacheddistance[Y]; \
+		const fixed_t distance = cacheddistance[Y]; \
 		XFRAC = viewx + FixedMul(columncos[x], distance); \
 		YFRAC = -viewy - FixedMul(columnsin[x], distance); \
 	} while (0)
@@ -512,7 +512,7 @@ extern fixed_t                 planeheight;
 	do \
 	{ \
 		/* Current texture index in u,v. */ \
-		spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
+		int spot = ((yfrac>>(16-SPAN_DIMENSION_SHIFT))&(SPAN_DIMENSION_MASK*SPAN_DIMENSION)) + ((xfrac>>16)&SPAN_DIMENSION_MASK); \
 		/* Lookup pixel from flat texture tile, */ \
 		/*  re-index using light/colormap. */ \
 		WRITE_DEST((*light++)[source[spot]]); \
@@ -545,16 +545,16 @@ void NAME (void) \
 	fixed_t             nextxfrac,xfrac; \
 	fixed_t             nextyfrac,yfrac; \
 	fixed_t             xstep,ystep; \
-	DECLARE_DEST; \
-	int                 spot; \
 	int                 x,y; \
-	int                 distance; \
+	DECLARE_DEST; \
  \
 	unsigned char*          source = ds_source; \
  \
 	/* Do a prepass where we compute the heights and, more importantly, the lighting. */ \
 	for (y = ds_pl->miny; y <= ds_pl->maxy; ++y) \
 	{ \
+		fixed_t distance; \
+ \
 		if (planeheight != cachedheight[y]) \
 		{ \
 			cachedheight[y] = planeheight; \
@@ -571,7 +571,7 @@ void NAME (void) \
 		} \
 		else \
 		{ \
-			int index = distance / LIGHTZSHIFT; \
+			unsigned int index = (unsigned int)distance / LIGHTZSHIFT; \
  \
 			if (index >= MAXLIGHTZ ) \
 				index = MAXLIGHTZ-1; \
@@ -582,7 +582,7 @@ void NAME (void) \
  \
 	for (x=ds_x1 ; x<= ds_x2; x++) \
 	{ \
-		colourindex_t** light; \
+		const colourindex_t* const* light; \
  \
 		const int y1 = ds_pl->top[x]; \
 		const int y2 = ds_pl->bottom[x]; \
@@ -592,7 +592,7 @@ void NAME (void) \
 			continue; \
  \
 		INITIALISE_DEST; \
-		light = &cachedlight[y1]; \
+		light = (const colourindex_t**)cachedlight + y1; \
  \
 		/* Initialise UV coordinates. */ \
 		GET_UV(xfrac, yfrac, y1); \
@@ -607,7 +607,10 @@ void NAME (void) \
 		} \
  \
 		/* Clean-up the remaining pixels which do not fit within a batch. */ \
-		DO_PIXEL_RUN(y2, y2 - y + 1, WRITE_DEST); \
+		if (y != y2) \
+			DO_PIXEL_RUN(y2, y2 - y, WRITE_DEST); \
+		/* y2 is inclusive, so handle the remaining pixel here. */ \
+		DO_PIXEL(WRITE_DEST); \
 	} \
 }
 
