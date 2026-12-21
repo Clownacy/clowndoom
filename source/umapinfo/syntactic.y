@@ -150,6 +150,7 @@ static cc_bool ParseMapName(Map *map, const char *string)
 
 void DestroyUMapInfo(UMapInfo* const umapinfo)
 {
+	/* It is official - I no longer enjoy programming in C. */
 	unsigned int episode_index;
 
 	for (episode_index = 0; episode_index < umapinfo->total_episode_metadata; ++episode_index)
