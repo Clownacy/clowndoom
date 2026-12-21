@@ -115,16 +115,12 @@ void I_EndRead(void)
 /* I_Error */
 extern cc_bool demorecording;
 
-void I_Error (const char *error, ...)
+void I_ErrorV (const char *error, va_list args)
 {
-	va_list     argptr;
-
 	/* Message first. */
-	va_start (argptr,error);
 	fputs ("Error: ", stderr);
-	vfprintf (stderr,error,argptr);
+	vfprintf (stderr, error, args);
 	fputc ('\n', stderr);
-	va_end (argptr);
 
 	fflush( stderr );
 
@@ -135,15 +131,28 @@ void I_Error (const char *error, ...)
 	I_Quit(-1);
 }
 
+void I_Error (const char *error, ...)
+{
+	va_list     argptr;
+
+	va_start (argptr,error);
+	I_ErrorV (error,argptr);
+	va_end (argptr);
+}
+
+void I_InfoV (const char *error, va_list args)
+{
+	vfprintf(stderr, error, args);
+	fflush(stderr);
+}
+
 void I_Info (const char *error, ...)
 {
 	va_list     argptr;
 
 	va_start (argptr,error);
-	vfprintf (stderr,error,argptr);
+	I_InfoV (error,argptr);
 	va_end (argptr);
-
-	fflush( stderr );
 }
 
 void I_Sleep(void)

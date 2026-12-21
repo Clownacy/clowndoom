@@ -21,6 +21,7 @@
 #ifndef __I_SYSTEM__
 #define __I_SYSTEM__
 
+#include <stdarg.h>
 #include <stddef.h>
 
 #include "d_ticcmd.h"
@@ -60,15 +61,16 @@ void I_Quit (int exit_code);
 
 void I_Tactile (int on, int off, int total);
 
-
 #if defined(__GNUC__) && defined(__GNUC_MINOR__) && (__GNUC__ > 3 || (__GNUC__ == 3 && __GNUC_MINOR__ >= 2))
 __attribute__((format(printf, 1, 2)))
 #endif
 void I_Error (const char *error, ...);
+void I_ErrorV(const char *error, va_list args);
 #if defined(__GNUC__) && defined(__GNUC_MINOR__) && (__GNUC__ > 3 || (__GNUC__ == 3 && __GNUC_MINOR__ >= 2))
 __attribute__((format(printf, 1, 2)))
 #endif
 void I_Info(const char *error, ...);
+void I_InfoV(const char *error, va_list args);
 
 
 void I_Sleep(void);

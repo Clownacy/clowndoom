@@ -25,6 +25,7 @@
 #include <stddef.h>
 
 #include "doomtype.h"
+#include "umapinfo/umapinfo.h"
 
 /* TYPES */
 
@@ -37,6 +38,8 @@ typedef struct
 	size_t      size;
 } lumpinfo_t;
 
+
+extern  UMapInfo        umapinfo;
 
 extern  void**          lumpcache;
 extern  lumpinfo_t*     lumpinfo;
