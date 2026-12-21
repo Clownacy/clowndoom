@@ -22,5 +22,5 @@ lexical.c lexical.h: lexical.l syntactic.h
 syntactic.c syntactic.h: syntactic.y
 	$(YACC) --output=syntactic.c --defines=syntactic.h $(YFLAGS) $<
 
-test: lexical.c main.c string.c syntactic.c
+test: lexical.c main.c string.c syntactic.c umapinfo.c
 	$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $^ -o $@ $(LIBS)

@@ -2,8 +2,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "syntactic.h"
-#include "lexical.h"
+#include "umapinfo.h"
+
+typedef struct FileBuffer
+{
+	char *buffer;
+	size_t size;
+} FileBuffer;
 
 void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, const UMapInfoState* const state, const char* const message, ...)
 {
@@ -19,65 +24,57 @@ void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, c
 	fputc('\n', stderr);
 }
 
-static cc_bool LoadFile(UMapInfo* const map_list, const char* const file_path)
+static cc_bool FileBuffer_Create(FileBuffer* const file_buffer, const char* const file_path)
 {
-	cc_bool success = cc_false;
 	FILE* const file = fopen(file_path, "r");
 
-	if (file == NULL)
+	if (file != NULL)
 	{
-		fprintf(stderr, "Failed to open file '%s'.\n", file_path);
-	}
-	else
-	{
-		yyscan_t flex_state;
+		fseek(file, 0, SEEK_END);
+		file_buffer->size = ftell(file);
 
-	#if UMAPINFO_DEBUG
-		umapinfo_debug = 1;
-	#endif
-
-		if (umapinfo_lex_init(&flex_state) != 0)
+		if (file_buffer->size != (size_t)-1)
 		{
-			fputs("'umapinfo_lex_init' failed.\n", stderr);
-		}
-		else
-		{
-			/* Parse the source line with Flex and Bison (Lex and Yacc). */
-			int parse_result;
-			const YY_BUFFER_STATE buffer = umapinfo__create_buffer(file, YY_BUF_SIZE, flex_state);
-			UMapInfoState state;
-			umapinfo__switch_to_buffer(buffer, flex_state);
-			parse_result = umapinfo_parse(flex_state, map_list, &state);
-			umapinfo__delete_buffer(buffer, flex_state);
+			rewind(file);
 
-			/* Out of memory. */
-			switch (parse_result)
+			file_buffer->buffer = (char*)malloc(file_buffer->size);
+
+			if (file_buffer->buffer != NULL)
 			{
-				case 0:
-					success = cc_true;
-					break;
+				if (fread(file_buffer->buffer, 1, file_buffer->size, file) == file_buffer->size)
+				{
+					fclose(file);
+					return cc_true;
+				}
 
-				case 1:
-					fputs("Parse error.\n", stderr);
-					break;
-
-				case 2:
-					fputs("Out of memory.\n", stderr);
-					break;
-
-				default:
-					fputs("Unknown error.\n", stderr);
-					break;
+				free(file_buffer->buffer);
 			}
-
-			if (umapinfo_lex_destroy(flex_state) != 0)
-				fputs("'umapinfo_lex_destroy' failed.\n", stderr);
 		}
 
 		fclose(file);
 	}
 
-	return success;
+	return cc_false;
+}
+
+static void FileBuffer_Destroy(FileBuffer* const file_buffer)
+{
+	free(file_buffer->buffer);
+}
+
+static cc_bool LoadFile(UMapInfo* const umapinfo, const char* const file_path)
+{
+	FileBuffer file;
+
+	if (!FileBuffer_Create(&file, file_path))
+	{
+		fprintf(stderr, "Failed to open file '%s'.\n", file_path);
+		return cc_false;
+	}
+
+	UMapInfo_Apply(umapinfo, file.buffer, file.size);
+	FileBuffer_Destroy(&file);
+	return cc_true;
 }
 
 int main(const int argc, char** const argv)

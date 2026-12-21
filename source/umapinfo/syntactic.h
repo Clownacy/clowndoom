@@ -133,8 +133,10 @@ typedef struct UMapInfoState
 cc_bool ParseMapNameEXMX(Map *map, const char *string);
 cc_bool ParseMapNameMAPXX(Map *map, const char *string);
 
+void DestroyUMapInfo(UMapInfo *umapinfo);
 
-#line 138 "syntactic.h"
+
+#line 140 "syntactic.h"
 
 /* Token kinds.  */
 #ifndef UMAPINFO_TOKENTYPE
@@ -187,7 +189,7 @@ cc_bool ParseMapNameMAPXX(Map *map, const char *string);
 #if ! defined UMAPINFO_STYPE && ! defined UMAPINFO_STYPE_IS_DECLARED
 union UMAPINFO_STYPE
 {
-#line 203 "syntactic.y"
+#line 205 "syntactic.y"
 
 	cc_bool boolean;
 	unsigned long unsigned_long;
@@ -195,7 +197,7 @@ union UMAPINFO_STYPE
 	Map map;
 	Requirement requirement;
 
-#line 199 "syntactic.h"
+#line 201 "syntactic.h"
 
 };
 typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
@@ -209,10 +211,10 @@ typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
 int umapinfo_parse (void *scanner, UMapInfo *umapinfo, UMapInfoState *state);
 
 /* "%code provides" blocks.  */
-#line 112 "syntactic.y"
+#line 114 "syntactic.y"
 
 
 
-#line 217 "syntactic.h"
+#line 219 "syntactic.h"
 
 #endif /* !YY_UMAPINFO_SYNTACTIC_H_INCLUDED  */
