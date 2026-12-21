@@ -22,6 +22,7 @@
 #define __SOUNDS__
 
 #include "doomtype.h"
+#include "umapinfo/string.h"
 
 /* SoundFX struct. */
 typedef struct sfxinfo_s
@@ -63,98 +64,93 @@ typedef char audiolumpname_t[8+1];
 
 /* Identifiers for all music in game. */
 
-typedef enum
-{
-	mus_None,
-	mus_e1m1,
-	mus_e1m2,
-	mus_e1m3,
-	mus_e1m4,
-	mus_e1m5,
-	mus_e1m6,
-	mus_e1m7,
-	mus_e1m8,
-	mus_e1m9,
-	mus_e2m1,
-	mus_e2m2,
-	mus_e2m3,
-	mus_e2m4,
-	mus_e2m5,
-	mus_e2m6,
-	mus_e2m7,
-	mus_e2m8,
-	mus_e2m9,
-	mus_e3m1,
-	mus_e3m2,
-	mus_e3m3,
-	mus_e3m4,
-	mus_e3m5,
-	mus_e3m6,
-	mus_e3m7,
-	mus_e3m8,
-	mus_e3m9,
-	mus_inter,
-	mus_intro,
-	mus_bunny,
-	mus_victor,
-	mus_introa,
-	mus_runnin,
-	mus_stalks,
-	mus_countd,
-	mus_betwee,
-	mus_doom,
-	mus_the_da,
-	mus_shawn,
-	mus_ddtblu,
-	mus_in_cit,
-	mus_dead,
-	mus_stlks2,
-	mus_theda2,
-	mus_doom2,
-	mus_ddtbl2,
-	mus_runni2,
-	mus_dead2,
-	mus_stlks3,
-	mus_romero,
-	mus_shawn2,
-	mus_messag,
-	mus_count2,
-	mus_ddtbl3,
-	mus_ampie,
-	mus_theda3,
-	mus_adrian,
-	mus_messg2,
-	mus_romer2,
-	mus_tense,
-	mus_shawn3,
-	mus_openin,
-	mus_evil,
-	mus_ultima,
-	mus_read_m,
-	mus_dm2ttl,
-	mus_dm2int,
-	/* Additional song slots for No Rest for the Living. */
-	mus_nrftl1,
-	mus_nrftl2,
-	mus_nrftl3,
-	mus_nrftl4,
-	mus_nrftl5,
-	mus_nrftl6,
-	mus_nrftl7,
-	mus_nrftl8,
-	mus_nrftl9,
-	/* Additional song slots for Thy Flesh Consumed. */
-	mus_e4m1,
-	mus_e4m2,
-	mus_e4m3,
-	mus_e4m4,
-	mus_e4m5,
-	mus_e4m6,
-	mus_e4m7,
-	mus_e4m8,
-	mus_e4m9,
-	NUMMUSIC
-} musicenum_t;
+extern const StringView mus_e1m1;
+extern const StringView mus_e1m2;
+extern const StringView mus_e1m3;
+extern const StringView mus_e1m4;
+extern const StringView mus_e1m5;
+extern const StringView mus_e1m6;
+extern const StringView mus_e1m7;
+extern const StringView mus_e1m8;
+extern const StringView mus_e1m9;
+extern const StringView mus_e2m1;
+extern const StringView mus_e2m2;
+extern const StringView mus_e2m3;
+extern const StringView mus_e2m4;
+extern const StringView mus_e2m5;
+extern const StringView mus_e2m6;
+extern const StringView mus_e2m7;
+extern const StringView mus_e2m8;
+extern const StringView mus_e2m9;
+extern const StringView mus_e3m1;
+extern const StringView mus_e3m2;
+extern const StringView mus_e3m3;
+extern const StringView mus_e3m4;
+extern const StringView mus_e3m5;
+extern const StringView mus_e3m6;
+extern const StringView mus_e3m7;
+extern const StringView mus_e3m8;
+extern const StringView mus_e3m9;
+extern const StringView mus_inter;
+extern const StringView mus_intro;
+extern const StringView mus_bunny;
+extern const StringView mus_victor;
+extern const StringView mus_introa;
+extern const StringView mus_runnin;
+extern const StringView mus_stalks;
+extern const StringView mus_countd;
+extern const StringView mus_betwee;
+extern const StringView mus_doom;
+extern const StringView mus_the_da;
+extern const StringView mus_shawn;
+extern const StringView mus_ddtblu;
+extern const StringView mus_in_cit;
+extern const StringView mus_dead;
+extern const StringView mus_stlks2;
+extern const StringView mus_theda2;
+extern const StringView mus_doom2;
+extern const StringView mus_ddtbl2;
+extern const StringView mus_runni2;
+extern const StringView mus_dead2;
+extern const StringView mus_stlks3;
+extern const StringView mus_romero;
+extern const StringView mus_shawn2;
+extern const StringView mus_messag;
+extern const StringView mus_count2;
+extern const StringView mus_ddtbl3;
+extern const StringView mus_ampie;
+extern const StringView mus_theda3;
+extern const StringView mus_adrian;
+extern const StringView mus_messg2;
+extern const StringView mus_romer2;
+extern const StringView mus_tense;
+extern const StringView mus_shawn3;
+extern const StringView mus_openin;
+extern const StringView mus_evil;
+extern const StringView mus_ultima;
+extern const StringView mus_read_m;
+extern const StringView mus_dm2ttl;
+extern const StringView mus_dm2int;
+/* Additional song slots for No Rest for the Living. */
+extern const StringView mus_nrftl1;
+extern const StringView mus_nrftl2;
+extern const StringView mus_nrftl3;
+extern const StringView mus_nrftl4;
+extern const StringView mus_nrftl5;
+extern const StringView mus_nrftl6;
+extern const StringView mus_nrftl7;
+extern const StringView mus_nrftl8;
+extern const StringView mus_nrftl9;
+/* Additional song slots for Thy Flesh Consumed. */
+extern const StringView mus_e4m1;
+extern const StringView mus_e4m2;
+extern const StringView mus_e4m3;
+extern const StringView mus_e4m4;
+extern const StringView mus_e4m5;
+extern const StringView mus_e4m6;
+extern const StringView mus_e4m7;
+extern const StringView mus_e4m8;
+extern const StringView mus_e4m9;
 
 
 /* Identifiers for all sfx in game. */
@@ -278,9 +274,6 @@ extern sfxinfo_t        S_sfx[NUMSFX - 1];
 
 /* the complete set of sound effects */
 extern const audiolumpname_t      S_sfxnames[NUMSFX - 1];
-
-/* the complete set of music */
-extern const audiolumpname_t      S_musicnames[NUMMUSIC - 1];
 
 #endif
 

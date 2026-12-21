@@ -49,6 +49,7 @@ void    W_InitMultipleFiles (const char** filenames);
 void    W_Reload (void);
 
 int     W_CheckNumForName (const char* name);
+int     W_CheckNumForStringView (const StringView *string_view);
 int     W_GetNumForName (const char* name);
 
 int     W_LumpLength (size_t lump);

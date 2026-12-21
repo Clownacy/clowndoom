@@ -26,96 +26,93 @@
 
 /* Information about all the music */
 
-const audiolumpname_t S_musicnames[] =
-{
-	"d_e1m1",
-	"d_e1m2",
-	"d_e1m3",
-	"d_e1m4",
-	"d_e1m5",
-	"d_e1m6",
-	"d_e1m7",
-	"d_e1m8",
-	"d_e1m9",
-	"d_e2m1",
-	"d_e2m2",
-	"d_e2m3",
-	"d_e2m4",
-	"d_e2m5",
-	"d_e2m6",
-	"d_e2m7",
-	"d_e2m8",
-	"d_e2m9",
-	"d_e3m1",
-	"d_e3m2",
-	"d_e3m3",
-	"d_e3m4",
-	"d_e3m5",
-	"d_e3m6",
-	"d_e3m7",
-	"d_e3m8",
-	"d_e3m9",
-	"d_inter",
-	"d_intro",
-	"d_bunny",
-	"d_victor",
-	"d_introa",
-	"d_runnin",
-	"d_stalks",
-	"d_countd",
-	"d_betwee",
-	"d_doom",
-	"d_the_da",
-	"d_shawn",
-	"d_ddtblu",
-	"d_in_cit",
-	"d_dead",
-	"d_stlks2",
-	"d_theda2",
-	"d_doom2",
-	"d_ddtbl2",
-	"d_runni2",
-	"d_dead2",
-	"d_stlks3",
-	"d_romero",
-	"d_shawn2",
-	"d_messag",
-	"d_count2",
-	"d_ddtbl3",
-	"d_ampie",
-	"d_theda3",
-	"d_adrian",
-	"d_messg2",
-	"d_romer2",
-	"d_tense",
-	"d_shawn3",
-	"d_openin",
-	"d_evil",
-	"d_ultima",
-	"d_read_m",
-	"d_dm2ttl",
-	"d_dm2int",
-	/* Additional song slots for No Rest for the Living. */
-	"d_nrftl1",
-	"d_nrftl2",
-	"d_nrftl3",
-	"d_nrftl4",
-	"d_nrftl5",
-	"d_nrftl6",
-	"d_nrftl7",
-	"d_nrftl8",
-	"d_nrftl9",
-	/* Additional song slots for Thy Flesh Consumed. */
-	"d_e4m1",
-	"d_e4m2",
-	"d_e4m3",
-	"d_e4m4",
-	"d_e4m5",
-	"d_e4m6",
-	"d_e4m7",
-	"d_e4m8",
-	"d_e4m9"
-};
+const StringView mus_e1m1 = STRING_VIEW_INITIALISER("d_e1m1");
+const StringView mus_e1m2 = STRING_VIEW_INITIALISER("d_e1m2");
+const StringView mus_e1m3 = STRING_VIEW_INITIALISER("d_e1m3");
+const StringView mus_e1m4 = STRING_VIEW_INITIALISER("d_e1m4");
+const StringView mus_e1m5 = STRING_VIEW_INITIALISER("d_e1m5");
+const StringView mus_e1m6 = STRING_VIEW_INITIALISER("d_e1m6");
+const StringView mus_e1m7 = STRING_VIEW_INITIALISER("d_e1m7");
+const StringView mus_e1m8 = STRING_VIEW_INITIALISER("d_e1m8");
+const StringView mus_e1m9 = STRING_VIEW_INITIALISER("d_e1m9");
+const StringView mus_e2m1 = STRING_VIEW_INITIALISER("d_e2m1");
+const StringView mus_e2m2 = STRING_VIEW_INITIALISER("d_e2m2");
+const StringView mus_e2m3 = STRING_VIEW_INITIALISER("d_e2m3");
+const StringView mus_e2m4 = STRING_VIEW_INITIALISER("d_e2m4");
+const StringView mus_e2m5 = STRING_VIEW_INITIALISER("d_e2m5");
+const StringView mus_e2m6 = STRING_VIEW_INITIALISER("d_e2m6");
+const StringView mus_e2m7 = STRING_VIEW_INITIALISER("d_e2m7");
+const StringView mus_e2m8 = STRING_VIEW_INITIALISER("d_e2m8");
+const StringView mus_e2m9 = STRING_VIEW_INITIALISER("d_e2m9");
+const StringView mus_e3m1 = STRING_VIEW_INITIALISER("d_e3m1");
+const StringView mus_e3m2 = STRING_VIEW_INITIALISER("d_e3m2");
+const StringView mus_e3m3 = STRING_VIEW_INITIALISER("d_e3m3");
+const StringView mus_e3m4 = STRING_VIEW_INITIALISER("d_e3m4");
+const StringView mus_e3m5 = STRING_VIEW_INITIALISER("d_e3m5");
+const StringView mus_e3m6 = STRING_VIEW_INITIALISER("d_e3m6");
+const StringView mus_e3m7 = STRING_VIEW_INITIALISER("d_e3m7");
+const StringView mus_e3m8 = STRING_VIEW_INITIALISER("d_e3m8");
+const StringView mus_e3m9 = STRING_VIEW_INITIALISER("d_e3m9");
+const StringView mus_inter = STRING_VIEW_INITIALISER("d_inter");
+const StringView mus_intro = STRING_VIEW_INITIALISER("d_intro");
+const StringView mus_bunny = STRING_VIEW_INITIALISER("d_bunny");
+const StringView mus_victor = STRING_VIEW_INITIALISER("d_victor");
+const StringView mus_introa = STRING_VIEW_INITIALISER("d_introa");
+const StringView mus_runnin = STRING_VIEW_INITIALISER("d_runnin");
+const StringView mus_stalks = STRING_VIEW_INITIALISER("d_stalks");
+const StringView mus_countd = STRING_VIEW_INITIALISER("d_countd");
+const StringView mus_betwee = STRING_VIEW_INITIALISER("d_betwee");
+const StringView mus_doom = STRING_VIEW_INITIALISER("d_doom");
+const StringView mus_the_da = STRING_VIEW_INITIALISER("d_the_da");
+const StringView mus_shawn = STRING_VIEW_INITIALISER("d_shawn");
+const StringView mus_ddtblu = STRING_VIEW_INITIALISER("d_ddtblu");
+const StringView mus_in_cit = STRING_VIEW_INITIALISER("d_in_cit");
+const StringView mus_dead = STRING_VIEW_INITIALISER("d_dead");
+const StringView mus_stlks2 = STRING_VIEW_INITIALISER("d_stlks2");
+const StringView mus_theda2 = STRING_VIEW_INITIALISER("d_theda2");
+const StringView mus_doom2 = STRING_VIEW_INITIALISER("d_doom2");
+const StringView mus_ddtbl2 = STRING_VIEW_INITIALISER("d_ddtbl2");
+const StringView mus_runni2 = STRING_VIEW_INITIALISER("d_runni2");
+const StringView mus_dead2 = STRING_VIEW_INITIALISER("d_dead2");
+const StringView mus_stlks3 = STRING_VIEW_INITIALISER("d_stlks3");
+const StringView mus_romero = STRING_VIEW_INITIALISER("d_romero");
+const StringView mus_shawn2 = STRING_VIEW_INITIALISER("d_shawn2");
+const StringView mus_messag = STRING_VIEW_INITIALISER("d_messag");
+const StringView mus_count2 = STRING_VIEW_INITIALISER("d_count2");
+const StringView mus_ddtbl3 = STRING_VIEW_INITIALISER("d_ddtbl3");
+const StringView mus_ampie = STRING_VIEW_INITIALISER("d_ampie");
+const StringView mus_theda3 = STRING_VIEW_INITIALISER("d_theda3");
+const StringView mus_adrian = STRING_VIEW_INITIALISER("d_adrian");
+const StringView mus_messg2 = STRING_VIEW_INITIALISER("d_messg2");
+const StringView mus_romer2 = STRING_VIEW_INITIALISER("d_romer2");
+const StringView mus_tense = STRING_VIEW_INITIALISER("d_tense");
+const StringView mus_shawn3 = STRING_VIEW_INITIALISER("d_shawn3");
+const StringView mus_openin = STRING_VIEW_INITIALISER("d_openin");
+const StringView mus_evil = STRING_VIEW_INITIALISER("d_evil");
+const StringView mus_ultima = STRING_VIEW_INITIALISER("d_ultima");
+const StringView mus_read_m = STRING_VIEW_INITIALISER("d_read_m");
+const StringView mus_dm2ttl = STRING_VIEW_INITIALISER("d_dm2ttl");
+const StringView mus_dm2int = STRING_VIEW_INITIALISER("d_dm2int");
+/* Additional song slots for No Rest for the Living. */
+const StringView mus_nrftl1 = STRING_VIEW_INITIALISER("d_nrftl1");
+const StringView mus_nrftl2 = STRING_VIEW_INITIALISER("d_nrftl2");
+const StringView mus_nrftl3 = STRING_VIEW_INITIALISER("d_nrftl3");
+const StringView mus_nrftl4 = STRING_VIEW_INITIALISER("d_nrftl4");
+const StringView mus_nrftl5 = STRING_VIEW_INITIALISER("d_nrftl5");
+const StringView mus_nrftl6 = STRING_VIEW_INITIALISER("d_nrftl6");
+const StringView mus_nrftl7 = STRING_VIEW_INITIALISER("d_nrftl7");
+const StringView mus_nrftl8 = STRING_VIEW_INITIALISER("d_nrftl8");
+const StringView mus_nrftl9 = STRING_VIEW_INITIALISER("d_nrftl9");
+/* Additional song slots for Thy Flesh Consumed. */
+const StringView mus_e4m1 = STRING_VIEW_INITIALISER("d_e4m1");
+const StringView mus_e4m2 = STRING_VIEW_INITIALISER("d_e4m2");
+const StringView mus_e4m3 = STRING_VIEW_INITIALISER("d_e4m3");
+const StringView mus_e4m4 = STRING_VIEW_INITIALISER("d_e4m4");
+const StringView mus_e4m5 = STRING_VIEW_INITIALISER("d_e4m5");
+const StringView mus_e4m6 = STRING_VIEW_INITIALISER("d_e4m6");
+const StringView mus_e4m7 = STRING_VIEW_INITIALISER("d_e4m7");
+const StringView mus_e4m8 = STRING_VIEW_INITIALISER("d_e4m8");
+const StringView mus_e4m9 = STRING_VIEW_INITIALISER("d_e4m9");
 
 
 const audiolumpname_t S_sfxnames[] =

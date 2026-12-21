@@ -326,9 +326,16 @@ int W_NumLumps (void)
 
 int W_CheckNumForName (const char* name)
 {
+	StringView string_view;
+	StringView_Create(&string_view, name, W_strnlen(name, 8));
+	return W_CheckNumForStringView(&string_view);
+}
+
+int W_CheckNumForStringView (const StringView* const string_view)
+{
 	Dictionary_Entry *dictionary_entry;
 
-	dictionary_entry = Dictionary_LookUp(&lump_dictionary, name, W_strnlen(name, 8));
+	dictionary_entry = Dictionary_LookUp(&lump_dictionary, StringView_Data(string_view), StringView_Length(string_view));
 
 	if (dictionary_entry != NULL)
 		return dictionary_entry->shared.unsigned_long;

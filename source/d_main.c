@@ -517,9 +517,9 @@ void D_AdvanceDemo (void)
 		gamestate = GS_DEMOSCREEN;
 		pagename = W_CheckNumForName("TITLEPIC") == -1 ? "INTERPIC" : "TITLEPIC";
 		if ( gamemode == commercial )
-		  S_StartMusic(mus_dm2ttl);
+		  S_StartMusic(&mus_dm2ttl);
 		else
-		  S_StartMusic (mus_intro);
+		  S_StartMusic (&mus_intro);
 		break;
 	case 1:
 		G_DeferedPlayDemo ("demo1");
@@ -538,7 +538,7 @@ void D_AdvanceDemo (void)
 		{
 			pagetic = TICRATE * 11;
 			pagename = W_CheckNumForName("TITLEPIC") == -1 ? "INTERPIC" : "TITLEPIC";
-			S_StartMusic(mus_dm2ttl);
+			S_StartMusic(&mus_dm2ttl);
 		}
 		else
 		{

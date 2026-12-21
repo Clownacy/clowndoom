@@ -23,6 +23,7 @@
 
 
 #include "p_mobj.h"
+#include "umapinfo/string.h"
 
 
 
@@ -65,16 +66,16 @@ void S_StopSound(const mobj_t* origin);
 
 
 /* Start music using <music_id> from sounds.h */
-void S_StartMusic(int music_id);
+void S_StartMusic(const StringView* music);
 
-int S_GetLumpNumForMusic(int music_id);
+int S_GetLumpNumForMusic(const StringView* music);
 
 /* Start music using <music_id> from sounds.h, */
 /*  and set whether looping */
 void
 S_ChangeMusic
-( int           music_id,
-  cc_bool       looping );
+( const StringView* music,
+  cc_bool           looping );
 
 /* Stops the music fer sure. */
 void S_StopMusic(void);

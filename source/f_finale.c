@@ -103,7 +103,7 @@ void F_StartFinale (void)
 	viewactive = cc_false;
 	automapactive = cc_false;
 
-	S_ChangeMusic(gamemission == doom ? mus_victor : mus_read_m, cc_true);
+	S_ChangeMusic(gamemission == doom ? &mus_victor : &mus_read_m, cc_true);
 
 	/* Okay - IWAD dependend stuff. */
 	/* This has been changed severly, and */
@@ -263,7 +263,7 @@ void F_Ticker (void)
 		finalestage = 1;
 		wipegamestate = GS_FORCEWIPE;             /* force a wipe */
 		if (gameepisode == 3)
-			S_StartMusic (mus_bunny);
+			S_StartMusic (&mus_bunny);
 	}
 }
 
@@ -376,7 +376,7 @@ void F_StartCast (void)
 	castframes = 0;
 	castonmelee = 0;
 	castattacking = cc_false;
-	S_ChangeMusic(mus_evil, cc_true);
+	S_ChangeMusic(&mus_evil, cc_true);
 }
 
 

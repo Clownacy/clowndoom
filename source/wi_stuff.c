@@ -1485,9 +1485,9 @@ void WI_Ticker(void)
 	{
 		/* intermission music */
 		if ( gamemode == commercial )
-		  S_ChangeMusic(mus_dm2int, cc_true);
+		  S_ChangeMusic(&mus_dm2int, cc_true);
 		else
-		  S_ChangeMusic(mus_inter, cc_true);
+		  S_ChangeMusic(&mus_inter, cc_true);
 	}
 
 	WI_checkForAccelerate();

@@ -174,7 +174,7 @@ void S_Init
 void S_Start(void)
 {
 	int cnum;
-	int mnum;
+	const StringView* mnum;
 
 	/* kill all playing sounds at start of level */
 	/*  (trust me - a good idea) */
@@ -187,52 +187,152 @@ void S_Start(void)
 
 	if (gamemode == commercial)
 	{
-		static const int spmus[] =
+		static const StringView* tracks_doom_2[] =
 		{
-			mus_messag, /* Level 1: The Earth Base */
-			mus_ddtblu, /* Level 2: The Pain Labs */
-			mus_doom  , /* Level 3: Canyon of the Dead */
-			mus_shawn , /* Level 4: Hell Mountain */
-			mus_in_cit, /* Level 5: Vivisection */
-			mus_the_da, /* Level 6: Inferno of Blood */
-			mus_in_cit, /* Level 7: Baron's Banquet */
-			mus_shawn , /* Level 8: Tomb of Malevolence */
-			mus_ddtblu  /* Level 9: March of the Demons */
+			&mus_runnin,
+			&mus_stalks,
+			&mus_countd,
+			&mus_betwee,
+			&mus_doom,
+			&mus_the_da,
+			&mus_shawn,
+			&mus_ddtblu,
+			&mus_in_cit,
+			&mus_dead,
+			&mus_stlks2,
+			&mus_theda2,
+			&mus_doom2,
+			&mus_ddtbl2,
+			&mus_runni2,
+			&mus_dead2,
+			&mus_stlks3,
+			&mus_romero,
+			&mus_shawn2,
+			&mus_messag,
+			&mus_count2,
+			&mus_ddtbl3,
+			&mus_ampie,
+			&mus_theda3,
+			&mus_adrian,
+			&mus_messg2,
+			&mus_romer2,
+			&mus_tense,
+			&mus_shawn3,
+			&mus_openin,
+			&mus_evil,
+			&mus_ultima
 		};
 
-		if (gamemission == pack_nerve && gamemap-1 < CC_COUNT_OF(spmus))
+		static const StringView* tracks_no_rest_for_the_living_standard[] =
+		{
+			&mus_messag, /* Level 1: The Earth Base */
+			&mus_ddtblu, /* Level 2: The Pain Labs */
+			&mus_doom  , /* Level 3: Canyon of the Dead */
+			&mus_shawn , /* Level 4: Hell Mountain */
+			&mus_in_cit, /* Level 5: Vivisection */
+			&mus_the_da, /* Level 6: Inferno of Blood */
+			&mus_in_cit, /* Level 7: Baron's Banquet */
+			&mus_shawn , /* Level 8: Tomb of Malevolence */
+			&mus_ddtblu  /* Level 9: March of the Demons */
+		};
+
+		static const StringView* tracks_no_rest_for_the_living_custom[] =
+		{
+			&mus_nrftl1, /* Level 1: The Earth Base */
+			&mus_nrftl2, /* Level 2: The Pain Labs */
+			&mus_nrftl3, /* Level 3: Canyon of the Dead */
+			&mus_nrftl4, /* Level 4: Hell Mountain */
+			&mus_nrftl5, /* Level 5: Vivisection */
+			&mus_nrftl6, /* Level 6: Inferno of Blood */
+			&mus_nrftl7, /* Level 7: Baron's Banquet */
+			&mus_nrftl8, /* Level 8: Tomb of Malevolence */
+			&mus_nrftl9  /* Level 9: March of the Demons */
+		};
+
+		if (gamemission == pack_nerve && gamemap-1 < CC_COUNT_OF(tracks_no_rest_for_the_living_standard))
 		{
 			/* No Rest for the Living. */
 
 			/* Try to load custom MIDIs first, fall-back on default ones otherwise. */
 			/* This is needed for compatibility with the No Rest for the Living Community MIDI Pack. */
 			/* TODO: Consider removing this when UMAPINFO support is added, since it makes this redundant. */
-			mnum = mus_nrftl1 + gamemap - 1;
+			mnum = tracks_no_rest_for_the_living_custom[gamemap - 1];
 
 			if (S_GetLumpNumForMusic(mnum) == -1)
-				mnum = spmus[gamemap-1];
+				mnum = tracks_no_rest_for_the_living_standard[gamemap - 1];
 		}
 		else
 		{
 			/* Doom II. */
-			mnum = mus_runnin + gamemap - 1;
+			mnum = tracks_doom_2[gamemap - 1];
 		}
 	}
 	else
 	{
-		static const int spmus[] =
+		static const StringView* tracks_doom[] =
+		{
+			&mus_e1m1,
+			&mus_e1m2,
+			&mus_e1m3,
+			&mus_e1m4,
+			&mus_e1m5,
+			&mus_e1m6,
+			&mus_e1m7,
+			&mus_e1m8,
+			&mus_e1m9,
+			&mus_e2m1,
+			&mus_e2m2,
+			&mus_e2m3,
+			&mus_e2m4,
+			&mus_e2m5,
+			&mus_e2m6,
+			&mus_e2m7,
+			&mus_e2m8,
+			&mus_e2m9,
+			&mus_e3m1,
+			&mus_e3m2,
+			&mus_e3m3,
+			&mus_e3m4,
+			&mus_e3m5,
+			&mus_e3m6,
+			&mus_e3m7,
+			&mus_e3m8,
+			&mus_e3m9,
+			&mus_inter,
+			&mus_intro,
+			&mus_bunny,
+			&mus_victor,
+			&mus_introa
+		};
+
+		static const StringView* tracks_thy_flesh_consumed_standard[] =
 		{
 			/* Song - Who? - Where? */
 
-			mus_e3m4, /* American     e4m1 */
-			mus_e3m2, /* Romero       e4m2 */
-			mus_e3m3, /* Shawn        e4m3 */
-			mus_e1m5, /* American     e4m4 */
-			mus_e2m7, /* Tim          e4m5 */
-			mus_e2m4, /* Romero       e4m6 */
-			mus_e2m6, /* J.Anderson   e4m7 CHIRON.WAD */
-			mus_e2m5, /* Shawn        e4m8 */
-			mus_e1m9  /* Tim          e4m9 */
+			&mus_e3m4, /* American     e4m1 */
+			&mus_e3m2, /* Romero       e4m2 */
+			&mus_e3m3, /* Shawn        e4m3 */
+			&mus_e1m5, /* American     e4m4 */
+			&mus_e2m7, /* Tim          e4m5 */
+			&mus_e2m4, /* Romero       e4m6 */
+			&mus_e2m6, /* J.Anderson   e4m7 CHIRON.WAD */
+			&mus_e2m5, /* Shawn        e4m8 */
+			&mus_e1m9  /* Tim          e4m9 */
+		};
+
+		static const StringView* tracks_thy_flesh_consumed_custom[] =
+		{
+			/* Song - Who? - Where? */
+
+			&mus_e4m1, /* American     e4m1 */
+			&mus_e4m2, /* Romero       e4m2 */
+			&mus_e4m3, /* Shawn        e4m3 */
+			&mus_e4m4, /* American     e4m4 */
+			&mus_e4m5, /* Tim          e4m5 */
+			&mus_e4m6, /* Romero       e4m6 */
+			&mus_e4m7, /* J.Anderson   e4m7 CHIRON.WAD */
+			&mus_e4m8, /* Shawn        e4m8 */
+			&mus_e4m9  /* Tim          e4m9 */
 		};
 
 		if (gameepisode == 4)
@@ -242,15 +342,15 @@ void S_Start(void)
 			/* Try to load custom MIDIs first, fall-back on default ones otherwise. */
 			/* This is needed for compatibility with the Ultimate MIDI Pack. */
 			/* TODO: Consider removing this when UMAPINFO support is added, since it makes this redundant. */
-			mnum = mus_e4m1 + gamemap - 1;
+			mnum = tracks_thy_flesh_consumed_custom[gamemap - 1];
 
 			if (S_GetLumpNumForMusic(mnum) == -1)
-				mnum = spmus[gamemap-1];
+				mnum = tracks_thy_flesh_consumed_standard[gamemap - 1];
 		}
 		else
 		{
 			/* Doom. */
-			mnum = mus_e1m1 + (gameepisode-1)*9 + gamemap-1;
+			mnum = tracks_doom[(gameepisode-1)*9 + gamemap-1];
 		}
 	}
 
@@ -432,7 +532,7 @@ void S_StopSound(const mobj_t *origin)
 /* Stop and resume music, during game PAUSE. */
 void S_PauseSound(void)
 {
-	if (mus_playing != 0 && !mus_paused)
+	if (mus_playing != -1 && !mus_paused)
 	{
 		I_PauseSong();
 		mus_paused = cc_true;
@@ -441,7 +541,7 @@ void S_PauseSound(void)
 
 void S_ResumeSound(void)
 {
-	if (mus_playing != 0 && mus_paused)
+	if (mus_playing != -1 && mus_paused)
 	{
 		I_ResumeSong();
 		mus_paused = cc_false;
@@ -533,7 +633,7 @@ void S_UpdateSounds(const mobj_t* listener)
 		}
 	}
 	/* kill music if it is a single-play && finished */
-	/* if (mus_playing != 0 */
+	/* if (mus_playing != -1 */
 	/*      && !I_QrySongPlaying() */
 	/*      && !mus_paused ) */
 	/* S_StopMusic(); */
@@ -564,37 +664,31 @@ void S_SetSfxVolume(int volume)
 }
 
 /* Starts some music with the music id found in sounds.h. */
-void S_StartMusic(int m_id)
+void S_StartMusic(const StringView* music)
 {
-	S_ChangeMusic(m_id, cc_false);
+	S_ChangeMusic(music, cc_false);
 }
 
-int S_GetLumpNumForMusic(const int musicnum)
+int S_GetLumpNumForMusic(const StringView* const music)
 {
-#ifdef RANGECHECK
-	if ( (musicnum <= mus_None)
-		 || (musicnum >= NUMMUSIC) )
-		I_Error("Bad music number %d", musicnum);
-#endif
-
-	return W_CheckNumForName(S_musicnames[musicnum-1]);
+	return W_CheckNumForStringView(music);
 }
 
 void
 S_ChangeMusic
-( int                   musicnum,
+( const StringView*     music,
   cc_bool               looping )
 {
 	size_t              lumpnum;
 
-	if (mus_playing == musicnum)
+	/* get lumpnum */
+	lumpnum = S_GetLumpNumForMusic(music);
+
+	if (mus_playing == lumpnum)
 		return;
 
 	/* shutdown old music */
 	S_StopMusic();
-
-	/* get lumpnum */
-	lumpnum = S_GetLumpNumForMusic(musicnum);
 
 	/* load & register it */
 	mus_playing_data = W_CacheLumpNum(lumpnum, PU_STATIC);
@@ -603,13 +697,13 @@ S_ChangeMusic
 	/* play it */
 	I_PlaySong(looping);
 
-	mus_playing = musicnum;
+	mus_playing = lumpnum;
 }
 
 
 void S_StopMusic(void)
 {
-	if (mus_playing != 0)
+	if (mus_playing != -1)
 	{
 		if (mus_paused)
 			I_ResumeSong();
@@ -619,7 +713,7 @@ void S_StopMusic(void)
 		Z_ChangeTag(mus_playing_data, PU_CACHE);
 
 		mus_playing_data = NULL;
-		mus_playing = 0;
+		mus_playing = -1;
 	}
 }
 
