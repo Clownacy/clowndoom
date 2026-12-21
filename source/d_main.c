@@ -57,6 +57,7 @@
 #include "m_argv.h"
 #include "m_misc.h"
 #include "m_menu.h"
+#include "m_umapinfo.h"
 
 #include "i_system.h"
 #include "i_sound.h"
@@ -1036,6 +1037,8 @@ void D_DoomMain (int argc, char **argv)
 		}
 		autostart = cc_true;
 	}
+
+	UMapInfo_LoadDefault();
 
 	/* init subsystems */
 	I_Info ("V_Init: allocate screens.\n");

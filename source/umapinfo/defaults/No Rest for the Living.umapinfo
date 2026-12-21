@@ -1,0 +1,100 @@
+map MAP01
+{
+	LevelName = "The Earth Base"
+	Next = "MAP02"
+	Music = "D_MESSAG"
+	SkyTexture = "SKY1"
+	ParTime = 0
+}
+
+map MAP02
+{
+	LevelName = "The Pain Labs"
+	Next = "MAP03"
+	Music = "D_DDTBLU"
+	SkyTexture = "SKY1"
+	ParTime = 0
+}
+
+map MAP03
+{
+	LevelName = "Canyon of the Dead"
+	Next = "MAP04"
+	Music = "D_DOOM"
+	SkyTexture = "SKY1"
+	ParTime = 0
+}
+
+map MAP04
+{
+	LevelName = "Hell Mountain"
+	Next = "MAP05"
+	NextSecret = "MAP09"
+	Music = "D_SHAWN"
+	SkyTexture = "SKY3"
+	ParTime = 0
+}
+
+map MAP05
+{
+	LevelName = "Vivisection"
+	Next = "MAP06"
+	Music = "D_IN_CIT"
+	SkyTexture = "SKY3"
+	ParTime = 0
+}
+
+map MAP06
+{
+	LevelName = "Inferno of Blood"
+	Next = "MAP07"
+	Music = "D_THE_DA"
+	SkyTexture = "SKY3"
+	ParTime = 0
+}
+
+map MAP07
+{
+	LevelName = "Baron's Banquet"
+	Next = "MAP08"
+	Music = "D_IN_CIT"
+	SkyTexture = "SKY3"
+	ParTime = 0
+}
+
+map MAP08
+{
+	LevelName = "Tomb of Malevolence"
+	Music = "D_SHAWN"
+	SkyTexture = "SKY3"
+	ParTime = 0
+	EndCast = true
+	InterBackdrop = "SLIME16"
+	InterMusic = "D_READ_M"
+	InterText = "TROUBLE WAS BREWING AGAIN IN YOUR FAVORITE",
+		"VACATION SPOT... HELL. SOME CYBERDEMON",
+		"PUNK THOUGHT HE COULD TURN HELL INTO A",
+		"PERSONAL AMUSEMENT PARK, AND MAKE EARTH\n"
+		"THE TICKET BOOTH.",
+		"",
+		"WELL THAT HALF-ROBOT FREAK SHOW DIDN'T",
+		"KNOW WHO WAS COMING TO THE FAIR. THERE'S",
+		"NOTHING LIKE A SHOOTING GALLERY FULL OF",
+		"HELLSPAWN TO GET THE BLOOD PUMPING...",
+		"",
+		"NOW THE WALLS OF THE DEMON'S LABYRINTH",
+		"ECHO WITH THE SOUND OF HIS METALLIC LIMBS",
+		"HITTING THE FLOOR. HIS DEATH MOAN GURGLES" ,
+		"OUT THROUGH THE MESS YOU LEFT OF HIS FACE.",
+		"",
+		"THIS RIDE IS CLOSED."
+}
+
+map MAP09
+{
+	LevelName = "March of the Demons"
+	Next = "MAP05"
+	Music = "D_DDTBLU"
+	SkyTexture = "SKY1"
+	ParTime = 0
+}

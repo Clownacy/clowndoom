@@ -2,11 +2,16 @@
 
 #include <stdarg.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "i_system.h"
 #include "w_wad.h"
 
 UMapInfo umapinfo;
+
+static const char umapinfo_the_ultimate_doom[] = {
+	#include "umapinfo/defaults/The Ultimate Doom.umapinfo.h"
+};
 
 /* TODO: Is there a better way to handle this? */
 void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, const UMapInfoState* const state, const char* const message, ...)
@@ -22,6 +27,18 @@ void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, c
 	va_end(args);
 }
 
+static void ApplyUMapInfo(const char* const data, const size_t size)
+{
+	if (!UMapInfo_Apply(&umapinfo, data, size))
+		I_Error("Bad UMAPINFO");
+}
+
+void UMapInfo_LoadDefault(void)
+{
+	memset(&umapinfo, 0, sizeof(umapinfo));
+	ApplyUMapInfo(umapinfo_the_ultimate_doom, CC_COUNT_OF(umapinfo_the_ultimate_doom));
+}
+
 void UMapInfo_LoadFromCurrentWAD(void)
 {
 	/* Apply this WAD's UMAPINFO over the current one. */
@@ -35,8 +52,7 @@ void UMapInfo_LoadFromCurrentWAD(void)
 		if (lump_buffer != NULL)
 		{
 			W_ReadLump(lump_number, lump_buffer);
-			if (!UMapInfo_Apply(&umapinfo, lump_buffer, lump_size))
-				I_Error("Bad UMAPINFO");
+			ApplyUMapInfo(lump_buffer, lump_size);
 			free(lump_buffer);
 		}
 	}

@@ -5,6 +5,7 @@
 
 extern UMapInfo umapinfo;
 
+void UMapInfo_LoadDefault(void);
 void UMapInfo_LoadFromCurrentWAD(void);
 
 #endif /* __M_UMAPINFO__ */
