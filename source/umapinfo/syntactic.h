@@ -46,7 +46,7 @@
 #   define UMAPINFO_DEBUG 0
 #  endif
 # else /* ! defined YYDEBUG */
-#  define UMAPINFO_DEBUG 1
+#  define UMAPINFO_DEBUG 0
 # endif /* ! defined YYDEBUG */
 #endif  /* ! defined UMAPINFO_DEBUG */
 #if UMAPINFO_DEBUG
@@ -189,7 +189,7 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
 #if ! defined UMAPINFO_STYPE && ! defined UMAPINFO_STYPE_IS_DECLARED
 union UMAPINFO_STYPE
 {
-#line 205 "syntactic.y"
+#line 207 "syntactic.y"
 
 	cc_bool boolean;
 	unsigned long unsigned_long;

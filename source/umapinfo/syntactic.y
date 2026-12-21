@@ -124,6 +124,7 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
 #include <string.h>
 
 int umapinfo_lex(UMAPINFO_STYPE *yylval_param, void *yyscanner);
+CC_ATTRIBUTE_PRINTF(4, 5)
 void umapinfo_error(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message, ...);
 
 cc_bool ParseMapNameEXMX(Map *map, const char *string)
