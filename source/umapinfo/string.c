@@ -22,8 +22,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "strcmpci.h"
-
 static char string_dummy_buffer[] = "";
 
 void StringView_Create(StringView* const view, const char* const source_buffer, const size_t source_length)
@@ -41,18 +39,9 @@ cc_bool StringView_Compare(const StringView* const view, const StringView* const
 	return StringView_Length(view) == StringView_Length(other_view) && memcmp(StringView_Data(view), StringView_Data(other_view), StringView_Length(view)) == 0;
 }
 
-cc_bool StringView_CompareCStrCaseInsensitive(const StringView* const view, const char* const c_string)
-{
-	assert(view != NULL && c_string != NULL);
-
-	return StringView_Length(view) != 0 && strncmpci(StringView_Data(view), c_string, StringView_Length(view)) == 0;
-}
-
-size_t StringView_Find(const StringView* const view, const StringView* const sub_view, const size_t position, const cc_bool case_insensitive)
+size_t StringView_Find(const StringView* const view, const StringView* const sub_view, const size_t position)
 {
 	size_t i;
-
-	const MemoryComparisionFunction compare = case_insensitive ? memcasecmp : memcmp;
 
 	assert(view != NULL && sub_view != NULL);
 
@@ -60,7 +49,7 @@ size_t StringView_Find(const StringView* const view, const StringView* const sub
 		return STRING_POSITION_INVALID;
 
 	for (i = position; i <= StringView_Length(view) - StringView_Length(sub_view); ++i)
-		if (compare(&StringView_At(view, i), StringView_Data(sub_view), StringView_Length(sub_view)) == 0)
+		if (memcmp(&StringView_At(view, i), StringView_Data(sub_view), StringView_Length(sub_view)) == 0)
 			return i;
 
 	return STRING_POSITION_INVALID;
