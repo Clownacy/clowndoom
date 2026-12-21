@@ -473,7 +473,7 @@ setting
 		}
 		else
 		{
-			BossAction* const boss_action = &new_list[umapinfo->total_episode_metadata - 1];
+			BossAction* const boss_action = &new_list[bossactionlist->total_actions - 1];
 
 			bossactionlist->actions = new_list;
 
