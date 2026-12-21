@@ -85,6 +85,8 @@ target_sources(clowndoom PRIVATE
 	"source/m_misc.h"
 	"source/m_random.c"
 	"source/m_random.h"
+	"source/m_umapinfo.c"
+	"source/m_umapinfo.h"
 	"source/m_swap.h"
 	"source/p_ceilng.c"
 	"source/p_doors.c"

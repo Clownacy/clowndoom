@@ -1,0 +1,10 @@
+#ifndef __M_UMAPINFO__
+#define __M_UMAPINFO__
+
+#include "umapinfo/umapinfo.h"
+
+extern UMapInfo umapinfo;
+
+void UMapInfo_LoadFromCurrentWAD(void);
+
+#endif /* __M_UMAPINFO__ */
