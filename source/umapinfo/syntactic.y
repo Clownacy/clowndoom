@@ -107,6 +107,8 @@ typedef struct UMapInfoState
 cc_bool ParseMapNameEXMX(Map *map, const char *string);
 cc_bool ParseMapNameMAPXX(Map *map, const char *string);
 
+void DestroyUMapInfo(UMapInfo *umapinfo);
+
 }
 
 %code provides {
@@ -144,6 +146,58 @@ cc_bool ParseMapNameMAPXX(Map *map, const char *string)
 static cc_bool ParseMapName(Map *map, const char *string)
 {
 	return ParseMapNameEXMX(map, string) || ParseMapNameMAPXX(map, string);
+}
+
+void DestroyUMapInfo(UMapInfo* const umapinfo)
+{
+	unsigned int episode_index;
+
+	for (episode_index = 0; episode_index < umapinfo->total_episode_metadata; ++episode_index)
+	{
+		EpisodeMetadata* const episode_metadata = &umapinfo->episode_metadata[episode_index];
+
+		String_Destroy(&episode_metadata->patch);
+		String_Destroy(&episode_metadata->name);
+		String_Destroy(&episode_metadata->key);
+	}
+
+	free(umapinfo->episode_metadata);
+
+	for (episode_index = 0; episode_index < umapinfo->total_episodes; ++episode_index)
+	{
+		Episode* const episode = &umapinfo->episodes[episode_index];
+		unsigned int map_index;
+
+		for (map_index = 0; map_index < episode->total_maps; ++map_index)
+		{
+			MapInfo* const map = &episode->maps[map_index];
+
+			String_Destroy(&map->levelname);
+			String_Destroy(&map->label);
+			String_Destroy(&map->author);
+			String_Destroy(&map->levelpic);
+
+			String_Destroy(&map->skytexture);
+			String_Destroy(&map->music);
+			String_Destroy(&map->exitpic);
+			String_Destroy(&map->enterpic);
+
+			String_Destroy(&map->endpic);
+
+			String_Destroy(&map->endpalette);
+
+			String_Destroy(&map->intertext);
+			String_Destroy(&map->intertextsecret);
+			String_Destroy(&map->interbackdrop);
+			String_Destroy(&map->intermusic);
+
+			free(map->bossactionlist.actions);
+		}
+
+		free(episode->maps);
+	}
+
+	free(umapinfo->episodes);
 }
 
 }

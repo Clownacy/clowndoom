@@ -187,7 +187,7 @@ cc_bool ParseMapNameMAPXX(Map *map, const char *string);
 #if ! defined UMAPINFO_STYPE && ! defined UMAPINFO_STYPE_IS_DECLARED
 union UMAPINFO_STYPE
 {
-#line 151 "syntactic.y"
+#line 203 "syntactic.y"
 
 	cc_bool boolean;
 	unsigned long unsigned_long;
