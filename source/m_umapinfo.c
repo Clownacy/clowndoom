@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "doomstat.h"
 #include "i_system.h"
 #include "w_wad.h"
 
@@ -11,6 +12,26 @@ UMapInfo umapinfo;
 
 static const char umapinfo_the_ultimate_doom[] = {
 	#include "umapinfo/defaults/The Ultimate Doom.umapinfo.h"
+};
+
+static const char umapinfo_doom_ii[] = {
+	#include "umapinfo/defaults/Doom II.umapinfo.h"
+};
+
+static const char umapinfo_tnt_evilution[] = {
+	#include "umapinfo/defaults/TNT Evilution.umapinfo.h"
+};
+
+static const char umapinfo_the_plutonia_experiment[] = {
+	#include "umapinfo/defaults/The Plutonia Experiment.umapinfo.h"
+};
+
+static const char umapinfo_master_levels_for_doom_ii[] = {
+	#include "umapinfo/defaults/Master Levels for Doom II.umapinfo.h"
+};
+
+static const char umapinfo_no_rest_for_the_living[] = {
+	#include "umapinfo/defaults/No Rest for the Living.umapinfo.h"
 };
 
 /* TODO: Is there a better way to handle this? */
@@ -36,7 +57,38 @@ static void ApplyUMapInfo(const char* const data, const size_t size)
 void UMapInfo_LoadDefault(void)
 {
 	memset(&umapinfo, 0, sizeof(umapinfo));
-	ApplyUMapInfo(umapinfo_the_ultimate_doom, CC_COUNT_OF(umapinfo_the_ultimate_doom));
+
+	switch ( gamemission )
+	{
+		default:
+		case none:
+			/* Uh oh. */
+		case doom:
+			ApplyUMapInfo(umapinfo_the_ultimate_doom, CC_COUNT_OF(umapinfo_the_ultimate_doom));
+			break;
+
+		case doom2:
+			ApplyUMapInfo(umapinfo_doom_ii, CC_COUNT_OF(umapinfo_doom_ii));
+			break;
+
+		case pack_plut:
+			ApplyUMapInfo(umapinfo_the_plutonia_experiment, CC_COUNT_OF(umapinfo_the_plutonia_experiment));
+			break;
+
+		case pack_tnt:
+			ApplyUMapInfo(umapinfo_tnt_evilution, CC_COUNT_OF(umapinfo_tnt_evilution));
+			break;
+
+		case pack_master:
+			ApplyUMapInfo(umapinfo_doom_ii, CC_COUNT_OF(umapinfo_doom_ii));
+			ApplyUMapInfo(umapinfo_master_levels_for_doom_ii, CC_COUNT_OF(umapinfo_master_levels_for_doom_ii));
+			break;
+
+		case pack_nerve:
+			ApplyUMapInfo(umapinfo_doom_ii, CC_COUNT_OF(umapinfo_doom_ii));
+			ApplyUMapInfo(umapinfo_no_rest_for_the_living, CC_COUNT_OF(umapinfo_no_rest_for_the_living));
+			break;
+	}
 }
 
 void UMapInfo_LoadFromCurrentWAD(void)

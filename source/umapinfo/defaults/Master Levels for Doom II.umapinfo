@@ -1,0 +1,150 @@
+MAP MAP01
+{
+	levelname = "Attack"
+	skytexture = "SKY1"
+}
+
+MAP MAP02
+{
+	levelname = "Canyon"
+	skytexture = "SKY1"
+}
+
+MAP MAP03
+{
+	levelname = "The Catwalk"
+	skytexture = "SKY1"
+}
+
+MAP MAP04
+{
+	levelname = "The Combine"
+	skytexture = "SKY1"
+}
+
+MAP MAP05
+{
+	levelname = "The Fistula"
+	skytexture = "SKY1"
+}
+
+MAP MAP06
+{
+	levelname = "The Garrison"
+	skytexture = "SKY1"
+	intertext = clear
+}
+
+MAP MAP07
+{
+	levelname = "Titan Manor"
+	skytexture = "SKY1"
+	bossaction = clear
+}
+
+MAP MAP08
+{
+	levelname = "Paradox"
+	skytexture = "SKY1"
+}
+
+MAP MAP09
+{
+	levelname = "Subspace"
+	skytexture = "SKY1"
+}
+
+MAP MAP10
+{
+	levelname = "Subterra"
+	skytexture = "SKY1"
+}
+
+MAP MAP11
+{
+	levelname = "Trapped on Titan"
+	skytexture = "SKY1"
+	intertext = clear
+}
+
+MAP MAP12
+{
+	levelname = "Virgil's Lead"
+	skytexture = "SKY2"
+}
+
+MAP MAP13
+{
+	levelname = "Minos' Judgement"
+	skytexture = "SKY2"
+}
+
+MAP MAP14
+{
+	levelname = "Bloodsea Keep"
+	skytexture = "SKY2"
+	bossaction = clear
+	bossaction = Fatso, 23, 666
+	bossaction = Arachnotron, 30, 667
+}
+
+MAP MAP15
+{
+	levelname = "Mephisto's Maosoleum"
+	next = "MAP16"
+	nextsecret = "MAP16"
+	skytexture = "SKY2"
+	intertext = clear
+	bossaction = clear
+	bossaction = Fatso, 23, 666
+	bossaction = Arachnotron, 30, 667
+}
+
+MAP MAP16
+{
+	levelname = "Nessus"
+	skytexture = "SKY2"
+}
+
+MAP MAP17
+{
+	levelname = "Geryon"
+	skytexture = "SKY2"
+}
+
+MAP MAP18
+{
+	levelname = "Vesperas"
+	skytexture = "SKY2"
+}
+
+MAP MAP19
+{
+	levelname = "Black Tower"
+	skytexture = "SKY2"
+}
+
+MAP MAP20
+{
+	levelname = "The Express Elevator to Hell"
+	nextsecret = "MAP21"
+	skytexture = "SKY3"
+	endcast = true
+	interbackdrop = "BOSSBACK"
+	intermusic = "D_READ_M"
+	intertext = "CONGRATULATIONS YOU HAVE FINISHED...",
+		"",
+		"THE MASTER LEVELS"
+}
+
+MAP MAP21
+{
+	levelname = "Bad Dream"
+	skytexture = "SKY3"
+	endcast = true
+	interbackdrop = "BOSSBACK"
+	intermusic = "D_READ_M"
+	intertext = "CONGRATULATIONS YOU HAVE FINISHED...",
+		"",
+		"THE MASTER LEVELS"
+}

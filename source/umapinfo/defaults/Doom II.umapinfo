@@ -1,0 +1,583 @@
+MAP MAP01
+{
+	levelname = "Entryway"
+	label = "MAP01"
+	levelpic = "CWILV00"
+	next = "MAP02"
+	nextsecret = "MAP02"
+	skytexture = "SKY1"
+	music = "D_RUNNIN"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 30
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP02
+{
+	levelname = "Underhalls"
+	label = "MAP02"
+	levelpic = "CWILV01"
+	next = "MAP03"
+	nextsecret = "MAP03"
+	skytexture = "SKY1"
+	music = "D_STALKS"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP03
+{
+	levelname = "The Gantlet"
+	label = "MAP03"
+	levelpic = "CWILV02"
+	next = "MAP04"
+	nextsecret = "MAP04"
+	skytexture = "SKY1"
+	music = "D_COUNTD"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 120
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP04
+{
+	levelname = "The Focus"
+	label = "MAP04"
+	levelpic = "CWILV03"
+	next = "MAP05"
+	nextsecret = "MAP05"
+	skytexture = "SKY1"
+	music = "D_BETWEE"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 120
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP05
+{
+	levelname = "The Waste Tunnels"
+	label = "MAP05"
+	levelpic = "CWILV04"
+	next = "MAP06"
+	nextsecret = "MAP06"
+	skytexture = "SKY1"
+	music = "D_DOOM"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP06
+{
+	levelname = "The Crusher"
+	label = "MAP06"
+	levelpic = "CWILV05"
+	next = "MAP07"
+	nextsecret = "MAP07"
+	skytexture = "SKY1"
+	music = "D_THE_DA"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+	interbackdrop = "SLIME16"
+	intermusic = "D_READ_M"
+	intertext = "YOU HAVE ENTERED DEEPLY INTO THE INFESTED",
+		"STARPORT. BUT SOMETHING IS WRONG. THE",
+		"MONSTERS HAVE BROUGHT THEIR OWN REALITY",
+		"WITH THEM, AND THE STARPORT'S TECHNOLOGY",
+		"IS BEING SUBVERTED BY THEIR PRESENCE.",
+		"",
+		"AHEAD, YOU SEE AN OUTPOST OF HELL, A",
+		"FORTIFIED ZONE. IF YOU CAN GET PAST IT,",
+		"YOU CAN PENETRATE INTO THE HAUNTED HEART",
+		"OF THE STARBASE AND FIND THE CONTROLLING",
+		"SWITCH WHICH HOLDS EARTH'S POPULATION",
+		"HOSTAGE."
+}
+
+MAP MAP07
+{
+	levelname = "Dead Simple"
+	label = "MAP07"
+	levelpic = "CWILV06"
+	next = "MAP08"
+	nextsecret = "MAP08"
+	skytexture = "SKY1"
+	music = "D_SHAWN"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 120
+	endgame = false
+	bossaction = clear
+	bossaction = Fatso, 23, 666
+	bossaction = Arachnotron, 30, 667
+}
+
+MAP MAP08
+{
+	levelname = "Tricks and Traps"
+	label = "MAP08"
+	levelpic = "CWILV07"
+	next = "MAP09"
+	nextsecret = "MAP09"
+	skytexture = "SKY1"
+	music = "D_DDTBLU"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 120
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP09
+{
+	levelname = "The Pit"
+	label = "MAP09"
+	levelpic = "CWILV08"
+	next = "MAP10"
+	nextsecret = "MAP10"
+	skytexture = "SKY1"
+	music = "D_IN_CIT"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 270
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP10
+{
+	levelname = "Refueling Base"
+	label = "MAP10"
+	levelpic = "CWILV09"
+	next = "MAP11"
+	nextsecret = "MAP11"
+	skytexture = "SKY1"
+	music = "D_DEAD"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP11
+{
+	levelname = "'O' of Destruction!"
+	label = "MAP11"
+	levelpic = "CWILV10"
+	next = "MAP12"
+	nextsecret = "MAP12"
+	skytexture = "SKY1"
+	music = "D_STLKS2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 210
+	endgame = false
+	bossaction = clear
+	interbackdrop = "RROCK14"
+	intermusic = "D_READ_M"
+	intertext = "YOU HAVE WON! YOUR VICTORY HAS ENABLED",
+		"HUMANKIND TO EVACUATE EARTH AND ESCAPE",
+		"THE NIGHTMARE. NOW YOU ARE THE ONLY",
+		"HUMAN LEFT ON THE FACE OF THE PLANET.",
+		"CANNIBAL MUTATIONS, CARNIVOROUS ALIENS,",
+		"AND EVIL SPIRITS ARE YOUR ONLY NEIGHBORS.",
+		"YOU SIT BACK AND WAIT FOR DEATH, CONTENT",
+		"THAT YOU HAVE SAVED YOUR SPECIES.",
+		"",
+		"BUT THEN, EARTH CONTROL BEAMS DOWN A",
+		"MESSAGE FROM SPACE: \"SENSORS HAVE LOCATED",
+		"THE SOURCE OF THE ALIEN INVASION. IF YOU",
+		"GO THERE, YOU MAY BE ABLE TO BLOCK THEIR",
+		"ENTRY. THE ALIEN BASE IS IN THE HEART OF",
+		"YOUR OWN HOME CITY, NOT FAR FROM THE",
+		"STARPORT.\" SLOWLY AND PAINFULLY YOU GET",
+		"UP AND RETURN TO THE FRAY."
+}
+
+MAP MAP12
+{
+	levelname = "The Factory"
+	label = "MAP12"
+	levelpic = "CWILV11"
+	next = "MAP13"
+	nextsecret = "MAP13"
+	skytexture = "SKY2"
+	music = "D_THEDA2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP13
+{
+	levelname = "Downtown"
+	label = "MAP13"
+	levelpic = "CWILV12"
+	next = "MAP14"
+	nextsecret = "MAP14"
+	skytexture = "SKY2"
+	music = "D_DOOM2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP14
+{
+	levelname = "The Inmost Dens"
+	label = "MAP14"
+	levelpic = "CWILV13"
+	next = "MAP15"
+	nextsecret = "MAP15"
+	skytexture = "SKY2"
+	music = "D_DDTBL2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP15
+{
+	levelname = "Industrial Zone"
+	label = "MAP15"
+	levelpic = "CWILV14"
+	next = "MAP16"
+	nextsecret = "MAP31"
+	skytexture = "SKY2"
+	music = "D_RUNNI2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 210
+	endgame = false
+	bossaction = clear
+	interbackdrop = "RROCK13"
+	intermusic = "D_READ_M"
+	intertextsecret = "CONGRATULATIONS, YOU'VE FOUND THE SECRET",
+		"LEVEL! LOOKS LIKE IT'S BEEN BUILT BY",
+		"HUMANS, RATHER THAN DEMONS. YOU WONDER",
+		"WHO THE INMATES OF THIS CORNER OF HELL",
+		"WILL BE."
+}
+
+MAP MAP16
+{
+	levelname = "Suburbs"
+	label = "MAP16"
+	levelpic = "CWILV15"
+	next = "MAP17"
+	nextsecret = "MAP17"
+	skytexture = "SKY2"
+	music = "D_DEAD2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP17
+{
+	levelname = "Tenements"
+	label = "MAP17"
+	levelpic = "CWILV16"
+	next = "MAP18"
+	nextsecret = "MAP18"
+	skytexture = "SKY2"
+	music = "D_STLKS3"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 420
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP18
+{
+	levelname = "The Courtyard"
+	label = "MAP18"
+	levelpic = "CWILV17"
+	next = "MAP19"
+	nextsecret = "MAP19"
+	skytexture = "SKY2"
+	music = "D_ROMERO"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP19
+{
+	levelname = "The Citadel"
+	label = "MAP19"
+	levelpic = "CWILV18"
+	next = "MAP20"
+	nextsecret = "MAP20"
+	skytexture = "SKY2"
+	music = "D_SHAWN2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 210
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP20
+{
+	levelname = "Gotcha!"
+	label = "MAP20"
+	levelpic = "CWILV19"
+	next = "MAP21"
+	nextsecret = "MAP21"
+	skytexture = "SKY2"
+	music = "D_MESSAG"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+	interbackdrop = "RROCK07"
+	intermusic = "D_READ_M"
+	intertext = "YOU ARE AT THE CORRUPT HEART OF THE CITY,",
+		"SURROUNDED BY THE CORPSES OF YOUR ENEMIES.",
+		"YOU SEE NO WAY TO DESTROY THE CREATURES'",
+		"ENTRYWAY ON THIS SIDE, SO YOU CLENCH YOUR",
+		"TEETH AND PLUNGE THROUGH IT.",
+		"",
+		"THERE MUST BE A WAY TO CLOSE IT ON THE",
+		"OTHER SIDE. WHAT DO YOU CARE IF YOU'VE",
+		"GOT TO GO THROUGH HELL TO GET TO IT?"
+}
+
+MAP MAP21
+{
+	levelname = "Nirvana"
+	label = "MAP21"
+	levelpic = "CWILV20"
+	next = "MAP22"
+	nextsecret = "MAP22"
+	skytexture = "SKY3"
+	music = "D_COUNT2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 240
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP22
+{
+	levelname = "The Catacombs"
+	label = "MAP22"
+	levelpic = "CWILV21"
+	next = "MAP23"
+	nextsecret = "MAP23"
+	skytexture = "SKY3"
+	music = "D_DDTBL3"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP23
+{
+	levelname = "Barrels o' Fun"
+	label = "MAP23"
+	levelpic = "CWILV22"
+	next = "MAP24"
+	nextsecret = "MAP24"
+	skytexture = "SKY3"
+	music = "D_AMPIE"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 180
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP24
+{
+	levelname = "The Chasm"
+	label = "MAP24"
+	levelpic = "CWILV23"
+	next = "MAP25"
+	nextsecret = "MAP25"
+	skytexture = "SKY3"
+	music = "D_THEDA3"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP25
+{
+	levelname = "Bloodfalls"
+	label = "MAP25"
+	levelpic = "CWILV24"
+	next = "MAP26"
+	nextsecret = "MAP26"
+	skytexture = "SKY3"
+	music = "D_ADRIAN"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP26
+{
+	levelname = "The Abandoned Mines"
+	label = "MAP26"
+	levelpic = "CWILV25"
+	next = "MAP27"
+	nextsecret = "MAP27"
+	skytexture = "SKY3"
+	music = "D_MESSG2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 300
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP27
+{
+	levelname = "Monster Condo"
+	label = "MAP27"
+	levelpic = "CWILV26"
+	next = "MAP28"
+	nextsecret = "MAP28"
+	skytexture = "SKY3"
+	music = "D_ROMER2"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 330
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP28
+{
+	levelname = "The Spirit World"
+	label = "MAP28"
+	levelpic = "CWILV27"
+	next = "MAP29"
+	nextsecret = "MAP29"
+	skytexture = "SKY3"
+	music = "D_TENSE"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 420
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP29
+{
+	levelname = "The Living End"
+	label = "MAP29"
+	levelpic = "CWILV28"
+	next = "MAP30"
+	nextsecret = "MAP30"
+	skytexture = "SKY3"
+	music = "D_SHAWN3"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 300
+	endgame = false
+	bossaction = clear
+}
+
+MAP MAP30
+{
+	levelname = "Icon of Sin"
+	label = "MAP30"
+	levelpic = "CWILV29"
+	skytexture = "SKY3"
+	music = "D_OPENIN"
+	exitpic = "INTERPIC"
+	partime = 180
+	bossaction = clear
+	endcast = true
+	interbackdrop = "BOSSBACK"
+	intermusic = "D_READ_M"
+	intertext = "THE HORRENDOUS VISAGE OF THE BIGGEST",
+		"DEMON YOU'VE EVER SEEN CRUMBLES BEFORE",
+		"YOU, AFTER YOU PUMP YOUR ROCKETS INTO",
+		"HIS EXPOSED BRAIN. THE MONSTER SHRIVELS",
+		"UP AND DIES, ITS THRASHING LIMBS",
+		"DEVASTATING UNTOLD MILES OF HELL'S",
+		"SURFACE.",
+		"",
+		"YOU'VE DONE IT. THE INVASION IS OVER.",
+		"EARTH IS SAVED. HELL IS A WRECK. YOU",
+		"WONDER WHERE BAD FOLKS WILL GO WHEN THEY",
+		"DIE, NOW. WIPING THE SWEAT FROM YOUR",
+		"FOREHEAD YOU BEGIN THE LONG TREK BACK",
+		"HOME. REBUILDING EARTH OUGHT TO BE A",
+		"LOT MORE FUN THAN RUINING IT WAS."
+}
+
+MAP MAP31
+{
+	levelname = "Wolfenstein"
+	label = "MAP31"
+	levelpic = "CWILV30"
+	next = "MAP16"
+	nextsecret = "MAP32"
+	skytexture = "SKY3"
+	music = "D_EVIL"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 120
+	endgame = false
+	bossaction = clear
+	interbackdrop = "RROCK19"
+	intermusic = "D_READ_M"
+	intertextsecret = "CONGRATULATIONS, YOU'VE FOUND THE",
+		"SUPER SECRET LEVEL! YOU'D BETTER",
+		"BLAZE THROUGH THIS ONE!"
+}
+
+MAP MAP32
+{
+	levelname = "Grosse"
+	label = "MAP32"
+	levelpic = "CWILV31"
+	next = "MAP16"
+	nextsecret = "MAP16"
+	skytexture = "SKY3"
+	music = "D_ULTIMA"
+	exitpic = "INTERPIC"
+	enterpic = "INTERPIC"
+	partime = 30
+	endgame = false
+	bossaction = clear
+}
