@@ -312,9 +312,6 @@ static int              NUMCMAPS;
 
 /*      GRAPHICS */
 
-/* background (map of levels). */
-static patch_t*         bg;
-
 /* You Are Here graphic */
 static patch_t*         yah[2];
 
@@ -719,12 +716,20 @@ void WI_updateNoState(void) {
 
 static cc_bool          snl_pointeron = cc_false;
 
+static void WI_drawBackground(const char* lump_name)
+{
+	patch_t* bg = (patch_t*)W_CacheLumpName(lump_name, PU_CACHE);
+	V_ClearScreen(SCREEN_BACK);
+	V_DrawPatch(SCREENWIDTH/2-160*HUD_SCALE, SCREENHEIGHT/2-100*HUD_SCALE, SCREEN_BACK, bg);
+}
 
 void WI_initShowNextLoc(void)
 {
 	state = ShowNextLoc;
 	acceleratestage = cc_false;
 	cnt = SHOWNEXTLOCDELAY * TICRATE;
+
+	WI_drawBackground(String_CStr(&current_umapinfo->enterpic));
 
 	WI_initAnimatedBack();
 }
@@ -1514,12 +1519,8 @@ void WI_loadData(void)
 	char        name[9];
 	anim_t*     a;
 
-	/* TODO: enterpic umapinfo. */
-
 	/* background */
-	bg = (patch_t*)W_CacheLumpName(String_CStr(&current_umapinfo->exitpic), PU_CACHE);
-	V_ClearScreen(SCREEN_BACK);
-	V_DrawPatch(SCREENWIDTH/2-160*HUD_SCALE, SCREENHEIGHT/2-100*HUD_SCALE, SCREEN_BACK, bg);
+	WI_drawBackground(String_CStr(&current_umapinfo->exitpic));
 
 
 	/* UNUSED unsigned char *pic = screens[SCREEN_BACK]; */
