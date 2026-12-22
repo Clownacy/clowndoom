@@ -247,6 +247,8 @@ void DestroyUMapInfo(UMapInfo* const umapinfo)
 %token<unsigned_long> TOKEN_THINGTYPE
 %token<string> TOKEN_STRING
 
+%type<string> intertext
+
 %start map_info_list
 
 %%
@@ -310,20 +312,19 @@ map_info_header
 intertext
 	: TOKEN_STRING
 	{
-		state->current_map->intertext = $1;
+		$$ = $1;
 	}
 	| intertext ',' TOKEN_STRING
 	{
 		/* Combine the multiple string arguments into a single string, with newlines inserted between them. */
-		String* const intertext = &state->current_map->intertext;
-		const size_t initial_intertext_length = String_Length(intertext);
+		const size_t initial_intertext_length = String_Length(&$$);
 
-		if (!String_ResizeNoFill(intertext, initial_intertext_length + 1 + String_Length(&$3)))
+		if (!String_ResizeNoFill(&$$, initial_intertext_length + 1 + String_Length(&$3)))
 			YYNOMEM;
 
-		String_At(intertext, initial_intertext_length) = '\n';
+		String_At(&$$, initial_intertext_length) = '\n';
 
-		memcpy(&String_At(intertext, initial_intertext_length + 1), String_Data(&$3), String_Length(&$3));
+		memcpy(&String_At(&$$, initial_intertext_length + 1), String_Data(&$3), String_Length(&$3));
 		String_Destroy(&$3);
 	}
 	;
@@ -416,12 +417,13 @@ setting
 	}
 	| TOKEN_INTERTEXT '=' intertext
 	{
+		state->current_map->intertext = $3;
 	}
 	| TOKEN_INTERTEXT '=' TOKEN_CLEAR
 	{
 		String_CreateBlank(&state->current_map->intertext);
 	}
-	| TOKEN_INTERTEXTSECRET '=' TOKEN_STRING
+	| TOKEN_INTERTEXTSECRET '=' intertext
 	{
 		state->current_map->intertextsecret = $3;
 	}

@@ -26,7 +26,7 @@ void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, c
 
 static cc_bool FileBuffer_Create(FileBuffer* const file_buffer, const char* const file_path)
 {
-	FILE* const file = fopen(file_path, "r");
+	FILE* const file = fopen(file_path, "rb");
 
 	if (file != NULL)
 	{

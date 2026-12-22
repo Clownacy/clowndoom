@@ -627,11 +627,11 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,   255,   255,   256,   260,   264,   311,   315,   332,   333,
-     337,   341,   345,   349,   353,   357,   365,   373,   377,   381,
-     385,   389,   393,   397,   401,   405,   409,   413,   417,   420,
-     424,   428,   432,   436,   440,   459,   465,   485,   493,   497,
-     501
+       0,   257,   257,   258,   262,   266,   313,   317,   333,   334,
+     338,   342,   346,   350,   354,   358,   366,   374,   378,   382,
+     386,   390,   394,   398,   402,   406,   410,   414,   418,   422,
+     426,   430,   434,   438,   442,   461,   467,   487,   495,   499,
+     503
 };
 #endif
 
@@ -668,7 +668,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-6)
+#define YYPACT_NINF (-16)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -682,17 +682,17 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      31,    -1,    32,    -6,     0,    -6,    -6,    -6,    58,    -4,
+      31,    -1,    32,   -16,     0,   -16,   -16,   -16,    58,    -4,
       -2,     1,     2,     3,     4,     5,     6,     7,     8,     9,
       10,    11,    12,    13,    14,    15,    16,    17,    49,    50,
-      51,    52,    53,    54,    55,    -5,    -6,    60,    22,    61,
+      51,    52,    53,    54,    55,    -5,   -16,    60,    22,    61,
       62,    63,    64,    65,    66,    67,    68,    71,    74,    72,
       75,    73,    78,    79,    23,    24,    76,    77,    25,    27,
-      81,    82,    83,    -6,    -6,    -6,    -6,    -6,    -6,    -6,
-      -6,    -6,    -6,    -6,    -6,    -6,    -6,    -6,    -6,    -6,
-      -6,    -6,    -6,    -6,    -6,    80,    -6,    -6,    -6,    -6,
-      -6,    84,    -6,    85,    -6,    -6,    -6,    86,    89,    87,
-      -6,    88,    90,    92,    96,    -6,    -6
+      81,    82,    83,   -16,   -16,   -16,   -16,   -16,   -16,   -16,
+     -16,   -16,   -16,   -16,   -16,   -16,   -16,   -16,   -16,   -16,
+     -16,   -16,   -16,   -16,   -16,    80,   -16,    80,   -16,   -16,
+     -16,    84,   -16,    85,   -16,   -16,   -16,    86,    89,    87,
+     -16,    88,    90,    92,    96,   -16,   -16
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -716,7 +716,7 @@ static const yytype_int8 yydefact[] =
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -6,    -6,    37,    -6,    -6,    -6,    91
+     -16,   -16,    37,   -16,   -15,   -16,    91
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -734,9 +734,9 @@ static const yytype_int8 yytable[] =
       19,    20,    21,    22,    23,    24,    25,    26,    27,    28,
       29,    30,    31,    32,    33,    34,    66,    83,    86,    90,
        5,    92,     6,    63,     1,     1,    37,     8,    38,     7,
-       0,    39,    40,    41,    42,    43,    44,    45,    46,    47,
+      87,    39,    40,    41,    42,    43,    44,    45,    46,    47,
       48,    49,    50,    51,    52,    53,    54,    55,    67,    84,
-      87,    91,    93,     9,    10,    11,    12,    13,    14,    15,
+      84,    91,    93,     9,    10,    11,    12,    13,    14,    15,
       16,    17,    18,    19,    20,    21,    22,    23,    24,    25,
       26,    27,    28,    29,    30,    31,    32,    33,    34,    56,
       57,    58,    59,    60,    61,    62,    65,    68,    69,    70,
@@ -752,7 +752,7 @@ static const yytype_int8 yycheck[] =
       15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
       25,    26,    27,    28,    29,    30,     4,     4,     4,     4,
       31,     4,     0,    38,     3,     3,    40,    37,    40,     2,
-      -1,    40,    40,    40,    40,    40,    40,    40,    40,    40,
+      55,    40,    40,    40,    40,    40,    40,    40,    40,    40,
       40,    40,    40,    40,    40,    40,    40,    40,    36,    36,
       36,    36,    35,     5,     6,     7,     8,     9,    10,    11,
       12,    13,    14,    15,    16,    17,    18,    19,    20,    21,
@@ -776,7 +776,7 @@ static const yytype_int8 yystos[] =
       40,    40,    40,    40,    40,    40,    40,    40,    40,    40,
       40,    40,    40,    38,    47,    36,     4,    36,    36,    36,
       36,    36,    36,    36,    36,    36,    34,    32,    36,    32,
-      36,    32,    32,     4,    36,    45,     4,    36,    36,    36,
+      36,    32,    32,     4,    36,    45,     4,    45,    36,    36,
        4,    36,     4,    35,    33,    33,    33,    39,    39,    39,
       36,    36,    34,    39,    39,    36,    34
 };
@@ -1544,7 +1544,7 @@ yyreduce:
   switch (yyn)
     {
   case 5: /* map_info_header: TOKEN_MAP TOKEN_MAPNAME  */
-#line 265 "syntactic.y"
+#line 267 "syntactic.y"
         {
 		Episode *episode;
 
@@ -1592,73 +1592,72 @@ yyreduce:
     break;
 
   case 6: /* intertext: TOKEN_STRING  */
-#line 312 "syntactic.y"
+#line 314 "syntactic.y"
         {
-		state->current_map->intertext = (yyvsp[0].string);
+		(yyval.string) = (yyvsp[0].string);
 	}
 #line 1600 "syntactic.c"
     break;
 
   case 7: /* intertext: intertext ',' TOKEN_STRING  */
-#line 316 "syntactic.y"
+#line 318 "syntactic.y"
         {
 		/* Combine the multiple string arguments into a single string, with newlines inserted between them. */
-		String* const intertext = &state->current_map->intertext;
-		const size_t initial_intertext_length = String_Length(intertext);
+		const size_t initial_intertext_length = String_Length(&(yyval.string));
 
-		if (!String_ResizeNoFill(intertext, initial_intertext_length + 1 + String_Length(&(yyvsp[0].string))))
+		if (!String_ResizeNoFill(&(yyval.string), initial_intertext_length + 1 + String_Length(&(yyvsp[0].string))))
 			YYNOMEM;
 
-		String_At(intertext, initial_intertext_length) = '\n';
+		String_At(&(yyval.string), initial_intertext_length) = '\n';
 
-		memcpy(&String_At(intertext, initial_intertext_length + 1), String_Data(&(yyvsp[0].string)), String_Length(&(yyvsp[0].string)));
+		memcpy(&String_At(&(yyval.string), initial_intertext_length + 1), String_Data(&(yyvsp[0].string)), String_Length(&(yyvsp[0].string)));
 		String_Destroy(&(yyvsp[0].string));
 	}
-#line 1618 "syntactic.c"
+#line 1617 "syntactic.c"
     break;
 
   case 10: /* setting: TOKEN_LEVELNAME '=' TOKEN_STRING  */
-#line 338 "syntactic.y"
+#line 339 "syntactic.y"
         {
 		state->current_map->levelname = (yyvsp[0].string);
 	}
-#line 1626 "syntactic.c"
+#line 1625 "syntactic.c"
     break;
 
   case 11: /* setting: TOKEN_LABEL '=' TOKEN_STRING  */
-#line 342 "syntactic.y"
+#line 343 "syntactic.y"
         {
 		state->current_map->label = (yyvsp[0].string);
 	}
-#line 1634 "syntactic.c"
+#line 1633 "syntactic.c"
     break;
 
   case 12: /* setting: TOKEN_LABEL '=' TOKEN_CLEAR  */
-#line 346 "syntactic.y"
+#line 347 "syntactic.y"
         {
 		String_CreateBlank(&state->current_map->label);
 	}
-#line 1642 "syntactic.c"
+#line 1641 "syntactic.c"
     break;
 
   case 13: /* setting: TOKEN_AUTHOR '=' TOKEN_STRING  */
-#line 350 "syntactic.y"
+#line 351 "syntactic.y"
         {
 		state->current_map->author = (yyvsp[0].string);
 	}
-#line 1650 "syntactic.c"
+#line 1649 "syntactic.c"
     break;
 
   case 14: /* setting: TOKEN_LEVELPIC '=' TOKEN_STRING  */
-#line 354 "syntactic.y"
+#line 355 "syntactic.y"
         {
 		state->current_map->levelpic = (yyvsp[0].string);
 	}
-#line 1658 "syntactic.c"
+#line 1657 "syntactic.c"
     break;
 
   case 15: /* setting: TOKEN_NEXT '=' TOKEN_STRING  */
-#line 358 "syntactic.y"
+#line 359 "syntactic.y"
         {
 		if (!ParseMapName(&state->current_map->next, String_CStr(&(yyvsp[0].string))))
 		{
@@ -1666,11 +1665,11 @@ yyreduce:
 			YYERROR;
 		}
 	}
-#line 1670 "syntactic.c"
+#line 1669 "syntactic.c"
     break;
 
   case 16: /* setting: TOKEN_NEXTSECRET '=' TOKEN_STRING  */
-#line 366 "syntactic.y"
+#line 367 "syntactic.y"
         {
 		if (!ParseMapName(&state->current_map->nextsecret, String_CStr(&(yyvsp[0].string))))
 		{
@@ -1678,114 +1677,115 @@ yyreduce:
 			YYERROR;
 		}
 	}
-#line 1682 "syntactic.c"
+#line 1681 "syntactic.c"
     break;
 
   case 17: /* setting: TOKEN_SKYTEXTURE '=' TOKEN_STRING  */
-#line 374 "syntactic.y"
+#line 375 "syntactic.y"
         {
 		state->current_map->skytexture = (yyvsp[0].string);
 	}
-#line 1690 "syntactic.c"
+#line 1689 "syntactic.c"
     break;
 
   case 18: /* setting: TOKEN_MUSIC '=' TOKEN_STRING  */
-#line 378 "syntactic.y"
+#line 379 "syntactic.y"
         {
 		state->current_map->music = (yyvsp[0].string);
 	}
-#line 1698 "syntactic.c"
+#line 1697 "syntactic.c"
     break;
 
   case 19: /* setting: TOKEN_EXITPIC '=' TOKEN_STRING  */
-#line 382 "syntactic.y"
+#line 383 "syntactic.y"
         {
 		state->current_map->exitpic = (yyvsp[0].string);
 	}
-#line 1706 "syntactic.c"
+#line 1705 "syntactic.c"
     break;
 
   case 20: /* setting: TOKEN_ENTERPIC '=' TOKEN_STRING  */
-#line 386 "syntactic.y"
+#line 387 "syntactic.y"
         {
 		state->current_map->enterpic = (yyvsp[0].string);
 	}
-#line 1714 "syntactic.c"
+#line 1713 "syntactic.c"
     break;
 
   case 21: /* setting: TOKEN_PARTIME '=' TOKEN_NUMBER  */
-#line 390 "syntactic.y"
+#line 391 "syntactic.y"
         {
 		state->current_map->partime = (yyvsp[0].unsigned_long);
 	}
-#line 1722 "syntactic.c"
+#line 1721 "syntactic.c"
     break;
 
   case 22: /* setting: TOKEN_ENDGAME '=' TOKEN_BOOLEAN  */
-#line 394 "syntactic.y"
+#line 395 "syntactic.y"
         {
 		state->current_map->endgame = (yyvsp[0].boolean);
 	}
-#line 1730 "syntactic.c"
+#line 1729 "syntactic.c"
     break;
 
   case 23: /* setting: TOKEN_ENDPIC '=' TOKEN_STRING  */
-#line 398 "syntactic.y"
+#line 399 "syntactic.y"
         {
 		state->current_map->endpic = (yyvsp[0].string);
 	}
-#line 1738 "syntactic.c"
+#line 1737 "syntactic.c"
     break;
 
   case 24: /* setting: TOKEN_ENDBUNNY '=' TOKEN_BOOLEAN  */
-#line 402 "syntactic.y"
+#line 403 "syntactic.y"
         {
 		state->current_map->endbunny = (yyvsp[0].boolean);
 	}
-#line 1746 "syntactic.c"
+#line 1745 "syntactic.c"
     break;
 
   case 25: /* setting: TOKEN_ENDPALETTE '=' TOKEN_STRING  */
-#line 406 "syntactic.y"
+#line 407 "syntactic.y"
         {
 		state->current_map->endpalette = (yyvsp[0].string);
 	}
-#line 1754 "syntactic.c"
+#line 1753 "syntactic.c"
     break;
 
   case 26: /* setting: TOKEN_ENDCAST '=' TOKEN_BOOLEAN  */
-#line 410 "syntactic.y"
+#line 411 "syntactic.y"
         {
 		state->current_map->endcast = (yyvsp[0].boolean);
 	}
-#line 1762 "syntactic.c"
+#line 1761 "syntactic.c"
     break;
 
   case 27: /* setting: TOKEN_NOINTERMISSION '=' TOKEN_BOOLEAN  */
-#line 414 "syntactic.y"
+#line 415 "syntactic.y"
         {
 		state->current_map->nointermission = (yyvsp[0].boolean);
 	}
-#line 1770 "syntactic.c"
+#line 1769 "syntactic.c"
     break;
 
   case 28: /* setting: TOKEN_INTERTEXT '=' intertext  */
-#line 418 "syntactic.y"
+#line 419 "syntactic.y"
         {
+		state->current_map->intertext = (yyvsp[0].string);
 	}
 #line 1777 "syntactic.c"
     break;
 
   case 29: /* setting: TOKEN_INTERTEXT '=' TOKEN_CLEAR  */
-#line 421 "syntactic.y"
+#line 423 "syntactic.y"
         {
 		String_CreateBlank(&state->current_map->intertext);
 	}
 #line 1785 "syntactic.c"
     break;
 
-  case 30: /* setting: TOKEN_INTERTEXTSECRET '=' TOKEN_STRING  */
-#line 425 "syntactic.y"
+  case 30: /* setting: TOKEN_INTERTEXTSECRET '=' intertext  */
+#line 427 "syntactic.y"
         {
 		state->current_map->intertextsecret = (yyvsp[0].string);
 	}
@@ -1793,7 +1793,7 @@ yyreduce:
     break;
 
   case 31: /* setting: TOKEN_INTERTEXTSECRET '=' TOKEN_CLEAR  */
-#line 429 "syntactic.y"
+#line 431 "syntactic.y"
         {
 		String_CreateBlank(&state->current_map->intertextsecret);
 	}
@@ -1801,7 +1801,7 @@ yyreduce:
     break;
 
   case 32: /* setting: TOKEN_INTERBACKDROP '=' TOKEN_STRING  */
-#line 433 "syntactic.y"
+#line 435 "syntactic.y"
         {
 		state->current_map->interbackdrop = (yyvsp[0].string);
 	}
@@ -1809,7 +1809,7 @@ yyreduce:
     break;
 
   case 33: /* setting: TOKEN_INTERMUSIC '=' TOKEN_STRING  */
-#line 437 "syntactic.y"
+#line 439 "syntactic.y"
         {
 		state->current_map->intermusic = (yyvsp[0].string);
 	}
@@ -1817,7 +1817,7 @@ yyreduce:
     break;
 
   case 34: /* setting: TOKEN_EPISODE '=' TOKEN_STRING ',' TOKEN_STRING ',' TOKEN_STRING  */
-#line 441 "syntactic.y"
+#line 443 "syntactic.y"
         {
 		EpisodeMetadata* const new_list = (EpisodeMetadata*)realloc(umapinfo->episode_metadata, ++umapinfo->total_episode_metadata * sizeof(*umapinfo->episode_metadata));
 
@@ -1840,7 +1840,7 @@ yyreduce:
     break;
 
   case 35: /* setting: TOKEN_EPISODE '=' TOKEN_CLEAR  */
-#line 460 "syntactic.y"
+#line 462 "syntactic.y"
         {
 		free(umapinfo->episode_metadata);
 		umapinfo->episode_metadata = NULL;
@@ -1850,7 +1850,7 @@ yyreduce:
     break;
 
   case 36: /* setting: TOKEN_BOSSACTION '=' TOKEN_THINGTYPE ',' TOKEN_NUMBER ',' TOKEN_NUMBER  */
-#line 466 "syntactic.y"
+#line 468 "syntactic.y"
         {
 		BossActionList* const bossactionlist = &state->current_map->bossactionlist;
 		BossAction* const new_list = (BossAction*)realloc(bossactionlist->actions, ++bossactionlist->total_actions * sizeof(*bossactionlist->actions));
@@ -1874,7 +1874,7 @@ yyreduce:
     break;
 
   case 37: /* setting: TOKEN_BOSSACTION '=' TOKEN_CLEAR  */
-#line 486 "syntactic.y"
+#line 488 "syntactic.y"
         {
 		BossActionList* const bossactionlist = &state->current_map->bossactionlist;
 
@@ -1886,7 +1886,7 @@ yyreduce:
     break;
 
   case 38: /* setting: TOKEN_JUMPING '=' TOKEN_REQUIREMENT  */
-#line 494 "syntactic.y"
+#line 496 "syntactic.y"
         {
 		state->current_map->jumping = (yyvsp[0].requirement);
 	}
@@ -1894,7 +1894,7 @@ yyreduce:
     break;
 
   case 39: /* setting: TOKEN_CROUCHING '=' TOKEN_REQUIREMENT  */
-#line 498 "syntactic.y"
+#line 500 "syntactic.y"
         {
 		state->current_map->crouching = (yyvsp[0].requirement);
 	}
@@ -1902,7 +1902,7 @@ yyreduce:
     break;
 
   case 40: /* setting: TOKEN_FREEAIM '=' TOKEN_REQUIREMENT  */
-#line 502 "syntactic.y"
+#line 504 "syntactic.y"
         {
 		state->current_map->freeaim = (yyvsp[0].requirement);
 	}
@@ -2134,5 +2134,5 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 507 "syntactic.y"
+#line 509 "syntactic.y"
 
