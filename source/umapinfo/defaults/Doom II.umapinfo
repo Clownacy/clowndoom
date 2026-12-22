@@ -520,6 +520,8 @@ MAP MAP30
 	levelname = "Icon of Sin"
 	label = "MAP30"
 	levelpic = "CWILV29"
+	next = "MAP31"
+	nextsecret = "MAP31"
 	skytexture = "SKY3"
 	music = "D_OPENIN"
 	exitpic = "INTERPIC"
