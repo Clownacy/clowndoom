@@ -23,6 +23,10 @@ static const char umapinfo_doom_ii[] = {
 	#include "umapinfo/defaults/Doom II.umapinfo.h"
 };
 
+static const char umapinfo_doom_ii_french[] = {
+	#include "umapinfo/defaults/Doom II (French).umapinfo.h"
+};
+
 static const char umapinfo_tnt_evilution[] = {
 	#include "umapinfo/defaults/TNT Evilution.umapinfo.h"
 };
@@ -81,6 +85,8 @@ void UMapInfo_LoadDefault(void)
 
 		case doom2:
 			ApplyUMapInfo(umapinfo_doom_ii, CC_COUNT_OF(umapinfo_doom_ii));
+			if (language == french)
+				ApplyUMapInfo(umapinfo_doom_ii_french, CC_COUNT_OF(umapinfo_doom_ii_french));
 			break;
 
 		case pack_plut:
