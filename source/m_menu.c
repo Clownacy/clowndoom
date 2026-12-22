@@ -232,31 +232,14 @@ menu_t  MainDef =
 
 
 /* EPISODE SELECT */
-typedef enum
-{
-	ep1,
-	ep2,
-	ep3,
-	ep4,
-	ep_end
-} episodes_e;
-
-menuitem_t EpisodeMenu[]=
-{
-	{1,"M_EPI1", M_Episode,'k'},
-	{1,"M_EPI2", M_Episode,'t'},
-	{1,"M_EPI3", M_Episode,'i'},
-	{1,"M_EPI4", M_Episode,'t'}
-};
-
 menu_t  EpiDef =
 {
-	ep_end,                    /* # of menu items */
+	0,                         /* # of menu items */
 	&MainDef,                  /* previous menu */
-	EpisodeMenu,               /* menuitem_t -> */
+	NULL,                      /* menuitem_t -> */
 	M_DrawEpisode,             /* drawing routine -> */
 	48,63, /* x,y */
-	ep1                        /* lastOn */
+	0                          /* lastOn */
 };
 
 /* NEW GAME */
@@ -1728,6 +1711,8 @@ void M_Ticker (void)
 /* M_Init */
 void M_Init (void)
 {
+	int i;
+
 	currentMenu = &MainDef;
 	menuactive = 0;
 	itemOn = currentMenu->lastOn;
@@ -1741,6 +1726,19 @@ void M_Init (void)
 	/* Here we could catch other version dependencies, */
 	/*  like HELP1/2, and four episodes. */
 
+	EpiDef.numitems = umapinfo.total_episode_metadata;
+	EpiDef.menuitems = (menuitem_t*)malloc(EpiDef.numitems * sizeof(menuitem_t));
+
+	if (EpiDef.menuitems == NULL)
+		I_Error("Could not allocate episode list.");
+
+	for (i = 0; i < EpiDef.numitems; ++i)
+	{
+		EpiDef.menuitems[i].status = 1;
+		strncpy(EpiDef.menuitems[i].name, String_CStr(&umapinfo.episode_metadata[i].patch), CC_COUNT_OF(NewDef.menuitems[i].name));
+		EpiDef.menuitems[i].routine = M_Episode;
+		EpiDef.menuitems[i].alphaKey = String_At(&umapinfo.episode_metadata[i].key, 0);
+	}
 
 	switch ( gamemode )
 	{
@@ -1758,12 +1756,7 @@ void M_Init (void)
 		ReadMenu1[0].routine = M_FinishReadThis;
 		break;
 	case shareware:
-		/* Episode 2 and 3 are handled, */
-		/*  branching to an ad screen. */
 	case registered:
-		/* We need to remove the fourth episode. */
-		EpiDef.numitems--;
-		break;
 	case retail:
 		/* We are fine. */
 	default:
