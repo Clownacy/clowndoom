@@ -185,7 +185,7 @@ void S_Start(void)
 	/* start new music for the level */
 	mus_paused = 0;
 
-	S_ChangeMusic(String_View(&UMapInfo_GetCurrentMap()->music), cc_true);
+	S_ChangeMusic(String_View(&current_umapinfo->music), cc_true);
 
 	nextcleanup = 15;
 }

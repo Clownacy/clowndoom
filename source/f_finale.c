@@ -97,18 +97,15 @@ void    F_CastDrawer (void);
 /* F_StartFinale */
 void F_StartFinale (void)
 {
-	unsigned int finaletextindex = 0;
-	const MapInfo* const map_metadata = UMapInfo_GetCurrentMap();
-
 	gameaction = ga_nothing;
 	gamestate = GS_FINALE;
 	viewactive = cc_false;
 	automapactive = cc_false;
 
-	S_ChangeMusic(String_View(&map_metadata->intermusic), cc_true);
+	S_ChangeMusic(String_View(&current_umapinfo->intermusic), cc_true);
 
-	finaleflat = String_Data(&map_metadata->interbackdrop);
-	finaletext = String_Data(&map_metadata->intertext);
+	finaleflat = String_Data(&current_umapinfo->interbackdrop);
+	finaletext = String_Data(&current_umapinfo->intertext);
 
 	finalestage = 0;
 	finalecount = 0;
@@ -141,7 +138,7 @@ void F_Ticker (void)
 
 		if (i < MAXPLAYERS)
 		{
-			if (UMapInfo_GetCurrentMap()->endcast)
+			if (current_umapinfo->endcast)
 				F_StartCast ();
 			else
 				gameaction = ga_worlddone;
@@ -165,7 +162,7 @@ void F_Ticker (void)
 		finalecount = 0;
 		finalestage = 1;
 		wipegamestate = GS_FORCEWIPE;             /* force a wipe */
-		if (gameepisode == 3)
+		if (current_umapinfo->endbunny)
 			S_StartMusic (&mus_bunny);
 	}
 }
@@ -558,27 +555,14 @@ void F_Drawer (void)
 	else
 	{
 		V_ClearScreen(SCREEN_FRAMEBUFFER);
-		switch (gameepisode)
+		if (current_umapinfo->endbunny)
 		{
-			case 1:
-				if ( gamemode == retail )
-					V_DrawPatch (X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER,
-							 (patch_t*)W_CacheLumpName("CREDIT",PU_CACHE));
-				else
-					V_DrawPatch(X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER,
-							 (patch_t*)W_CacheLumpName("HELP2",PU_CACHE));
-				break;
-			case 2:
-				V_DrawPatch(X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER,
-							(patch_t*)W_CacheLumpName("VICTORY2",PU_CACHE));
-				break;
-			case 3:
-				F_BunnyScroll ();
-				break;
-			case 4:
-				V_DrawPatch (X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER,
-							 (patch_t*)W_CacheLumpName("ENDPIC",PU_CACHE));
-				break;
+			F_BunnyScroll ();
+		}
+		else if (!String_Empty(&current_umapinfo->endpic)) /* TODO: This should be 'not clear', not 'not empty'! */
+		{
+			V_DrawPatch(X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER,
+					 (patch_t*)W_CacheLumpName(gamemode == shareware || gamemode == registered ? "HELP2" : String_CStr(&current_umapinfo->endpic),PU_CACHE));
 		}
 	}
 }

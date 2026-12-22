@@ -434,7 +434,6 @@ void HU_Stop(void)
 void HU_Start(void)
 {
 	int         i;
-	const MapInfo* const map_metadata = UMapInfo_GetCurrentMap();
 
 	if (headsupactive)
 		HU_Stop();
@@ -457,9 +456,10 @@ void HU_Start(void)
 					   hu_font,
 					   HU_FONTSTART);
 
-	HUlib_addStringToTextLine(&w_title, String_Data(&map_metadata->label), String_Length(&map_metadata->label));
+	/* TODO: UMAPINFO: If label is cleared, then just show 'levelname'. */
+	HUlib_addStringToTextLine(&w_title, String_Data(&current_umapinfo->label), String_Length(&current_umapinfo->label));
 	HUlib_addStringToTextLine(&w_title, ": ", 2);
-	HUlib_addStringToTextLine(&w_title, String_Data(&map_metadata->levelname), String_Length(&map_metadata->levelname));
+	HUlib_addStringToTextLine(&w_title, String_Data(&current_umapinfo->levelname), String_Length(&current_umapinfo->levelname));
 
 	/* create the chat widget */
 	HUlib_initIText(&w_chat,

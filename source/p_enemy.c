@@ -1534,6 +1534,7 @@ void A_BossDeath (mobj_t* mo)
 	line_t      junk;
 	int         i;
 
+	/* TODO: Adapt this for UMAPINFO! */
 	if ( gamemode == commercial)
 	{
 		if (gamemap != 7)

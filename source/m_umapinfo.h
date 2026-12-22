@@ -4,10 +4,11 @@
 #include "umapinfo/umapinfo.h"
 
 extern UMapInfo umapinfo;
+extern MapInfo *current_umapinfo;
 
 void UMapInfo_LoadDefault(void);
 void UMapInfo_LoadFromCurrentWAD(void);
 
-const MapInfo* UMapInfo_GetCurrentMap(void);
+void UMapInfo_UpdateCurrentMap(void);
 
 #endif /* __M_UMAPINFO__ */

@@ -406,6 +406,8 @@ void G_DoLoadLevel (void)
 {
 	int             i;
 
+	UMapInfo_UpdateCurrentMap();
+
 	/* Set the sky map. */
 	/* First thing, we have a dummy sky texture name, */
 	/*  a flat. The data is in the WAD only because */
@@ -413,7 +415,7 @@ void G_DoLoadLevel (void)
 	/*  setting one. */
 	skyflatnum = R_FlatNumForName ( SKYFLATNAME );
 
-	skytexture = R_TextureNumForName(String_CStr(&UMapInfo_GetCurrentMap()->skytexture));
+	skytexture = R_TextureNumForName(String_CStr(&current_umapinfo->skytexture));
 
 	levelstarttic = gametic;        /* for time calculation */
 
@@ -1028,7 +1030,6 @@ void G_SecretExitLevel (void)
 void G_DoCompleted (void)
 {
 	int             i;
-	const MapInfo* const map_metadata = UMapInfo_GetCurrentMap();
 
 	gameaction = ga_nothing;
 
@@ -1051,14 +1052,14 @@ void G_DoCompleted (void)
 	wminfo.last = gamemap - 1;
 	/* wminfo.next is 0 biased, unlike gamemap */
 	/* TODO: UMAPINFO lets maps jump across episodes!!! */
-	wminfo.next = secretexit ? map_metadata->nextsecret.map - 1 : map_metadata->next.map - 1;          /* go to next level */
+	wminfo.next = secretexit ? current_umapinfo->nextsecret.map - 1 : current_umapinfo->next.map - 1;          /* go to next level */
 
 	wminfo.maxkills = totalkills;
 	wminfo.maxitems = totalitems;
 	wminfo.maxsecret = totalsecret;
 	wminfo.maxfrags = 0;
 
-	wminfo.partime = TICRATE * map_metadata->partime;
+	wminfo.partime = TICRATE * current_umapinfo->partime;
 	wminfo.pnum = consoleplayer;
 
 	for (i=0 ; i<MAXPLAYERS ; i++)
@@ -1094,12 +1095,12 @@ void G_WorldDone (void)
 	/* TODO: Not empty; set to 'clear'!!! */
 	if (secretexit)
 	{
-		if (!String_Empty(&UMapInfo_GetCurrentMap()->intertextsecret))
+		if (!String_Empty(&current_umapinfo->intertextsecret))
 			F_StartFinale();
 	}
 	else
 	{
-		if (!String_Empty(&UMapInfo_GetCurrentMap()->intertext))
+		if (!String_Empty(&current_umapinfo->intertext))
 			F_StartFinale();
 	}
 }
@@ -1341,27 +1342,8 @@ G_InitNew
 	if (episode < 1)
 		episode = 1;
 
-	if ( gamemode == retail )
-	{
-		if (episode > 4)
-			episode = 4;
-	}
-	else if ( gamemode == shareware )
-	{
-		if (episode > 1)
-			episode = 1; /* only start episode 1 on shareware */
-	}
-	else
-	{
-		if (episode > 3)
-			episode = 3;
-	}
-
 	if (map < 1)
 		map = 1;
-
-	if ( (map > 9) && (gamemode != commercial) )
-		map = 9;
 
 	M_ClearRandom ();
 

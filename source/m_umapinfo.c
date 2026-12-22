@@ -9,6 +9,7 @@
 #include "w_wad.h"
 
 UMapInfo umapinfo;
+MapInfo *current_umapinfo;
 
 static const char umapinfo_the_ultimate_doom[] = {
 	#include "umapinfo/defaults/The Ultimate Doom.umapinfo.h"
@@ -110,7 +111,7 @@ void UMapInfo_LoadFromCurrentWAD(void)
 	}
 }
 
-const MapInfo* UMapInfo_GetCurrentMap(void)
+void UMapInfo_UpdateCurrentMap(void)
 {
-	return &umapinfo.episodes[gameepisode].maps[gamemap];
+	current_umapinfo = &umapinfo.episodes[gameepisode].maps[gamemap];
 }

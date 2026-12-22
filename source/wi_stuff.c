@@ -1379,7 +1379,7 @@ void WI_updateStats(void)
 	{
 		if (acceleratestage)
 		{
-			if (UMapInfo_GetCurrentMap()->endgame)
+			if (current_umapinfo->endgame)
 			{
 				WI_End();
 				G_WorldDone();
@@ -1514,13 +1514,10 @@ void WI_loadData(void)
 	char        name[9];
 	anim_t*     a;
 
-	if (gamemode == commercial || (gamemode == retail && wbs->epsd == 3))
-		strcpy(name, "INTERPIC");
-	else
-		sprintf(name, "WIMAP%d", wbs->epsd);
+	/* TODO: enterpic umapinfo. */
 
 	/* background */
-	bg = (patch_t*)W_CacheLumpName(name, PU_CACHE);
+	bg = (patch_t*)W_CacheLumpName(String_CStr(&current_umapinfo->exitpic), PU_CACHE);
 	V_ClearScreen(SCREEN_BACK);
 	V_DrawPatch(SCREENWIDTH/2-160*HUD_SCALE, SCREENHEIGHT/2-100*HUD_SCALE, SCREEN_BACK, bg);
 
@@ -1815,10 +1812,6 @@ void WI_initVariables(wbstartstruct_t* wbstartstruct)
 		item_percent[i] = wbs->maxitems == 0 ? 0 : plrs[i].sitems * 100 / wbs->maxitems;
 		secret_percent[i] = wbs->maxsecret == 0 ? 0 : plrs[i].ssecret * 100 / wbs->maxsecret;
 	}
-
-	if ( gamemode != retail )
-	  if (wbs->epsd > 2)
-		wbs->epsd -= 3;
 }
 
 void WI_Start(wbstartstruct_t* wbstartstruct)
