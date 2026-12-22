@@ -866,6 +866,11 @@ Deh_Actor_{decimal} {
 	return TOKEN_NUMBER;
 }
 
+ /* Generic identifier. */
+[0-9a-z_]+ {
+	return TOKEN_IDENTIFIER;
+}
+
  /* String. */
 \" {
 	/* Begin string. */

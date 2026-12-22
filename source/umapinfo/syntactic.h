@@ -180,7 +180,8 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
     TOKEN_REQUIREMENT = 288,       /* TOKEN_REQUIREMENT  */
     TOKEN_NUMBER = 289,            /* TOKEN_NUMBER  */
     TOKEN_THINGTYPE = 290,         /* TOKEN_THINGTYPE  */
-    TOKEN_STRING = 291             /* TOKEN_STRING  */
+    TOKEN_STRING = 291,            /* TOKEN_STRING  */
+    TOKEN_IDENTIFIER = 292         /* TOKEN_IDENTIFIER  */
   };
   typedef enum umapinfo_tokentype umapinfo_token_kind_t;
 #endif
@@ -197,7 +198,7 @@ union UMAPINFO_STYPE
 	Map map;
 	Requirement requirement;
 
-#line 201 "syntactic.h"
+#line 202 "syntactic.h"
 
 };
 typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
@@ -215,6 +216,6 @@ int umapinfo_parse (void *scanner, UMapInfo *umapinfo, UMapInfoState *state);
 
 
 
-#line 219 "syntactic.h"
+#line 220 "syntactic.h"
 
 #endif /* !YY_UMAPINFO_SYNTACTIC_H_INCLUDED  */

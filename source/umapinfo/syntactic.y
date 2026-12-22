@@ -246,6 +246,7 @@ void DestroyUMapInfo(UMapInfo* const umapinfo)
 %token<unsigned_long> TOKEN_NUMBER
 %token<unsigned_long> TOKEN_THINGTYPE
 %token<string> TOKEN_STRING
+%token TOKEN_IDENTIFIER
 
 %type<string> intertext
 
@@ -327,6 +328,23 @@ intertext
 		memcpy(&String_At(&$$, initial_intertext_length + 1), String_Data(&$3), String_Length(&$3));
 		String_Destroy(&$3);
 	}
+	;
+
+junk_setting
+	: TOKEN_IDENTIFIER '=' TOKEN_IDENTIFIER
+	| junk_setting ',' TOKEN_IDENTIFIER
+	| TOKEN_IDENTIFIER '=' TOKEN_CLEAR
+	| junk_setting ',' TOKEN_CLEAR
+	| TOKEN_IDENTIFIER '=' TOKEN_REQUIREMENT
+	| junk_setting ',' TOKEN_REQUIREMENT
+	| TOKEN_IDENTIFIER '=' TOKEN_BOOLEAN
+	| junk_setting ',' TOKEN_BOOLEAN
+	| TOKEN_IDENTIFIER '=' TOKEN_THINGTYPE
+	| junk_setting ',' TOKEN_THINGTYPE
+	| TOKEN_IDENTIFIER '=' TOKEN_NUMBER
+	| junk_setting ',' TOKEN_NUMBER
+	| TOKEN_IDENTIFIER '=' TOKEN_STRING
+	| junk_setting ',' TOKEN_STRING
 	;
 
 setting_list
@@ -515,6 +533,10 @@ setting
 	| TOKEN_FREEAIM '=' TOKEN_REQUIREMENT
 	{
 		state->current_map->freeaim = $3;
+	}
+	| junk_setting
+	{
+		/* Safely ignore unrecognised settings. */
 	}
 	;
 
