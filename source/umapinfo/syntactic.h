@@ -130,13 +130,10 @@ typedef struct UMapInfoState
 	MapInfo *current_map;
 } UMapInfoState;
 
-cc_bool ParseMapNameEXMX(Map *map, const char *string);
-cc_bool ParseMapNameMAPXX(Map *map, const char *string);
-
 void DestroyUMapInfo(UMapInfo *umapinfo);
 
 
-#line 140 "syntactic.h"
+#line 137 "syntactic.h"
 
 /* Token kinds.  */
 #ifndef UMAPINFO_TOKENTYPE
@@ -175,13 +172,12 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
     TOKEN_JUMPING = 283,           /* TOKEN_JUMPING  */
     TOKEN_CROUCHING = 284,         /* TOKEN_CROUCHING  */
     TOKEN_FREEAIM = 285,           /* TOKEN_FREEAIM  */
-    TOKEN_MAPNAME = 286,           /* TOKEN_MAPNAME  */
-    TOKEN_BOOLEAN = 287,           /* TOKEN_BOOLEAN  */
-    TOKEN_REQUIREMENT = 288,       /* TOKEN_REQUIREMENT  */
-    TOKEN_NUMBER = 289,            /* TOKEN_NUMBER  */
-    TOKEN_THINGTYPE = 290,         /* TOKEN_THINGTYPE  */
-    TOKEN_STRING = 291,            /* TOKEN_STRING  */
-    TOKEN_IDENTIFIER = 292         /* TOKEN_IDENTIFIER  */
+    TOKEN_BOOLEAN = 286,           /* TOKEN_BOOLEAN  */
+    TOKEN_REQUIREMENT = 287,       /* TOKEN_REQUIREMENT  */
+    TOKEN_NUMBER = 288,            /* TOKEN_NUMBER  */
+    TOKEN_THINGTYPE = 289,         /* TOKEN_THINGTYPE  */
+    TOKEN_STRING = 290,            /* TOKEN_STRING  */
+    TOKEN_IDENTIFIER = 291         /* TOKEN_IDENTIFIER  */
   };
   typedef enum umapinfo_tokentype umapinfo_token_kind_t;
 #endif
@@ -190,15 +186,14 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
 #if ! defined UMAPINFO_STYPE && ! defined UMAPINFO_STYPE_IS_DECLARED
 union UMAPINFO_STYPE
 {
-#line 207 "syntactic.y"
+#line 204 "syntactic.y"
 
 	cc_bool boolean;
 	unsigned long unsigned_long;
 	String string;
-	Map map;
 	Requirement requirement;
 
-#line 202 "syntactic.h"
+#line 197 "syntactic.h"
 
 };
 typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
@@ -212,10 +207,10 @@ typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
 int umapinfo_parse (void *scanner, UMapInfo *umapinfo, UMapInfoState *state);
 
 /* "%code provides" blocks.  */
-#line 114 "syntactic.y"
+#line 111 "syntactic.y"
 
 
 
-#line 220 "syntactic.h"
+#line 215 "syntactic.h"
 
 #endif /* !YY_UMAPINFO_SYNTACTIC_H_INCLUDED  */

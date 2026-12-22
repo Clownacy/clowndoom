@@ -84,20 +84,6 @@ decimal           {decimal_digit}+
 "crouching"       return TOKEN_CROUCHING;
 "freeaim"         return TOKEN_FREEAIM;
 
-E{decimal}M{decimal} {
-	if (!ParseMapNameEXMX(&yylval->map, yytext))
-		return UMAPINFO_error;
-
-	return TOKEN_MAPNAME;
-}
-
-MAP{decimal} {
-	if (!ParseMapNameMAPXX(&yylval->map, yytext))
-		return UMAPINFO_error;
-
-	return TOKEN_MAPNAME;
-}
-
  /* thingtype. This is absolutely the worst thing about the UMAPINFO standard. */
 DoomPlayer {
 	yylval->unsigned_long = 0;
@@ -868,6 +854,7 @@ Deh_Actor_{decimal} {
 
  /* Generic identifier. */
 [0-9a-z_]+ {
+	String_Create(&yylval->string, yytext, yyleng);
 	return TOKEN_IDENTIFIER;
 }
 

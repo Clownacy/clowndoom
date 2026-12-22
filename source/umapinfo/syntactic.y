@@ -104,9 +104,6 @@ typedef struct UMapInfoState
 	MapInfo *current_map;
 } UMapInfoState;
 
-cc_bool ParseMapNameEXMX(Map *map, const char *string);
-cc_bool ParseMapNameMAPXX(Map *map, const char *string);
-
 void DestroyUMapInfo(UMapInfo *umapinfo);
 
 }
@@ -127,7 +124,7 @@ int umapinfo_lex(UMAPINFO_STYPE *yylval_param, void *yyscanner);
 CC_ATTRIBUTE_PRINTF(4, 5)
 void umapinfo_error(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message, ...);
 
-cc_bool ParseMapNameEXMX(Map *map, const char *string)
+static cc_bool ParseMapNameEXMX(Map *map, const char *string)
 {
 	if (sscanf(string, "E%dM%d", &map->episode, &map->map) != 2)
 		return cc_false;
@@ -135,7 +132,7 @@ cc_bool ParseMapNameEXMX(Map *map, const char *string)
 	return cc_true;
 }
 
-cc_bool ParseMapNameMAPXX(Map *map, const char *string)
+static cc_bool ParseMapNameMAPXX(Map *map, const char *string)
 {
 	map->episode = 1;
 	if (sscanf(string, "MAP%d", &map->map) != 1)
@@ -208,7 +205,6 @@ void DestroyUMapInfo(UMapInfo* const umapinfo)
 	cc_bool boolean;
 	unsigned long unsigned_long;
 	String string;
-	Map map;
 	Requirement requirement;
 }
 
@@ -240,13 +236,12 @@ void DestroyUMapInfo(UMapInfo* const umapinfo)
 %token TOKEN_JUMPING
 %token TOKEN_CROUCHING
 %token TOKEN_FREEAIM
-%token<map> TOKEN_MAPNAME
 %token<boolean> TOKEN_BOOLEAN
 %token<requirement> TOKEN_REQUIREMENT
 %token<unsigned_long> TOKEN_NUMBER
 %token<unsigned_long> TOKEN_THINGTYPE
 %token<string> TOKEN_STRING
-%token TOKEN_IDENTIFIER
+%token<string> TOKEN_IDENTIFIER
 
 %type<string> intertext
 
@@ -264,13 +259,20 @@ map_info
 	;
 
 map_info_header
-	: TOKEN_MAP TOKEN_MAPNAME
+	: TOKEN_MAP TOKEN_IDENTIFIER
 	{
+		Map map;
 		Episode *episode;
 
-		if ($2.episode >= umapinfo->total_episodes)
+		if (!ParseMapName(&map, String_CStr(&$2)))
 		{
-			const size_t new_total_episodes = $2.episode + 1;
+			umapinfo_error(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$2));
+			YYERROR;
+		}
+
+		if (map.episode >= umapinfo->total_episodes)
+		{
+			const size_t new_total_episodes = map.episode + 1;
 			Episode* const new_episode_list = (Episode*)realloc(umapinfo->episodes, new_total_episodes * sizeof(*umapinfo->episodes));
 
 			if (new_episode_list == NULL)
@@ -286,11 +288,11 @@ map_info_header
 			}
 		}
 
-		episode = &umapinfo->episodes[$2.episode];
+		episode = &umapinfo->episodes[map.episode];
 
-		if ($2.map >= episode->total_maps)
+		if (map.map >= episode->total_maps)
 		{
-			const size_t new_total_maps = $2.map + 1;
+			const size_t new_total_maps = map.map + 1;
 			MapInfo* const new_map_list = (MapInfo*)realloc(episode->maps, new_total_maps * sizeof(*episode->maps));
 
 			if (new_map_list == NULL)
@@ -306,7 +308,11 @@ map_info_header
 			}
 		}
 
-		state->current_map = &episode->maps[$2.map];
+		state->current_map = &episode->maps[map.map];
+
+		/* Set the default label specifically if it is not initialised. */
+		if (state->current_map->label.view.buffer == NULL)
+			state->current_map->label = $2;
 	}
 	;
 
@@ -377,7 +383,7 @@ setting
 	{
 		if (!ParseMapName(&state->current_map->next, String_CStr(&$3)))
 		{
-			umapinfo_error(scanner, umapinfo, state, "'next' value '%s' was not a valid 'mapname'", String_CStr(&$3));
+			umapinfo_error(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$3));
 			YYERROR;
 		}
 	}
@@ -385,7 +391,7 @@ setting
 	{
 		if (!ParseMapName(&state->current_map->nextsecret, String_CStr(&$3)))
 		{
-			umapinfo_error(scanner, umapinfo, state, "'nextsecret' value '%s' was not a valid 'mapname'", String_CStr(&$3));
+			umapinfo_error(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$3));
 			YYERROR;
 		}
 	}
