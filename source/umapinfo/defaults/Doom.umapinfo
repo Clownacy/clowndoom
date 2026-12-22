@@ -1,0 +1,499 @@
+MAP E1M1
+{
+	levelname = "Hangar"
+	label = "E1M1"
+	levelpic = "WILV00"
+	next = "E1M2"
+	nextsecret = "E1M2"
+	skytexture = "SKY1"
+	music = "D_E1M1"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 30
+	endgame = false
+	bossaction = clear
+	episode = clear
+	episode = "M_EPI1", "Knee-Deep in the Dead", "k"
+}
+
+MAP E1M2
+{
+	levelname = "Nuclear Plant"
+	label = "E1M2"
+	levelpic = "WILV01"
+	next = "E1M3"
+	nextsecret = "E1M3"
+	skytexture = "SKY1"
+	music = "D_E1M2"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 75
+	endgame = false
+	bossaction = clear
+}
+
+MAP E1M3
+{
+	levelname = "Toxin Refinery"
+	label = "E1M3"
+	levelpic = "WILV02"
+	next = "E1M4"
+	nextsecret = "E1M9"
+	skytexture = "SKY1"
+	music = "D_E1M3"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 120
+	endgame = false
+	bossaction = clear
+}
+
+MAP E1M4
+{
+	levelname = "Command Control"
+	label = "E1M4"
+	levelpic = "WILV03"
+	next = "E1M5"
+	nextsecret = "E1M5"
+	skytexture = "SKY1"
+	music = "D_E1M4"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E1M5
+{
+	levelname = "Phobos Lab"
+	label = "E1M5"
+	levelpic = "WILV04"
+	next = "E1M6"
+	nextsecret = "E1M6"
+	skytexture = "SKY1"
+	music = "D_E1M5"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 165
+	endgame = false
+	bossaction = clear
+}
+
+MAP E1M6
+{
+	levelname = "Central Processing"
+	label = "E1M6"
+	levelpic = "WILV05"
+	next = "E1M7"
+	nextsecret = "E1M7"
+	skytexture = "SKY1"
+	music = "D_E1M6"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 180
+	endgame = false
+	bossaction = clear
+}
+
+MAP E1M7
+{
+	levelname = "Computer Station"
+	label = "E1M7"
+	levelpic = "WILV06"
+	next = "E1M8"
+	nextsecret = "E1M8"
+	skytexture = "SKY1"
+	music = "D_E1M7"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 180
+	endgame = false
+	bossaction = clear
+}
+
+MAP E1M8
+{
+	levelname = "Phobos Anomaly"
+	label = "E1M8"
+	levelpic = "WILV07"
+	next = "E1M9"
+	nextsecret = "E1M9"
+	skytexture = "SKY1"
+	music = "D_E1M8"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 165
+	bossaction = clear
+	bossaction = BaronOfHell, 23, 666
+	bossaction = Cyberdemon, 23, 666
+	bossaction = SpiderMastermind, 23, 666
+	endpic = "CREDIT"
+	interbackdrop = "FLOOR4_8"
+	intermusic = "D_VICTOR"
+	intertext = "Once you beat the big badasses and",
+		"clean out the moon base you're supposed",
+		"to win, aren't you? Aren't you? Where's",
+		"your fat reward and ticket home? What",
+		"the hell is this? It's not supposed to",
+		"end this way!",
+		"",
+		"It stinks like rotten meat, but looks",
+		"like the lost Deimos base. Looks like",
+		"you're stuck on The Shores of Hell.",
+		"The only way out is through.",
+		"",
+		"To continue the DOOM experience, play",
+		"The Shores of Hell and its amazing",
+		"sequel, Inferno!"
+}
+
+MAP E1M9
+{
+	levelname = "Military Base"
+	label = "E1M9"
+	levelpic = "WILV08"
+	next = "E1M4"
+	nextsecret = "E1M4"
+	skytexture = "SKY1"
+	music = "D_E1M9"
+	exitpic = "WIMAP0"
+	enterpic = "WIMAP0"
+	partime = 165
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M1
+{
+	levelname = "Deimos Anomaly"
+	label = "E2M1"
+	levelpic = "WILV10"
+	next = "E2M2"
+	nextsecret = "E2M2"
+	skytexture = "SKY2"
+	music = "D_E2M1"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 90
+	endgame = false
+	bossaction = clear
+	episode = "M_EPI2", "The Shores of Hell", "s"
+}
+
+MAP E2M2
+{
+	levelname = "Containment Area"
+	label = "E2M2"
+	levelpic = "WILV11"
+	next = "E2M3"
+	nextsecret = "E2M3"
+	skytexture = "SKY2"
+	music = "D_E2M2"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M3
+{
+	levelname = "Refinery"
+	label = "E2M3"
+	levelpic = "WILV12"
+	next = "E2M4"
+	nextsecret = "E2M4"
+	skytexture = "SKY2"
+	music = "D_E2M3"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M4
+{
+	levelname = "Deimos Lab"
+	label = "E2M4"
+	levelpic = "WILV13"
+	next = "E2M5"
+	nextsecret = "E2M5"
+	skytexture = "SKY2"
+	music = "D_E2M4"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 120
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M5
+{
+	levelname = "Command Center"
+	label = "E2M5"
+	levelpic = "WILV14"
+	next = "E2M6"
+	nextsecret = "E2M9"
+	skytexture = "SKY2"
+	music = "D_E2M5"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M6
+{
+	levelname = "Halls of the Damned"
+	label = "E2M6"
+	levelpic = "WILV15"
+	next = "E2M7"
+	nextsecret = "E2M7"
+	skytexture = "SKY2"
+	music = "D_E2M6"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 360
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M7
+{
+	levelname = "Spawning Vats"
+	label = "E2M7"
+	levelpic = "WILV16"
+	next = "E2M8"
+	nextsecret = "E2M8"
+	skytexture = "SKY2"
+	music = "D_E2M7"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 240
+	endgame = false
+	bossaction = clear
+}
+
+MAP E2M8
+{
+	levelname = "Tower of Babel"
+	label = "E2M8"
+	levelpic = "WILV17"
+	next = "E2M9"
+	nextsecret = "E2M9"
+	skytexture = "SKY2"
+	music = "D_E2M8"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 135
+	bossaction = clear
+	bossaction = BaronOfHell, 11, 666
+	bossaction = Cyberdemon, 11, 666
+	bossaction = SpiderMastermind, 11, 666
+	endpic = "VICTORY2"
+	interbackdrop = "SFLR6_1"
+	intermusic = "D_VICTOR"
+	intertext = "You've done it! The hideous cyber-",
+		"demon lord that ruled the lost Deimos",
+		"moon base has been slain and you",
+		"are triumphant! But ... where are",
+		"you? You clamber to the edge of the",
+		"moon and look down to see the awful",
+		"truth." ,
+		"",
+		"Deimos floats above Hell itself!",
+		"You've never heard of anyone escaping",
+		"from Hell, but you'll make the bastards",
+		"sorry they ever heard of you! Quickly,",
+		"you rappel down to the surface of",
+		"Hell.",
+		"" ,
+		"Now, it's on to the final chapter of",
+		"DOOM! -- Inferno."
+}
+
+MAP E2M9
+{
+	levelname = "Fortress of Mystery"
+	label = "E2M9"
+	levelpic = "WILV18"
+	next = "E2M6"
+	nextsecret = "E2M6"
+	skytexture = "SKY2"
+	music = "D_E2M9"
+	exitpic = "WIMAP1"
+	enterpic = "WIMAP1"
+	partime = 170
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M1
+{
+	levelname = "Hell Keep"
+	label = "E3M1"
+	levelpic = "WILV20"
+	next = "E3M2"
+	nextsecret = "E3M2"
+	skytexture = "SKY3"
+	music = "D_E3M1"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 90
+	endgame = false
+	bossaction = clear
+	episode = "M_EPI3", "Inferno", "i"
+}
+
+MAP E3M2
+{
+	levelname = "Slough of Despair"
+	label = "E3M2"
+	levelpic = "WILV21"
+	next = "E3M3"
+	nextsecret = "E3M3"
+	skytexture = "SKY3"
+	music = "D_E3M2"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 45
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M3
+{
+	levelname = "Pandemonium"
+	label = "E3M3"
+	levelpic = "WILV22"
+	next = "E3M4"
+	nextsecret = "E3M4"
+	skytexture = "SKY3"
+	music = "D_E3M3"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M4
+{
+	levelname = "House of Pain"
+	label = "E3M4"
+	levelpic = "WILV23"
+	next = "E3M5"
+	nextsecret = "E3M5"
+	skytexture = "SKY3"
+	music = "D_E3M4"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 150
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M5
+{
+	levelname = "Unholy Cathedral"
+	label = "E3M5"
+	levelpic = "WILV24"
+	next = "E3M6"
+	nextsecret = "E3M6"
+	skytexture = "SKY3"
+	music = "D_E3M5"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M6
+{
+	levelname = "Mt. Erebus"
+	label = "E3M6"
+	levelpic = "WILV25"
+	next = "E3M7"
+	nextsecret = "E3M9"
+	skytexture = "SKY3"
+	music = "D_E3M6"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 90
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M7
+{
+	levelname = "Limbo"
+	label = "E3M7"
+	levelpic = "WILV26"
+	next = "E3M8"
+	nextsecret = "E3M8"
+	skytexture = "SKY3"
+	music = "D_E3M7"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 165
+	endgame = false
+	bossaction = clear
+}
+
+MAP E3M8
+{
+	levelname = "Dis"
+	label = "E3M8"
+	levelpic = "WILV27"
+	next = "E3M9"
+	nextsecret = "E3M9"
+	skytexture = "SKY3"
+	music = "D_E3M8"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 105
+	bossaction = clear
+	bossaction = BaronOfHell, 11, 666
+	bossaction = Cyberdemon, 11, 666
+	bossaction = SpiderMastermind, 11, 666
+	endbunny = true
+	interbackdrop = "MFLR8_4"
+	intermusic = "D_VICTOR"
+	intertext = "The loathsome spiderdemon that",
+		"masterminded the invasion of the moon",
+		"bases and caused so much death has had",
+		"its ass kicked for all time.",
+		"",
+		"A hidden doorway opens and you enter.",
+		"You've proven too tough for Hell to",
+		"contain, and now Hell at last plays",
+		"fair -- for you emerge from the door",
+		"to see the green fields of Earth!",
+		"Home at last." ,
+		"",
+		"You wonder what's been happening on",
+		"Earth while you were battling evil",
+		"unleashed. It's good that no Hell-",
+		"spawn could have come through that",
+		"door with you ..."
+}
+
+MAP E3M9
+{
+	levelname = "Warrens"
+	label = "E3M9"
+	levelpic = "WILV28"
+	next = "E3M7"
+	nextsecret = "E3M7"
+	skytexture = "SKY3"
+	music = "D_E3M9"
+	exitpic = "WIMAP2"
+	enterpic = "WIMAP2"
+	partime = 135
+	endgame = false
+	bossaction = clear
+}

@@ -11,6 +11,10 @@
 UMapInfo umapinfo;
 MapInfo *current_umapinfo;
 
+static const char umapinfo_doom[] = {
+	#include "umapinfo/defaults/Doom.umapinfo.h"
+};
+
 static const char umapinfo_the_ultimate_doom[] = {
 	#include "umapinfo/defaults/The Ultimate Doom.umapinfo.h"
 };
@@ -65,7 +69,9 @@ void UMapInfo_LoadDefault(void)
 		case none:
 			/* Uh oh. */
 		case doom:
-			ApplyUMapInfo(umapinfo_the_ultimate_doom, CC_COUNT_OF(umapinfo_the_ultimate_doom));
+			ApplyUMapInfo(umapinfo_doom, CC_COUNT_OF(umapinfo_doom));
+			if (gamemode == retail)
+				ApplyUMapInfo(umapinfo_the_ultimate_doom, CC_COUNT_OF(umapinfo_the_ultimate_doom));
 			break;
 
 		case doom2:
