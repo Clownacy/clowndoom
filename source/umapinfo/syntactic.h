@@ -69,8 +69,8 @@ extern int umapinfo_debug;
 
 typedef enum Requirement
 {
-	REQUIREMENT_DISALLOW,
 	REQUIREMENT_ALLOW,
+	REQUIREMENT_DISALLOW,
 	REQUIREMENT_REQUIRE
 } Requirement;
 
