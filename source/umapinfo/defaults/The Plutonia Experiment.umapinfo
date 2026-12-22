@@ -1,7 +1,7 @@
 MAP MAP01
 {
 	levelname = "Congo"
-	label = "MAP01"
+	label = "Level 1"
 	levelpic = "CWILV00"
 	next = "MAP02"
 	nextsecret = "MAP02"
@@ -17,7 +17,7 @@ MAP MAP01
 MAP MAP02
 {
 	levelname = "Well of Souls"
-	label = "MAP02"
+	label = "Level 2"
 	levelpic = "CWILV01"
 	next = "MAP03"
 	nextsecret = "MAP03"
@@ -33,7 +33,7 @@ MAP MAP02
 MAP MAP03
 {
 	levelname = "Aztec"
-	label = "MAP03"
+	label = "Level 3"
 	levelpic = "CWILV02"
 	next = "MAP04"
 	nextsecret = "MAP04"
@@ -49,7 +49,7 @@ MAP MAP03
 MAP MAP04
 {
 	levelname = "Caged"
-	label = "MAP04"
+	label = "Level 4"
 	levelpic = "CWILV03"
 	next = "MAP05"
 	nextsecret = "MAP05"
@@ -65,7 +65,7 @@ MAP MAP04
 MAP MAP05
 {
 	levelname = "Ghost Town"
-	label = "MAP05"
+	label = "Level 5"
 	levelpic = "CWILV04"
 	next = "MAP06"
 	nextsecret = "MAP06"
@@ -81,7 +81,7 @@ MAP MAP05
 MAP MAP06
 {
 	levelname = "Baron's Lair"
-	label = "MAP06"
+	label = "Level 6"
 	levelpic = "CWILV05"
 	next = "MAP07"
 	nextsecret = "MAP07"
@@ -112,7 +112,7 @@ MAP MAP06
 MAP MAP07
 {
 	levelname = "Caughtyard"
-	label = "MAP07"
+	label = "Level 7"
 	levelpic = "CWILV06"
 	next = "MAP08"
 	nextsecret = "MAP08"
@@ -130,7 +130,7 @@ MAP MAP07
 MAP MAP08
 {
 	levelname = "Realm"
-	label = "MAP08"
+	label = "Level 8"
 	levelpic = "CWILV07"
 	next = "MAP09"
 	nextsecret = "MAP09"
@@ -146,7 +146,7 @@ MAP MAP08
 MAP MAP09
 {
 	levelname = "Abattoire"
-	label = "MAP09"
+	label = "Level 9"
 	levelpic = "CWILV08"
 	next = "MAP10"
 	nextsecret = "MAP10"
@@ -162,7 +162,7 @@ MAP MAP09
 MAP MAP10
 {
 	levelname = "Onslaught"
-	label = "MAP10"
+	label = "Level 10"
 	levelpic = "CWILV09"
 	next = "MAP11"
 	nextsecret = "MAP11"
@@ -178,7 +178,7 @@ MAP MAP10
 MAP MAP11
 {
 	levelname = "Hunted"
-	label = "MAP11"
+	label = "Level 11"
 	levelpic = "CWILV10"
 	next = "MAP12"
 	nextsecret = "MAP12"
@@ -202,7 +202,7 @@ MAP MAP11
 MAP MAP12
 {
 	levelname = "Speed"
-	label = "MAP12"
+	label = "Level 12"
 	levelpic = "CWILV11"
 	next = "MAP13"
 	nextsecret = "MAP13"
@@ -218,7 +218,7 @@ MAP MAP12
 MAP MAP13
 {
 	levelname = "The Crypt"
-	label = "MAP13"
+	label = "Level 13"
 	levelpic = "CWILV12"
 	next = "MAP14"
 	nextsecret = "MAP14"
@@ -234,7 +234,7 @@ MAP MAP13
 MAP MAP14
 {
 	levelname = "Genesis"
-	label = "MAP14"
+	label = "Level 14"
 	levelpic = "CWILV13"
 	next = "MAP15"
 	nextsecret = "MAP15"
@@ -250,7 +250,7 @@ MAP MAP14
 MAP MAP15
 {
 	levelname = "The Twilight"
-	label = "MAP15"
+	label = "Level 15"
 	levelpic = "CWILV14"
 	next = "MAP16"
 	nextsecret = "MAP31"
@@ -273,7 +273,7 @@ MAP MAP15
 MAP MAP16
 {
 	levelname = "The Omen"
-	label = "MAP16"
+	label = "Level 16"
 	levelpic = "CWILV15"
 	next = "MAP17"
 	nextsecret = "MAP17"
@@ -289,7 +289,7 @@ MAP MAP16
 MAP MAP17
 {
 	levelname = "Compound"
-	label = "MAP17"
+	label = "Level 17"
 	levelpic = "CWILV16"
 	next = "MAP18"
 	nextsecret = "MAP18"
@@ -305,7 +305,7 @@ MAP MAP17
 MAP MAP18
 {
 	levelname = "Neurosphere"
-	label = "MAP18"
+	label = "Level 18"
 	levelpic = "CWILV17"
 	next = "MAP19"
 	nextsecret = "MAP19"
@@ -321,7 +321,7 @@ MAP MAP18
 MAP MAP19
 {
 	levelname = "NME"
-	label = "MAP19"
+	label = "Level 19"
 	levelpic = "CWILV18"
 	next = "MAP20"
 	nextsecret = "MAP20"
@@ -337,7 +337,7 @@ MAP MAP19
 MAP MAP20
 {
 	levelname = "The Death Domain"
-	label = "MAP20"
+	label = "Level 20"
 	levelpic = "CWILV19"
 	next = "MAP21"
 	nextsecret = "MAP21"
@@ -365,7 +365,7 @@ MAP MAP20
 MAP MAP21
 {
 	levelname = "Slayer"
-	label = "MAP21"
+	label = "Level 21"
 	levelpic = "CWILV20"
 	next = "MAP22"
 	nextsecret = "MAP22"
@@ -381,7 +381,7 @@ MAP MAP21
 MAP MAP22
 {
 	levelname = "Impossible Mission"
-	label = "MAP22"
+	label = "Level 22"
 	levelpic = "CWILV21"
 	next = "MAP23"
 	nextsecret = "MAP23"
@@ -397,7 +397,7 @@ MAP MAP22
 MAP MAP23
 {
 	levelname = "Tombstone"
-	label = "MAP23"
+	label = "Level 23"
 	levelpic = "CWILV22"
 	next = "MAP24"
 	nextsecret = "MAP24"
@@ -413,7 +413,7 @@ MAP MAP23
 MAP MAP24
 {
 	levelname = "The Final Frontier"
-	label = "MAP24"
+	label = "Level 24"
 	levelpic = "CWILV23"
 	next = "MAP25"
 	nextsecret = "MAP25"
@@ -429,7 +429,7 @@ MAP MAP24
 MAP MAP25
 {
 	levelname = "The Temple of Darkness"
-	label = "MAP25"
+	label = "Level 25"
 	levelpic = "CWILV24"
 	next = "MAP26"
 	nextsecret = "MAP26"
@@ -445,7 +445,7 @@ MAP MAP25
 MAP MAP26
 {
 	levelname = "Bunker"
-	label = "MAP26"
+	label = "Level 26"
 	levelpic = "CWILV25"
 	next = "MAP27"
 	nextsecret = "MAP27"
@@ -461,7 +461,7 @@ MAP MAP26
 MAP MAP27
 {
 	levelname = "Anti-Christ"
-	label = "MAP27"
+	label = "Level 27"
 	levelpic = "CWILV26"
 	next = "MAP28"
 	nextsecret = "MAP28"
@@ -477,7 +477,7 @@ MAP MAP27
 MAP MAP28
 {
 	levelname = "The Sewers"
-	label = "MAP28"
+	label = "Level 28"
 	levelpic = "CWILV27"
 	next = "MAP29"
 	nextsecret = "MAP29"
@@ -493,7 +493,7 @@ MAP MAP28
 MAP MAP29
 {
 	levelname = "Odyssey of Noises"
-	label = "MAP29"
+	label = "Level 29"
 	levelpic = "CWILV28"
 	next = "MAP30"
 	nextsecret = "MAP30"
@@ -509,7 +509,7 @@ MAP MAP29
 MAP MAP30
 {
 	levelname = "The Gateway of Hell"
-	label = "MAP30"
+	label = "Level 30"
 	levelpic = "CWILV29"
 	next = "MAP31"
 	nextsecret = "MAP31"
@@ -539,7 +539,7 @@ MAP MAP30
 MAP MAP31
 {
 	levelname = "Cyberden"
-	label = "MAP31"
+	label = "Level 31"
 	levelpic = "CWILV30"
 	next = "MAP16"
 	nextsecret = "MAP32"
@@ -560,7 +560,7 @@ MAP MAP31
 MAP MAP32
 {
 	levelname = "Go 2 It"
-	label = "MAP32"
+	label = "Level 32"
 	levelpic = "CWILV31"
 	next = "MAP16"
 	nextsecret = "MAP16"
