@@ -104,6 +104,7 @@ void    HUlib_positionTextLine(hu_textline_t *t, int x, int y);
 
 /* returns success */
 cc_bool HUlib_addCharToTextLine(hu_textline_t *t, char ch);
+cc_bool HUlib_addStringToTextLine(hu_textline_t *t, const char *string, size_t length);
 
 /* returns success */
 cc_bool HUlib_delCharFromTextLine(hu_textline_t *t);

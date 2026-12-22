@@ -29,6 +29,7 @@
 #include "m_misc.h"
 #include "m_menu.h"
 #include "m_random.h"
+#include "m_umapinfo.h"
 #include "i_system.h"
 
 #include "p_setup.h"
@@ -412,50 +413,7 @@ void G_DoLoadLevel (void)
 	/*  setting one. */
 	skyflatnum = R_FlatNumForName ( SKYFLATNAME );
 
-	/* DOOM determines the sky texture to be used */
-	/* depending on the current episode, and the game version. */
-	switch (gamemission)
-	{
-		case doom:
-			switch (gameepisode)
-			{
-				case 1:
-					skytexture = R_TextureNumForName ("SKY1");
-					break;
-				case 2:
-					skytexture = R_TextureNumForName ("SKY2");
-					break;
-				case 3:
-					skytexture = R_TextureNumForName ("SKY3");
-					break;
-				case 4:       /* Special Edition sky */
-					skytexture = R_TextureNumForName ("SKY4");
-					break;
-			}
-			break;
-
-		case doom2:
-		case pack_tnt:
-		case pack_plut:
-		case pack_master:
-			if (gamemap < 12)
-				skytexture = R_TextureNumForName ("SKY1");
-			else if (gamemap < 21)
-				skytexture = R_TextureNumForName ("SKY2");
-			else
-				skytexture = R_TextureNumForName ("SKY3");
-			break;
-
-		case pack_nerve:
-			if (gamemap < 4 || gamemap == 9)
-				skytexture = R_TextureNumForName ("SKY1");
-			else
-				skytexture = R_TextureNumForName ("SKY3");
-			break;
-
-		case none:
-			break;
-	}
+	skytexture = R_TextureNumForName(String_CStr(&UMapInfo_GetCurrentMap()->skytexture));
 
 	levelstarttic = gametic;        /* for time calculation */
 
@@ -1070,6 +1028,7 @@ void G_SecretExitLevel (void)
 void G_DoCompleted (void)
 {
 	int             i;
+	const MapInfo* const map_metadata = UMapInfo_GetCurrentMap();
 
 	gameaction = ga_nothing;
 
@@ -1090,88 +1049,16 @@ void G_DoCompleted (void)
 	wminfo.didsecret = players[consoleplayer].didsecret;
 	wminfo.epsd = gameepisode - 1;
 	wminfo.last = gamemap - 1;
-	wminfo.next = gamemap;          /* go to next level */
-
 	/* wminfo.next is 0 biased, unlike gamemap */
-	switch (gamemission)
-	{
-		case doom:
-			if (secretexit)
-			{
-				wminfo.next = 8;    /* go to secret level */
-			}
-			else if (gamemap == 9)
-			{
-				/* returning from secret level */
-				switch (gameepisode)
-				{
-					case 1:
-						wminfo.next = 3;
-						break;
-					case 2:
-						wminfo.next = 5;
-						break;
-					case 3:
-						wminfo.next = 6;
-						break;
-					case 4:
-						wminfo.next = 2;
-						break;
-				}
-			}
-			break;
-
-		case doom2:
-		case pack_tnt:
-		case pack_plut:
-		case pack_master:
-			switch (gamemap)
-			{
-				case 15:
-					if (secretexit)
-						wminfo.next = 30;
-					break;
-
-				case 31:
-					wminfo.next = secretexit ? 31 : 15;
-					break;
-
-				case 32:
-					wminfo.next = 15;
-					break;
-			}
-			break;
-
-		case pack_nerve:
-			if (secretexit)
-				wminfo.next = 8;
-			else if (gamemap == 9)
-				wminfo.next = 4;
-			break;
-
-		case none:
-			break;
-	}
+	/* TODO: UMAPINFO lets maps jump across episodes!!! */
+	wminfo.next = secretexit ? map_metadata->nextsecret.map - 1 : map_metadata->next.map - 1;          /* go to next level */
 
 	wminfo.maxkills = totalkills;
 	wminfo.maxitems = totalitems;
 	wminfo.maxsecret = totalsecret;
 	wminfo.maxfrags = 0;
 
-	switch (gamemission)
-	{
-		case doom:
-			wminfo.partime = TICRATE*pars[gameepisode-1][gamemap-1];
-			break;
-
-		case doom2:
-			wminfo.partime = TICRATE*cpars[gamemap-1];
-			break;
-
-		default:
-			wminfo.partime = 0;
-			break;
-	}
+	wminfo.partime = TICRATE * map_metadata->partime;
 	wminfo.pnum = consoleplayer;
 
 	for (i=0 ; i<MAXPLAYERS ; i++)
@@ -1204,40 +1091,16 @@ void G_WorldDone (void)
 	if (secretexit)
 		players[consoleplayer].didsecret = cc_true;
 
-	switch (gamemission)
+	/* TODO: Not empty; set to 'clear'!!! */
+	if (secretexit)
 	{
-		case doom:
-		case pack_nerve:
-			if (gamemap == 8)
-				F_StartFinale();
-			break;
-
-		case doom2:
-		case pack_tnt:
-		case pack_plut:
-			switch (gamemap)
-			{
-			case 15:
-			case 31:
-				if (!secretexit)
-					break;
-				/* Fallthrough */
-			case 6:
-			case 11:
-			case 20:
-			case 30:
-				F_StartFinale ();
-				break;
-			}
-			break;
-
-		case pack_master:
-			if (gamemap == 21)
-				F_StartFinale();
-			break;
-
-		case none:
-			break;
+		if (!String_Empty(&UMapInfo_GetCurrentMap()->intertextsecret))
+			F_StartFinale();
+	}
+	else
+	{
+		if (!String_Empty(&UMapInfo_GetCurrentMap()->intertext))
+			F_StartFinale();
 	}
 }
 

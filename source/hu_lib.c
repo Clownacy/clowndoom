@@ -84,6 +84,19 @@ HUlib_addCharToTextLine
 
 }
 
+cc_bool
+HUlib_addStringToTextLine
+( hu_textline_t*        t,
+  const char*           string,
+  size_t                length  )
+{
+	while (length-- != 0)
+		if (!HUlib_addCharToTextLine(t, *string++))
+			return cc_false;
+
+	return cc_true;
+}
+
 cc_bool HUlib_delCharFromTextLine(hu_textline_t* t)
 {
 

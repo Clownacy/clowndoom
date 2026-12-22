@@ -109,3 +109,8 @@ void UMapInfo_LoadFromCurrentWAD(void)
 		}
 	}
 }
+
+const MapInfo* UMapInfo_GetCurrentMap(void)
+{
+	return &umapinfo.episodes[gameepisode].maps[gamemap];
+}

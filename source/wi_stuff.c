@@ -23,6 +23,7 @@
 
 #include "m_random.h"
 #include "m_swap.h"
+#include "m_umapinfo.h"
 
 #include "i_system.h"
 
@@ -1378,12 +1379,7 @@ void WI_updateStats(void)
 	{
 		if (acceleratestage)
 		{
-			if ((gamemission == doom && gamemap == 8)
-			 || (gamemission == doom2 && gamemap == 30)
-			 || (gamemission == pack_tnt && gamemap == 30)
-			 || (gamemission == pack_plut && gamemap == 30)
-			 || (gamemission == pack_master && gamemap == 21)
-			 || (gamemission == pack_nerve && gamemap == 8))
+			if (UMapInfo_GetCurrentMap()->endgame)
 			{
 				WI_End();
 				G_WorldDone();

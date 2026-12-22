@@ -26,6 +26,7 @@
 #include "i_video.h"
 #include "z_zone.h"
 #include "m_random.h"
+#include "m_umapinfo.h"
 #include "w_wad.h"
 
 #include "doomdef.h"
@@ -657,30 +658,10 @@ ST_Responder (const event_t* ev)
 				return cc_false;
 
 			/* Ohmygod - this is not going to work. */
-			if ((gamemode == retail)
-				&& ((epsd > 4) || (map > 9)))
+			if (epsd > umapinfo.total_episodes)
 				return cc_false;
 
-			if ((gamemode == registered)
-				&& ((epsd > 3) || (map > 9)))
-				return cc_false;
-
-			if ((gamemode == shareware)
-				&& ((epsd > 1) || (map > 9)))
-				return cc_false;
-
-			if ((gamemode == commercial)
-				&& (( epsd > 1) || (map > 32)))
-				return cc_false;
-
-			if ((gamemode == commercial)
-				&& (gamemission == pack_master)
-				&& (( epsd > 1) || (map > 21)))
-				return cc_false;
-
-			if ((gamemode == commercial)
-				&& (gamemission == pack_nerve)
-				&& (( epsd > 1) || (map > 9)))
+			if (map > umapinfo.episodes[epsd].total_maps)
 				return cc_false;
 
 			/* So be it. */

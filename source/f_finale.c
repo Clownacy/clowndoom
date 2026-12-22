@@ -22,6 +22,7 @@
 #include "i_system.h"
 #include "m_misc.h"
 #include "m_swap.h"
+#include "m_umapinfo.h"
 #include "z_zone.h"
 #include "v_video.h"
 #include "w_wad.h"
@@ -97,113 +98,17 @@ void    F_CastDrawer (void);
 void F_StartFinale (void)
 {
 	unsigned int finaletextindex = 0;
+	const MapInfo* const map_metadata = UMapInfo_GetCurrentMap();
 
 	gameaction = ga_nothing;
 	gamestate = GS_FINALE;
 	viewactive = cc_false;
 	automapactive = cc_false;
 
-	S_ChangeMusic(gamemission == doom ? &mus_victor : &mus_read_m, cc_true);
+	S_ChangeMusic(String_View(&map_metadata->intermusic), cc_true);
 
-	/* Okay - IWAD dependend stuff. */
-	/* This has been changed severly, and */
-	/*  some stuff might have changed in the process. */
-	switch ( gamemission )
-	{
-		/* DOOM 1 - E1, E3 or E4, but each nine missions */
-		case doom:
-			switch (gameepisode)
-			{
-				case 1:
-					finaleflat = "FLOOR4_8";
-					finaletext = e1text;
-					break;
-				case 2:
-					finaleflat = "SFLR6_1";
-					finaletext = e2text;
-					break;
-				case 3:
-					finaleflat = "MFLR8_4";
-					finaletext = e3text;
-					break;
-				case 4:
-					finaleflat = "MFLR8_3";
-					finaletext = e4text;
-					break;
-				default:
-					/* Ouch. */
-					break;
-			}
-			break;
-
-		/* DOOM II and missions packs with E1, M34 */
-		case doom2:
-		case pack_tnt:
-		case pack_plut:
-			switch (gamemap)
-			{
-				case 6:
-					finaleflat = "SLIME16";
-					finaletextindex = 0;
-					break;
-				case 11:
-					finaleflat = "RROCK14";
-					finaletextindex = 1;
-					break;
-				case 20:
-					finaleflat = "RROCK07";
-					finaletextindex = 2;
-					break;
-				case 30:
-					finaleflat = "RROCK17";
-					finaletextindex = 3;
-					break;
-				case 15:
-					finaleflat = "RROCK13";
-					finaletextindex = 4;
-					break;
-				case 31:
-					finaleflat = "RROCK19";
-					finaletextindex = 5;
-					break;
-				default:
-					/* Ouch. */
-					break;
-			}
-
-			switch (gamemission)
-			{
-				case doom2:
-					finaletext = ctext[finaletextindex];
-					break;
-				case pack_tnt:
-					finaletext = ttext[finaletextindex];
-					break;
-				case pack_plut:
-					finaletext = ptext[finaletextindex];
-					break;
-				default:
-					/* Ouch. */
-					break;
-			}
-			break;
-
-		case pack_master:
-			finaleflat = "SLIME16";
-			finaletext = master_levels_text;
-			break;
-
-		case pack_nerve:
-			finaleflat = "SLIME16";
-			finaletext = nerve_text;
-			break;
-
-		/* Indeterminate. */
-		default:
-			finaleflat = "F_SKY1"; /* Not used anywhere else. */
-			finaletext = ctext[0];  /* FIXME - other text, music? */
-			break;
-	}
+	finaleflat = String_Data(&map_metadata->interbackdrop);
+	finaletext = String_Data(&map_metadata->intertext);
 
 	finalestage = 0;
 	finalecount = 0;
@@ -236,9 +141,7 @@ void F_Ticker (void)
 
 		if (i < MAXPLAYERS)
 		{
-			if ((gamemission == pack_master && gamemap == 21)
-			 || (gamemission == pack_nerve && gamemap == 8)
-			  || gamemap == 30)
+			if (UMapInfo_GetCurrentMap()->endcast)
 				F_StartCast ();
 			else
 				gameaction = ga_worlddone;

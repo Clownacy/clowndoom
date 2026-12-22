@@ -8,4 +8,6 @@ extern UMapInfo umapinfo;
 void UMapInfo_LoadDefault(void);
 void UMapInfo_LoadFromCurrentWAD(void);
 
+const MapInfo* UMapInfo_GetCurrentMap(void);
+
 #endif /* __M_UMAPINFO__ */

@@ -28,6 +28,7 @@
 #include "z_zone.h"
 #include "m_random.h"
 #include "m_misc.h"
+#include "m_umapinfo.h"
 #include "w_wad.h"
 
 #include "doomdef.h"
@@ -174,7 +175,6 @@ void S_Init
 void S_Start(void)
 {
 	int cnum;
-	const StringView* mnum;
 
 	/* kill all playing sounds at start of level */
 	/*  (trust me - a good idea) */
@@ -185,180 +185,7 @@ void S_Start(void)
 	/* start new music for the level */
 	mus_paused = 0;
 
-	if (gamemode == commercial)
-	{
-		static const StringView* tracks_doom_2[] =
-		{
-			&mus_runnin,
-			&mus_stalks,
-			&mus_countd,
-			&mus_betwee,
-			&mus_doom,
-			&mus_the_da,
-			&mus_shawn,
-			&mus_ddtblu,
-			&mus_in_cit,
-			&mus_dead,
-			&mus_stlks2,
-			&mus_theda2,
-			&mus_doom2,
-			&mus_ddtbl2,
-			&mus_runni2,
-			&mus_dead2,
-			&mus_stlks3,
-			&mus_romero,
-			&mus_shawn2,
-			&mus_messag,
-			&mus_count2,
-			&mus_ddtbl3,
-			&mus_ampie,
-			&mus_theda3,
-			&mus_adrian,
-			&mus_messg2,
-			&mus_romer2,
-			&mus_tense,
-			&mus_shawn3,
-			&mus_openin,
-			&mus_evil,
-			&mus_ultima
-		};
-
-		static const StringView* tracks_no_rest_for_the_living_standard[] =
-		{
-			&mus_messag, /* Level 1: The Earth Base */
-			&mus_ddtblu, /* Level 2: The Pain Labs */
-			&mus_doom  , /* Level 3: Canyon of the Dead */
-			&mus_shawn , /* Level 4: Hell Mountain */
-			&mus_in_cit, /* Level 5: Vivisection */
-			&mus_the_da, /* Level 6: Inferno of Blood */
-			&mus_in_cit, /* Level 7: Baron's Banquet */
-			&mus_shawn , /* Level 8: Tomb of Malevolence */
-			&mus_ddtblu  /* Level 9: March of the Demons */
-		};
-
-		static const StringView* tracks_no_rest_for_the_living_custom[] =
-		{
-			&mus_nrftl1, /* Level 1: The Earth Base */
-			&mus_nrftl2, /* Level 2: The Pain Labs */
-			&mus_nrftl3, /* Level 3: Canyon of the Dead */
-			&mus_nrftl4, /* Level 4: Hell Mountain */
-			&mus_nrftl5, /* Level 5: Vivisection */
-			&mus_nrftl6, /* Level 6: Inferno of Blood */
-			&mus_nrftl7, /* Level 7: Baron's Banquet */
-			&mus_nrftl8, /* Level 8: Tomb of Malevolence */
-			&mus_nrftl9  /* Level 9: March of the Demons */
-		};
-
-		if (gamemission == pack_nerve && gamemap-1 < CC_COUNT_OF(tracks_no_rest_for_the_living_standard))
-		{
-			/* No Rest for the Living. */
-
-			/* Try to load custom MIDIs first, fall-back on default ones otherwise. */
-			/* This is needed for compatibility with the No Rest for the Living Community MIDI Pack. */
-			/* TODO: Consider removing this when UMAPINFO support is added, since it makes this redundant. */
-			mnum = tracks_no_rest_for_the_living_custom[gamemap - 1];
-
-			if (S_GetLumpNumForMusic(mnum) == -1)
-				mnum = tracks_no_rest_for_the_living_standard[gamemap - 1];
-		}
-		else
-		{
-			/* Doom II. */
-			mnum = tracks_doom_2[gamemap - 1];
-		}
-	}
-	else
-	{
-		static const StringView* tracks_doom[] =
-		{
-			&mus_e1m1,
-			&mus_e1m2,
-			&mus_e1m3,
-			&mus_e1m4,
-			&mus_e1m5,
-			&mus_e1m6,
-			&mus_e1m7,
-			&mus_e1m8,
-			&mus_e1m9,
-			&mus_e2m1,
-			&mus_e2m2,
-			&mus_e2m3,
-			&mus_e2m4,
-			&mus_e2m5,
-			&mus_e2m6,
-			&mus_e2m7,
-			&mus_e2m8,
-			&mus_e2m9,
-			&mus_e3m1,
-			&mus_e3m2,
-			&mus_e3m3,
-			&mus_e3m4,
-			&mus_e3m5,
-			&mus_e3m6,
-			&mus_e3m7,
-			&mus_e3m8,
-			&mus_e3m9,
-			&mus_inter,
-			&mus_intro,
-			&mus_bunny,
-			&mus_victor,
-			&mus_introa
-		};
-
-		static const StringView* tracks_thy_flesh_consumed_standard[] =
-		{
-			/* Song - Who? - Where? */
-
-			&mus_e3m4, /* American     e4m1 */
-			&mus_e3m2, /* Romero       e4m2 */
-			&mus_e3m3, /* Shawn        e4m3 */
-			&mus_e1m5, /* American     e4m4 */
-			&mus_e2m7, /* Tim          e4m5 */
-			&mus_e2m4, /* Romero       e4m6 */
-			&mus_e2m6, /* J.Anderson   e4m7 CHIRON.WAD */
-			&mus_e2m5, /* Shawn        e4m8 */
-			&mus_e1m9  /* Tim          e4m9 */
-		};
-
-		static const StringView* tracks_thy_flesh_consumed_custom[] =
-		{
-			/* Song - Who? - Where? */
-
-			&mus_e4m1, /* American     e4m1 */
-			&mus_e4m2, /* Romero       e4m2 */
-			&mus_e4m3, /* Shawn        e4m3 */
-			&mus_e4m4, /* American     e4m4 */
-			&mus_e4m5, /* Tim          e4m5 */
-			&mus_e4m6, /* Romero       e4m6 */
-			&mus_e4m7, /* J.Anderson   e4m7 CHIRON.WAD */
-			&mus_e4m8, /* Shawn        e4m8 */
-			&mus_e4m9  /* Tim          e4m9 */
-		};
-
-		if (gameepisode == 4)
-		{
-			/* Thy Flesh Consumed. */
-
-			/* Try to load custom MIDIs first, fall-back on default ones otherwise. */
-			/* This is needed for compatibility with the Ultimate MIDI Pack. */
-			/* TODO: Consider removing this when UMAPINFO support is added, since it makes this redundant. */
-			mnum = tracks_thy_flesh_consumed_custom[gamemap - 1];
-
-			if (S_GetLumpNumForMusic(mnum) == -1)
-				mnum = tracks_thy_flesh_consumed_standard[gamemap - 1];
-		}
-		else
-		{
-			/* Doom. */
-			mnum = tracks_doom[(gameepisode-1)*9 + gamemap-1];
-		}
-	}
-
-	/* HACK FOR COMMERCIAL */
-	/*  if (commercial && mnum > mus_e3m9) */
-	/*      mnum -= mus_e3m9; */
-
-	S_ChangeMusic(mnum, cc_true);
+	S_ChangeMusic(String_View(&UMapInfo_GetCurrentMap()->music), cc_true);
 
 	nextcleanup = 15;
 }

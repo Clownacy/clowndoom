@@ -27,6 +27,7 @@
 #include "hu_stuff.h"
 #include "hu_lib.h"
 #include "m_misc.h"
+#include "m_umapinfo.h"
 #include "w_wad.h"
 #include "v_video.h"
 
@@ -433,7 +434,7 @@ void HU_Stop(void)
 void HU_Start(void)
 {
 	int         i;
-	const char* s;
+	const MapInfo* const map_metadata = UMapInfo_GetCurrentMap();
 
 	if (headsupactive)
 		HU_Stop();
@@ -456,40 +457,9 @@ void HU_Start(void)
 					   hu_font,
 					   HU_FONTSTART);
 
-	switch ( gamemission )
-	{
-		case doom:
-			s = HU_TITLE;
-			break;
-
-		case doom2:
-			s = HU_TITLE2;
-			break;
-
-		case pack_plut:
-			s = HU_TITLEP;
-			break;
-
-		case pack_tnt:
-			s = HU_TITLET;
-			break;
-
-		case pack_master:
-			s = HU_TITLEM;
-			break;
-
-		case pack_nerve:
-			s = HU_TITLEN;
-			break;
-
-		default:
-		case none:
-			s = "";
-			break;
-	}
-
-	while (*s != '\0')
-		HUlib_addCharToTextLine(&w_title, *s++);
+	HUlib_addStringToTextLine(&w_title, String_Data(&map_metadata->label), String_Length(&map_metadata->label));
+	HUlib_addStringToTextLine(&w_title, ": ", 2);
+	HUlib_addStringToTextLine(&w_title, String_Data(&map_metadata->levelname), String_Length(&map_metadata->levelname));
 
 	/* create the chat widget */
 	HUlib_initIText(&w_chat,
