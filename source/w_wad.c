@@ -27,6 +27,7 @@
 #include "i_system.h"
 #include "z_zone.h"
 #include "m_misc.h"
+#include "m_umapinfo.h"
 
 #include "w_wad.h"
 

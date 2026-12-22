@@ -480,7 +480,7 @@ ST_Responder (const event_t* ev)
 			else if (cht_CheckCheat(&cheat_mus, ev->data1))
 			{
 				char buf[3];
-				int musnum;
+				unsigned int musnum;
 
 				plyr->message = STSTR_MUS;
 				cht_GetParam(&cheat_mus, buf);
@@ -634,8 +634,8 @@ ST_Responder (const event_t* ev)
 		if (cht_CheckCheat(&cheat_clev, ev->data1))
 		{
 			char buf[3];
-			int epsd;
-			int map;
+			unsigned int epsd;
+			unsigned int map;
 
 			cht_GetParam(&cheat_clev, buf);
 

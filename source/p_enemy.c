@@ -1533,7 +1533,7 @@ void A_BossDeath (mobj_t* mo)
 	thinker_t*  th;
 	mobj_t*     mo2;
 	line_t      junk;
-	int         i;
+	size_t      i;
 	cc_bool     thing_matches = cc_false;
 
 	for (i = 0; i < current_umapinfo->bossactionlist.total_actions; ++i)
@@ -1541,8 +1541,6 @@ void A_BossDeath (mobj_t* mo)
 
 	if (!thing_matches)
 		return;
-
-	current_umapinfo->bossactionlist.actions;
 
 	/* make sure there is a player alive for victory */
 	for (i=0 ; i<MAXPLAYERS ; i++)

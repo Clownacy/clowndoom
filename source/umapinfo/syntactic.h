@@ -132,8 +132,12 @@ typedef struct UMapInfoState
 
 void DestroyUMapInfo(UMapInfo *umapinfo);
 
+void umapinfo_error(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message);
+CC_ATTRIBUTE_PRINTF(4, 5)
+void umapinfo_error_formatted(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message, ...);
 
-#line 137 "syntactic.h"
+
+#line 141 "syntactic.h"
 
 /* Token kinds.  */
 #ifndef UMAPINFO_TOKENTYPE
@@ -186,14 +190,14 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
 #if ! defined UMAPINFO_STYPE && ! defined UMAPINFO_STYPE_IS_DECLARED
 union UMAPINFO_STYPE
 {
-#line 204 "syntactic.y"
+#line 206 "syntactic.y"
 
 	cc_bool boolean;
 	unsigned long unsigned_long;
 	String string;
 	Requirement requirement;
 
-#line 197 "syntactic.h"
+#line 201 "syntactic.h"
 
 };
 typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
@@ -207,10 +211,10 @@ typedef union UMAPINFO_STYPE UMAPINFO_STYPE;
 int umapinfo_parse (void *scanner, UMapInfo *umapinfo, UMapInfoState *state);
 
 /* "%code provides" blocks.  */
-#line 111 "syntactic.y"
+#line 115 "syntactic.y"
 
 
 
-#line 215 "syntactic.h"
+#line 219 "syntactic.h"
 
 #endif /* !YY_UMAPINFO_SYNTACTIC_H_INCLUDED  */

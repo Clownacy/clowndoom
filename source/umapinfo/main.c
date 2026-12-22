@@ -10,7 +10,12 @@ typedef struct FileBuffer
 	size_t size;
 } FileBuffer;
 
-void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, const UMapInfoState* const state, const char* const message, ...)
+void umapinfo_error(const void* const scanner, const UMapInfo* const umapinfo, const UMapInfoState* const state, const char* const message)
+{
+	umapinfo_error_formatted(scanner, umapinfo, state, "%s", message);
+}
+
+void umapinfo_error_formatted(const void* const scanner, const UMapInfo* const umapinfo, const UMapInfoState* const state, const char* const message, ...)
 {
 	va_list args;
 

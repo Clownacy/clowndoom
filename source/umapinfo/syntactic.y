@@ -106,6 +106,10 @@ typedef struct UMapInfoState
 
 void DestroyUMapInfo(UMapInfo *umapinfo);
 
+void umapinfo_error(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message);
+CC_ATTRIBUTE_PRINTF(4, 5)
+void umapinfo_error_formatted(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message, ...);
+
 }
 
 %code provides {
@@ -121,8 +125,6 @@ void DestroyUMapInfo(UMapInfo *umapinfo);
 #include <string.h>
 
 int umapinfo_lex(UMAPINFO_STYPE *yylval_param, void *yyscanner);
-CC_ATTRIBUTE_PRINTF(4, 5)
-void umapinfo_error(const void *scanner, const UMapInfo *umapinfo, const UMapInfoState *state, const char *message, ...);
 
 static cc_bool ParseMapNameEXMX(Map *map, const char *string)
 {
@@ -266,7 +268,7 @@ map_info_header
 
 		if (!ParseMapName(&map, String_CStr(&$2)))
 		{
-			umapinfo_error(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$2));
+			umapinfo_error_formatted(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$2));
 			YYERROR;
 		}
 
@@ -383,7 +385,7 @@ setting
 	{
 		if (!ParseMapName(&state->current_map->next, String_CStr(&$3)))
 		{
-			umapinfo_error(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$3));
+			umapinfo_error_formatted(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$3));
 			YYERROR;
 		}
 	}
@@ -391,7 +393,7 @@ setting
 	{
 		if (!ParseMapName(&state->current_map->nextsecret, String_CStr(&$3)))
 		{
-			umapinfo_error(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$3));
+			umapinfo_error_formatted(scanner, umapinfo, state, "Value '%s' was not a valid 'mapname'", String_CStr(&$3));
 			YYERROR;
 		}
 	}
