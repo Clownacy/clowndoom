@@ -239,6 +239,16 @@ void R_GenerateComposite(int texnum)
 		}
 	}
 
+	/* BUGFIX: Construct a proper 'post_t' header and footer; fixes the 'Medusa effect' bug. */
+	for (x = 0; x < texture->width; ++x)
+	{
+		unsigned char* const post = block + colofs[x] - 3;
+		post[0] = 0;                        /* Current 'topdelta'. */
+		post[1] = texture->height;          /* Current 'length'. */
+		/* Skip padding bytes and texture contents... */
+		post[3 + texture->height + 1] = -1; /* Next 'topdelta'. */
+	}
+
 	/* Now that the texture has been built in column cache, */
 	/*  it is purgable from zone memory. */
 	Z_ChangeTag(block, PU_CACHE);
@@ -304,15 +314,16 @@ void R_GenerateLookup (int texnum)
 		if (patchcount[x] > 1)
 		{
 			/* Use the cached block. */
+			/* BUGFIX: Adjusted to allocate room for a post_t header and footer, to fix the 'Medusa effect' bug. */
 			collump[x] = -1;
-			colofs[x] = texturecompositesize[texnum];
+			colofs[x] = texturecompositesize[texnum] + 3;
 
 			if (texturecompositesize[texnum] > 0x10000 - texture->height)
 			{
 				I_Error("R_GenerateLookup: texture %i is >64k", texnum);
 			}
 
-			texturecompositesize[texnum] += texture->height;
+			texturecompositesize[texnum] += texture->height + 4 + 1; /* +4 for the post_t header and footer, and +1 for the terminating byte. */
 		}
 	}
 
