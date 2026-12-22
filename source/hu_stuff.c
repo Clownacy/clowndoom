@@ -456,9 +456,11 @@ void HU_Start(void)
 					   hu_font,
 					   HU_FONTSTART);
 
-	/* TODO: UMAPINFO: If label is cleared, then just show 'levelname'. */
-	HUlib_addStringToTextLine(&w_title, String_Data(&current_umapinfo->label), String_Length(&current_umapinfo->label));
-	HUlib_addStringToTextLine(&w_title, ": ", 2);
+	if (!String_Empty(&current_umapinfo->label))
+	{
+		HUlib_addStringToTextLine(&w_title, String_Data(&current_umapinfo->label), String_Length(&current_umapinfo->label));
+		HUlib_addStringToTextLine(&w_title, ": ", 2);
+	}
 	HUlib_addStringToTextLine(&w_title, String_Data(&current_umapinfo->levelname), String_Length(&current_umapinfo->levelname));
 
 	/* create the chat widget */
