@@ -1,77 +1,77 @@
 map MAP01
 {
-	LevelName = "The Earth Base"
-	Next = "MAP02"
-	Music = "D_MESSAG"
-	SkyTexture = "SKY1"
-	ParTime = 0
+	levelname = "The Earth Base"
+	next = "MAP02"
+	music = "D_MESSAG"
+	skytexture = "SKY1"
+	partime = 0
 }
 
 map MAP02
 {
-	LevelName = "The Pain Labs"
-	Next = "MAP03"
-	Music = "D_DDTBLU"
-	SkyTexture = "SKY1"
-	ParTime = 0
+	levelname = "The Pain Labs"
+	next = "MAP03"
+	music = "D_DDTBLU"
+	skytexture = "SKY1"
+	partime = 0
 }
 
 map MAP03
 {
-	LevelName = "Canyon of the Dead"
-	Next = "MAP04"
-	Music = "D_DOOM"
-	SkyTexture = "SKY1"
-	ParTime = 0
+	levelname = "Canyon of the Dead"
+	next = "MAP04"
+	music = "D_DOOM"
+	skytexture = "SKY1"
+	partime = 0
 }
 
 map MAP04
 {
-	LevelName = "Hell Mountain"
-	Next = "MAP05"
+	levelname = "Hell Mountain"
+	next = "MAP05"
 	NextSecret = "MAP09"
-	Music = "D_SHAWN"
-	SkyTexture = "SKY3"
-	ParTime = 0
+	music = "D_SHAWN"
+	skytexture = "SKY3"
+	partime = 0
 }
 
 map MAP05
 {
-	LevelName = "Vivisection"
-	Next = "MAP06"
-	Music = "D_IN_CIT"
-	SkyTexture = "SKY3"
-	ParTime = 0
+	levelname = "Vivisection"
+	next = "MAP06"
+	music = "D_IN_CIT"
+	skytexture = "SKY3"
+	partime = 0
 }
 
 map MAP06
 {
-	LevelName = "Inferno of Blood"
-	Next = "MAP07"
-	Music = "D_THE_DA"
-	SkyTexture = "SKY3"
-	ParTime = 0
+	levelname = "Inferno of Blood"
+	next = "MAP07"
+	music = "D_THE_DA"
+	skytexture = "SKY3"
+	partime = 0
 }
 
 map MAP07
 {
-	LevelName = "Baron's Banquet"
-	Next = "MAP08"
-	Music = "D_IN_CIT"
-	SkyTexture = "SKY3"
-	ParTime = 0
+	levelname = "Baron's Banquet"
+	next = "MAP08"
+	music = "D_IN_CIT"
+	skytexture = "SKY3"
+	partime = 0
 }
 
 map MAP08
 {
-	LevelName = "Tomb of Malevolence"
-	Music = "D_SHAWN"
-	SkyTexture = "SKY3"
-	ParTime = 0
-	EndCast = true
-	InterBackdrop = "SLIME16"
-	InterMusic = "D_READ_M"
-	InterText = "TROUBLE WAS BREWING AGAIN IN YOUR FAVORITE",
+	levelname = "Tomb of Malevolence"
+	music = "D_SHAWN"
+	skytexture = "SKY3"
+	partime = 0
+	endcast = true
+	interbackdrop = "SLIME16"
+	intermusic = "D_READ_M"
+	intertext = "TROUBLE WAS BREWING AGAIN IN YOUR FAVORITE",
 		"VACATION SPOT... HELL. SOME CYBERDEMON",
 		"PUNK THOUGHT HE COULD TURN HELL INTO A",
 		"PERSONAL AMUSEMENT PARK, AND MAKE EARTH",
@@ -92,9 +92,9 @@ map MAP08
 
 map MAP09
 {
-	LevelName = "March of the Demons"
-	Next = "MAP05"
-	Music = "D_DDTBLU"
-	SkyTexture = "SKY1"
-	ParTime = 0
+	levelname = "March of the Demons"
+	next = "MAP05"
+	music = "D_DDTBLU"
+	skytexture = "SKY1"
+	partime = 0
 }
