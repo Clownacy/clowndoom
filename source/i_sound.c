@@ -552,10 +552,8 @@ void I_PlaySong(cc_bool looping)
 	/* UNUSED. */
 	(void)looping;
 #else
-	if (music_initialised)
+	if (music_initialised && music_midi != NULL)
 	{
-		assert(music_midi != NULL);
-
 		IB_LockSound();
 
 		music_playing = cc_true;
@@ -572,7 +570,7 @@ void I_PlaySong(cc_bool looping)
 void I_PauseSong (void)
 {
 #ifdef WILDMIDI
-	if (music_initialised)
+	if (music_initialised && music_midi != NULL)
 	{
 		IB_LockSound();
 
@@ -589,7 +587,7 @@ void I_PauseSong (void)
 void I_ResumeSong (void)
 {
 #ifdef WILDMIDI
-	if (music_initialised)
+	if (music_initialised && music_midi != NULL)
 	{
 		IB_LockSound();
 
@@ -606,10 +604,8 @@ void I_ResumeSong (void)
 void I_StopSong(void)
 {
 #ifdef WILDMIDI
-	if (music_initialised)
+	if (music_initialised && music_midi != NULL)
 	{
-		assert(music_midi != NULL);
-
 		IB_LockSound();
 
 		music_playing = cc_false;
@@ -626,10 +622,8 @@ void I_StopSong(void)
 void I_UnRegisterSong(void)
 {
 #ifdef WILDMIDI
-	if (music_initialised)
+	if (music_initialised && music_midi != NULL)
 	{
-		assert(music_midi != NULL);
-
 		IB_LockSound();
 
 		WildMidi_Close(music_midi);

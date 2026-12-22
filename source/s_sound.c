@@ -679,10 +679,11 @@ S_ChangeMusic
 ( const StringView*     music,
   cc_bool               looping )
 {
-	size_t              lumpnum;
-
 	/* get lumpnum */
-	lumpnum = S_GetLumpNumForMusic(music);
+	int lumpnum = S_GetLumpNumForMusic(music);
+
+	if (lumpnum == -1)
+		return;
 
 	if (mus_playing == lumpnum)
 		return;
@@ -710,9 +711,13 @@ void S_StopMusic(void)
 
 		I_StopSong();
 		I_UnRegisterSong();
-		Z_ChangeTag(mus_playing_data, PU_CACHE);
 
-		mus_playing_data = NULL;
+		if (mus_playing_data != NULL)
+		{
+			Z_ChangeTag(mus_playing_data, PU_CACHE);
+			mus_playing_data = NULL;
+		}
+
 		mus_playing = -1;
 	}
 }
