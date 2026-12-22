@@ -49,43 +49,6 @@ static int             finalecount;
 #define TEXTSPEED       3
 #define TEXTWAIT        250
 
-static const char*     e1text = E1TEXT;
-static const char*     e2text = E2TEXT;
-static const char*     e3text = E3TEXT;
-static const char*     e4text = E4TEXT;
-
-static const char c2text[] = C2TEXT;
-
-static const char* const ctext[] = {
-	C1TEXT,
-	c2text,
-	C3TEXT,
-	C4TEXT,
-	C5TEXT,
-	C6TEXT
-};
-
-static const char* const ptext[] = {
-	P1TEXT,
-	P2TEXT,
-	P3TEXT,
-	P4TEXT,
-	P5TEXT,
-	P6TEXT
-};
-
-static const char* const ttext[] = {
-	T1TEXT,
-	T2TEXT,
-	T3TEXT,
-	T4TEXT,
-	T5TEXT,
-	T6TEXT
-};
-
-static const char master_levels_text[] = MASTER_LEVELS_TEXT;
-static const char nerve_text[] = NERVE_TEXT;
-
 static const char*     finaletext;
 static const char*     finaleflat;
 
