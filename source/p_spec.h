@@ -48,7 +48,8 @@ cc_bool
 P_UseSpecialLine
 ( mobj_t*       thing,
   line_t*       line,
-  int           side );
+  int           side,
+  cc_bool       bossaction );
 
 void
 P_ShootSpecialLine
@@ -57,9 +58,10 @@ P_ShootSpecialLine
 
 void
 P_CrossSpecialLine
-( int           linenum,
+( line_t*       line,
   int           side,
-  mobj_t*       thing );
+  mobj_t*       thing,
+  cc_bool       bossaction );
 
 void    P_PlayerInSpecialSector (player_t* player);
 

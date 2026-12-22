@@ -22,6 +22,7 @@
 #include <stdlib.h>
 
 #include "m_random.h"
+#include "m_umapinfo.h"
 #include "i_system.h"
 
 #include "doomdef.h"
@@ -277,7 +278,7 @@ cc_bool P_Move (mobj_t* actor)
 			/* if the special is not a door */
 			/* that can be opened, */
 			/* return false */
-			if (P_UseSpecialLine (actor, ld,0))
+			if (P_UseSpecialLine (actor, ld, 0, cc_false))
 				good = cc_true;
 		}
 		return good;
@@ -1533,90 +1534,15 @@ void A_BossDeath (mobj_t* mo)
 	mobj_t*     mo2;
 	line_t      junk;
 	int         i;
+	cc_bool     thing_matches = cc_false;
 
-	/* TODO: Adapt this for UMAPINFO! */
-	if ( gamemode == commercial)
-	{
-		if (gamemap != 7)
-			return;
+	for (i = 0; i < current_umapinfo->bossactionlist.total_actions; ++i)
+		thing_matches |= mo->type == current_umapinfo->bossactionlist.actions[i].thingtype;
 
-		if ((mo->type != MT_FATSO)
-			&& (mo->type != MT_BABY))
-			return;
-	}
-	else
-	{
-		switch(gameepisode)
-		{
-		case 1:
-			if (gamemap != 8)
-				return;
+	if (!thing_matches)
+		return;
 
-			if (complevel >= COMPLEVEL_ULTIMATE_DOOM)
-			{
-				if (mo->type != MT_BRUISER)
-					return;
-			}
-			break;
-
-		case 2:
-			if (gamemap != 8)
-				return;
-
-			if (complevel >= COMPLEVEL_ULTIMATE_DOOM)
-			{
-				if (mo->type != MT_CYBORG)
-					return;
-			}
-			else
-			{
-				if (mo->type == MT_BRUISER)
-					return;
-			}
-			break;
-
-		case 3:
-			if (gamemap != 8)
-				return;
-
-			if (complevel >= COMPLEVEL_ULTIMATE_DOOM)
-			{
-				if (mo->type != MT_SPIDER)
-					return;
-			}
-			else
-			{
-				if (mo->type == MT_BRUISER)
-					return;
-			}
-			break;
-
-		case 4:
-			switch(gamemap)
-			{
-			case 6:
-				if (mo->type != MT_CYBORG)
-					return;
-				break;
-
-			case 8:
-				if (mo->type != MT_SPIDER)
-					return;
-				break;
-
-			default:
-				return;
-			}
-			break;
-
-		default:
-			if (gamemap != 8)
-				return;
-			break;
-		}
-
-	}
-
+	current_umapinfo->bossactionlist.actions;
 
 	/* make sure there is a player alive for victory */
 	for (i=0 ; i<MAXPLAYERS ; i++)
@@ -1644,52 +1570,17 @@ void A_BossDeath (mobj_t* mo)
 	}
 
 	/* victory! */
-	if ( gamemode == commercial)
+	for (i = 0; i < current_umapinfo->bossactionlist.total_actions; ++i)
 	{
-		if (gamemap == 7)
+		if (mo->type == current_umapinfo->bossactionlist.actions[i].thingtype)
 		{
-			if (mo->type == MT_FATSO)
-			{
-				junk.tag = 666;
-				EV_DoFloor(&junk,floor_lowerToLowest);
-				return;
-			}
+			junk.tag = current_umapinfo->bossactionlist.actions[i].tag;
+			junk.special = current_umapinfo->bossactionlist.actions[i].linespecial;
 
-			if (mo->type == MT_BABY)
-			{
-				junk.tag = 667;
-				EV_DoFloor(&junk,floor_raiseToTexture);
-				return;
-			}
+			if (!P_UseSpecialLine(mo, &junk, 0, cc_true))
+				P_CrossSpecialLine(&junk, 0, mo, cc_true);
 		}
 	}
-	else
-	{
-		switch(gameepisode)
-		{
-		case 1:
-			junk.tag = 666;
-			EV_DoFloor (&junk, floor_lowerToLowest);
-			return;
-
-		case 4:
-			switch(gamemap)
-			{
-			case 6:
-				junk.tag = 666;
-				EV_DoDoor (&junk, vldoor_blazeOpen);
-				return;
-
-			case 8:
-				junk.tag = 666;
-				EV_DoFloor (&junk, floor_lowerToLowest);
-				return;
-			}
-			break;
-		}
-	}
-
-	G_ExitLevel ();
 }
 
 

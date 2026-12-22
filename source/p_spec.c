@@ -447,17 +447,15 @@ P_FindMinSurroundingLight
 /*  to cross a line with a non 0 special. */
 void
 P_CrossSpecialLine
-( int           linenum,
+( line_t*       line,
   int           side,
-  mobj_t*       thing )
+  mobj_t*       thing,
+  cc_bool       bossaction )
 {
-	line_t*     line;
 	int         ok;
 
-	line = &lines[linenum];
-
 	/*  Triggers that other things can activate */
-	if (!thing->player)
+	if (!bossaction && !thing->player)
 	{
 		/* Things that should NOT trigger specials... */
 		switch(thing->type)

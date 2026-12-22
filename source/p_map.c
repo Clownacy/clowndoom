@@ -487,7 +487,7 @@ P_TryMove
 			if (side != oldside)
 			{
 				if (ld->special)
-					P_CrossSpecialLine (ld-lines, oldside, thing);
+					P_CrossSpecialLine (&lines[ld-lines], oldside, thing, cc_false);
 			}
 		}
 	}
@@ -1081,7 +1081,7 @@ cc_bool PTR_UseTraverse (intercept_t* in)
 
 	/*return false;*/           /* don't use back side */
 
-	P_UseSpecialLine (usething, in->d.line, side);
+	P_UseSpecialLine (usething, in->d.line, side, cc_false);
 
 	/* can't use for than one special line in a row */
 	return cc_false;
