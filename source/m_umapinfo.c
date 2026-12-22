@@ -15,6 +15,10 @@ static const char umapinfo_doom[] = {
 	#include "umapinfo/defaults/Doom.umapinfo.h"
 };
 
+static const char umapinfo_doom_french[] = {
+	#include "umapinfo/defaults/Doom (French).umapinfo.h"
+};
+
 static const char umapinfo_the_ultimate_doom[] = {
 	#include "umapinfo/defaults/The Ultimate Doom.umapinfo.h"
 };
@@ -79,6 +83,8 @@ void UMapInfo_LoadDefault(void)
 			/* Uh oh. */
 		case doom:
 			ApplyUMapInfo(umapinfo_doom, CC_COUNT_OF(umapinfo_doom));
+			if (language == french)
+				ApplyUMapInfo(umapinfo_doom_french, CC_COUNT_OF(umapinfo_doom_french));
 			if (gamemode == retail)
 				ApplyUMapInfo(umapinfo_the_ultimate_doom, CC_COUNT_OF(umapinfo_the_ultimate_doom));
 			break;
