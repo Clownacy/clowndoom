@@ -729,7 +729,8 @@ void WI_initShowNextLoc(void)
 	acceleratestage = cc_false;
 	cnt = SHOWNEXTLOCDELAY * TICRATE;
 
-	WI_drawBackground(String_CStr(&current_umapinfo->enterpic));
+	if (!String_Empty(&current_umapinfo->enterpic))
+		WI_drawBackground(String_CStr(&current_umapinfo->enterpic));
 
 	WI_initAnimatedBack();
 }
@@ -1518,9 +1519,27 @@ void WI_loadData(void)
 	int         j;
 	char        name[9];
 	anim_t*     a;
+	const char* background_lump_name;
+
+	if (!String_Empty(&current_umapinfo->exitpic))
+	{
+		background_lump_name = String_CStr(&current_umapinfo->exitpic);
+	}
+	else
+	{
+		if (gamemission == doom && wbs->epsd < 3)
+		{
+			sprintf(name, "WIMAP%d", wbs->epsd);
+			background_lump_name = name;
+		}
+		else
+		{
+			background_lump_name = "INTERPIC";
+		}
+	}
 
 	/* background */
-	WI_drawBackground(String_CStr(&current_umapinfo->exitpic));
+	WI_drawBackground(background_lump_name);
 
 
 	/* UNUSED unsigned char *pic = screens[SCREEN_BACK]; */
