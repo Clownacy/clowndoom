@@ -88,13 +88,60 @@ int                     dccount;
 /*  will always have constant z depth. */
 /* Thus a special case loop for very fast rendering can */
 /*  be used. It has also been used with Wolfenstein 3D. */
-void R_DrawRepeatingColumn (void)
+void R_DrawRepeatingColumn_PowerOfTwo (void)
 {
 	int                 count;
 	colourindex_t*      dest;
 	fixed_t             frac;
 	fixed_t             fracstep;
-	fixed_t             height,height_mask;
+	unsigned int        height_mask;
+
+	count = dc_yh - dc_yl;
+
+	/* Zero length, column does not exceed a pixel. */
+	if (count < 0)
+		return;
+
+#ifdef RANGECHECK
+	if (dc_x >= SCREENWIDTH
+		|| dc_yl < 0
+		|| dc_yh >= SCREENHEIGHT)
+		I_Error ("R_DrawColumn: %i to %i at %i", dc_yl, dc_yh, dc_x);
+#endif
+
+	/* Framebuffer destination address. */
+	/* Use ylookup LUT to avoid multiply with ScreenWidth. */
+	/* Use columnofs LUT for subwindows? */
+	dest = ylookup[dc_yl] + columnofs[dc_x];
+
+	/* Determine scaling, */
+	/*  which is the only mapping to be done. */
+	fracstep = dc_iscale;
+	frac = dc_texturemid + (dc_yl-centery)*fracstep;
+
+	height_mask = dc_source[-2] - 1;
+
+	/* Inner loop that does the actual texture mapping, */
+	/*  e.g. a DDA-lile scaling. */
+	/* This is as fast as it gets. */
+	do
+	{
+		/* Re-map color indices from wall texture column */
+		/*  using a lighting/special effects LUT. */
+		*dest++ = dc_colormap[dc_source[(frac>>FRACBITS)&height_mask]];
+
+		frac += fracstep;
+
+	} while (count--);
+}
+
+void R_DrawRepeatingColumn_NonPowerOfTwo (void)
+{
+	int                 count;
+	colourindex_t*      dest;
+	fixed_t             frac;
+	fixed_t             fracstep;
+	fixed_t             height;
 
 	count = dc_yh - dc_yl;
 
@@ -120,29 +167,10 @@ void R_DrawRepeatingColumn (void)
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
 
 	height = (fixed_t)dc_source[-2] << FRACBITS;
-	height_mask = height - 1;
 
-	if ((height & height_mask) == 0)
+	if (fracstep < height)
 	{
-		/* Fast power-of-two path. */
-
-		/* Inner loop that does the actual texture mapping, */
-		/*  e.g. a DDA-lile scaling. */
-		/* This is as fast as it gets. */
-		do
-		{
-			/* Re-map color indices from wall texture column */
-			/*  using a lighting/special effects LUT. */
-			*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
-
-			frac += fracstep;
-			frac &= height_mask;
-
-		} while (count--);
-	}
-	else if (fracstep < height)
-	{
-		/* Slower power-of-two path. */
+		/* Fast non-power-of-two path. */
 		/* Avoids a modulo. */
 
 		do
@@ -156,7 +184,7 @@ void R_DrawRepeatingColumn (void)
 	}
 	else
 	{
-		/* Slowest power-of-two path. */
+		/* Slow non-power-of-two path. */
 		/* Suffers from a modulo. */
 
 		do
@@ -171,13 +199,62 @@ void R_DrawRepeatingColumn (void)
 
 
 
-void R_DrawRepeatingColumnLow (void)
+void R_DrawRepeatingColumnLow_PowerOfTwo (void)
 {
 	int                 count;
 	colourindex_t*      dest[2];
 	fixed_t             frac;
 	fixed_t             fracstep;
-	fixed_t             height,height_mask;
+	unsigned int        height_mask;
+
+	count = dc_yh - dc_yl;
+
+	/* Zero length. */
+	if (count < 0)
+		return;
+
+#ifdef RANGECHECK
+	if (dc_x >= SCREENWIDTH
+		|| dc_yl < 0
+		|| dc_yh >= SCREENHEIGHT)
+	{
+
+		I_Error ("R_DrawColumnLow: %i to %i at %i", dc_yl, dc_yh, dc_x);
+	}
+	/*  dccount++; */
+#endif
+	/* Blocky mode, need to multiply by 2. */
+	dest[0] = ylookup[dc_yl] + columnofs[dc_x*2];
+	dest[1] = dest[0] + SCREENHEIGHT;
+
+	fracstep = dc_iscale;
+	frac = dc_texturemid + (dc_yl-centery)*fracstep;
+
+	height_mask = dc_source[-2] - 1;
+
+	/* Inner loop that does the actual texture mapping, */
+	/*  e.g. a DDA-lile scaling. */
+	/* This is as fast as it gets. */
+	do
+	{
+		/* Re-map color indices from wall texture column */
+		/*  using a lighting/special effects LUT. */
+		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[(frac>>FRACBITS)&height_mask]];
+
+		frac += fracstep;
+
+	} while (count--);
+}
+
+
+
+void R_DrawRepeatingColumnLow_NonPowerOfTwo (void)
+{
+	int                 count;
+	colourindex_t*      dest[2];
+	fixed_t             frac;
+	fixed_t             fracstep;
+	fixed_t             height;
 
 	count = dc_yh - dc_yl;
 
@@ -203,29 +280,10 @@ void R_DrawRepeatingColumnLow (void)
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
 
 	height = (fixed_t)dc_source[-2] << FRACBITS;
-	height_mask = height - 1;
 
-	if ((height & height_mask) == 0)
+	if (fracstep < height)
 	{
-		/* Fast power-of-two path. */
-
-		/* Inner loop that does the actual texture mapping, */
-		/*  e.g. a DDA-lile scaling. */
-		/* This is as fast as it gets. */
-		do
-		{
-			/* Re-map color indices from wall texture column */
-			/*  using a lighting/special effects LUT. */
-			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
-
-			frac += fracstep;
-			frac &= height_mask;
-
-		} while (count--);
-	}
-	else if (fracstep < height)
-	{
-		/* Slower power-of-two path. */
+		/* Fast non-power-of-two path. */
 		/* Avoids a modulo. */
 
 		do
@@ -239,7 +297,7 @@ void R_DrawRepeatingColumnLow (void)
 	}
 	else
 	{
-		/* Slowest power-of-two path. */
+		/* Slow non-power-of-two path. */
 		/* Suffers from a modulo. */
 
 		do

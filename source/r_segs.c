@@ -272,6 +272,12 @@ static void R_SetPlaneTopAndBottom(visplane_t* const pl, int x, int top, int bot
 	}
 }
 
+static DrawFunction R_GetDrawColumnFunction(const int texture)
+{
+	const unsigned int height = textureheight[texture];
+	return (height & (height - 1)) == 0 ? reptcolfunc_pot : reptcolfunc_npot;
+}
+
 /* R_RenderSegLoop */
 /* Draws zero, one, or two textures (and possibly a masked */
 /*  texture) for walls. */
@@ -288,8 +294,15 @@ void R_RenderSegLoop (void)
 	fixed_t      texturecolumn;
 	int          top;
 	int          bottom;
+	DrawFunction draw_column_top;
+	DrawFunction draw_column_middle;
+	DrawFunction draw_column_bottom;
 
 	texturecolumn = 0; /* shut up compiler warning */
+
+	draw_column_top = R_GetDrawColumnFunction(toptexture);
+	draw_column_middle = R_GetDrawColumnFunction(midtexture);
+	draw_column_bottom = R_GetDrawColumnFunction(bottomtexture);
 
 	for (; rw_x < rw_stopx; ++rw_x)
 	{
@@ -351,7 +364,7 @@ void R_RenderSegLoop (void)
 			dc_yh = yh;
 			dc_texturemid = rw_midtexturemid;
 			dc_source = R_GetColumn(midtexture, texturecolumn);
-			reptcolfunc();
+			draw_column_middle();
 			ceilingclip[rw_x] = viewheight;
 			floorclip[rw_x] = -1;
 		}
@@ -373,7 +386,7 @@ void R_RenderSegLoop (void)
 					dc_yh = mid;
 					dc_texturemid = rw_toptexturemid;
 					dc_source = R_GetColumn(toptexture, texturecolumn);
-					reptcolfunc();
+					draw_column_top();
 					ceilingclip[rw_x] = mid;
 				}
 				else
@@ -402,7 +415,7 @@ void R_RenderSegLoop (void)
 					dc_yh = yh;
 					dc_texturemid = rw_bottomtexturemid;
 					dc_source = R_GetColumn(bottomtexture, texturecolumn);
-					reptcolfunc();
+					draw_column_bottom();
 					floorclip[rw_x] = mid;
 				}
 				else

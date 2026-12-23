@@ -81,13 +81,15 @@ extern  int             detailshift;
 
 /* Function pointers to switch refresh/drawing functions. */
 /* Used to select shadow mode etc. */
-extern void             (*colfunc) (void);
-extern void             (*basecolfunc) (void);
-extern void             (*reptcolfunc) (void);
-extern void             (*fuzzcolfunc) (void);
-extern void             (*transcolfunc) (void);
+typedef void (*DrawFunction)(void);
+extern DrawFunction colfunc;
+extern DrawFunction basecolfunc;
+extern DrawFunction reptcolfunc_pot;
+extern DrawFunction reptcolfunc_npot;
+extern DrawFunction fuzzcolfunc;
+extern DrawFunction transcolfunc;
 /* No shadow effects on floors. */
-extern void             (*spanfunc) (void);
+extern DrawFunction spanfunc;
 
 
 /* Utility functions. */

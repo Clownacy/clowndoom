@@ -40,8 +40,11 @@ extern unsigned char*            dc_source;
 /* The span blitting interface. */
 /* Hook in assembler or system specific BLT */
 /*  here. */
-void    R_DrawRepeatingColumn (void);
-void    R_DrawRepeatingColumnLow (void);
+void    R_DrawRepeatingColumn_PowerOfTwo (void);
+void    R_DrawRepeatingColumn_NonPowerOfTwo (void);
+
+void    R_DrawRepeatingColumnLow_PowerOfTwo (void);
+void    R_DrawRepeatingColumnLow_NonPowerOfTwo (void);
 
 void    R_DrawColumn (void);
 void    R_DrawColumnLow (void);

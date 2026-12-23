@@ -117,12 +117,13 @@ int                     extralight;
 
 
 
-void (*colfunc) (void);
-void (*basecolfunc) (void);
-void (*reptcolfunc) (void);
-void (*fuzzcolfunc) (void);
-void (*transcolfunc) (void);
-void (*spanfunc) (void);
+DrawFunction colfunc;
+DrawFunction basecolfunc;
+DrawFunction reptcolfunc_pot;
+DrawFunction reptcolfunc_npot;
+DrawFunction fuzzcolfunc;
+DrawFunction transcolfunc;
+DrawFunction spanfunc;
 
 
 
@@ -646,14 +647,16 @@ void R_ExecuteSetViewSize (void)
 	if (!detailshift)
 	{
 		colfunc = basecolfunc = R_DrawColumn;
-		reptcolfunc = R_DrawRepeatingColumn;
+		reptcolfunc_pot = R_DrawRepeatingColumn_PowerOfTwo;
+		reptcolfunc_npot = R_DrawRepeatingColumn_NonPowerOfTwo;
 		fuzzcolfunc = R_DrawFuzzColumn;
 		transcolfunc = R_DrawTranslatedColumn;
 	}
 	else
 	{
 		colfunc = basecolfunc = R_DrawColumnLow;
-		reptcolfunc = R_DrawRepeatingColumnLow;
+		reptcolfunc_pot = R_DrawRepeatingColumnLow_PowerOfTwo;
+		reptcolfunc_npot = R_DrawRepeatingColumnLow_NonPowerOfTwo;
 		fuzzcolfunc = R_DrawFuzzColumnLow;
 		transcolfunc = R_DrawTranslatedColumnLow;
 	}
