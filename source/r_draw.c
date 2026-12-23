@@ -161,12 +161,13 @@ void R_DrawRepeatingColumn_NonPowerOfTwo (void)
 	/* Use columnofs LUT for subwindows? */
 	dest = ylookup[dc_yl] + columnofs[dc_x];
 
+	height = (fixed_t)dc_source[-2] << FRACBITS;
+
 	/* Determine scaling, */
 	/*  which is the only mapping to be done. */
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
-
-	height = (fixed_t)dc_source[-2] << FRACBITS;
+	frac %= height;
 
 	if (fracstep < height)
 	{
@@ -276,10 +277,11 @@ void R_DrawRepeatingColumnLow_NonPowerOfTwo (void)
 	dest[0] = ylookup[dc_yl] + columnofs[dc_x*2];
 	dest[1] = dest[0] + SCREENHEIGHT;
 
+	height = (fixed_t)dc_source[-2] << FRACBITS;
+
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
-
-	height = (fixed_t)dc_source[-2] << FRACBITS;
+	frac %= height;
 
 	if (fracstep < height)
 	{
