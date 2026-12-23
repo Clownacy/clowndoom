@@ -163,7 +163,12 @@ void P_LoadSegs (int lump)
 		li->v1 = &vertexes[SHORT(ml->v1)];
 		li->v2 = &vertexes[SHORT(ml->v2)];
 
-		li->angle = (SHORT(ml->angle))<<16;
+		/* BUGFIX: Due to a common bug in map editors, the angles tend to be slightly incorrect,
+		   causing the 'bad seg angle' bug. This is especially prevalent in SIGIL, but it also
+		   appears in Doom II's MAP09. To eliminate this bug, we ignore the given angle data and
+		   compute our own. */
+		/*li->angle = (SHORT(ml->angle))<<16;*/
+		li->angle = R_PointToAngle2(li->v1->x, li->v1->y, li->v2->x, li->v2->y);
 		li->offset = (SHORT(ml->offset))<<16;
 		linedef = SHORT(ml->linedef);
 		ldef = &lines[linedef];
