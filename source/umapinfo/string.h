@@ -83,7 +83,6 @@ cc_bool String_AppendCharacter(String *string, char character);
 #define String_Empty(STRING) StringView_Empty(String_View(STRING))
 #define String_At(STRING, INDEX) String_Data(STRING)[INDEX]
 #define String_Compare(STRING, OTHER_STRING) StringView_Compare(String_View(STRING), String_View(OTHER_STRING))
-#define String_CompareCStrCaseInsensitive(STRING, C_STRING) StringView_CompareCStrCaseInsensitive(String_View(STRING), C_STRING)
 #define String_Find(STRING, SUB_VIEW, POSITION, CASE_INSENSITIVE) StringView_Find(String_View(STRING), SUB_VIEW, POSITION, CASE_INSENSITIVE)
 #define String_FindCharacter(STRING, CHARACTER, POSITION) StringView_FindCharacter(String_View(STRING), CHARACTER, POSITION)
 #define String_SubStr(STRING, VIEW, POSITION, LENGTH) String_Create(STRING, &StringView_At(VIEW, POSITION), LENGTH)
