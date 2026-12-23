@@ -94,6 +94,7 @@ void R_DrawRepeatingColumn (void)
 	colourindex_t*      dest;
 	fixed_t             frac;
 	fixed_t             fracstep;
+	fixed_t             height,height_mask;
 
 	count = dc_yh - dc_yl;
 
@@ -118,18 +119,54 @@ void R_DrawRepeatingColumn (void)
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
 
-	/* Inner loop that does the actual texture mapping, */
-	/*  e.g. a DDA-lile scaling. */
-	/* This is as fast as it gets. */
-	do
+	height = (fixed_t)dc_source[-2] << FRACBITS;
+	height_mask = height - 1;
+
+	if ((height & height_mask) == 0)
 	{
-		/* Re-map color indices from wall texture column */
-		/*  using a lighting/special effects LUT. */
-		*dest++ = dc_colormap[dc_source[(frac>>FRACBITS)&127]];
+		/* Fast power-of-two path. */
 
-		frac += fracstep;
+		/* Inner loop that does the actual texture mapping, */
+		/*  e.g. a DDA-lile scaling. */
+		/* This is as fast as it gets. */
+		do
+		{
+			/* Re-map color indices from wall texture column */
+			/*  using a lighting/special effects LUT. */
+			*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
 
-	} while (count--);
+			frac += fracstep;
+			frac &= height_mask;
+
+		} while (count--);
+	}
+	else if (fracstep < height)
+	{
+		/* Slower power-of-two path. */
+		/* Avoids a modulo. */
+
+		do
+		{
+			*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			frac += fracstep;
+			if (frac >= height)
+				frac -= height;
+
+		} while (count--);
+	}
+	else
+	{
+		/* Slowest power-of-two path. */
+		/* Suffers from a modulo. */
+
+		do
+		{
+			*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			frac += fracstep;
+			frac %= height;
+
+		} while (count--);
+	}
 }
 
 
@@ -140,6 +177,7 @@ void R_DrawRepeatingColumnLow (void)
 	colourindex_t*      dest[2];
 	fixed_t             frac;
 	fixed_t             fracstep;
+	fixed_t             height,height_mask;
 
 	count = dc_yh - dc_yl;
 
@@ -164,12 +202,54 @@ void R_DrawRepeatingColumnLow (void)
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
 
-	do
-	{
-		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[(frac>>FRACBITS)&127]];
-		frac += fracstep;
+	height = (fixed_t)dc_source[-2] << FRACBITS;
+	height_mask = height - 1;
 
-	} while (count--);
+	if ((height & height_mask) == 0)
+	{
+		/* Fast power-of-two path. */
+
+		/* Inner loop that does the actual texture mapping, */
+		/*  e.g. a DDA-lile scaling. */
+		/* This is as fast as it gets. */
+		do
+		{
+			/* Re-map color indices from wall texture column */
+			/*  using a lighting/special effects LUT. */
+			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
+
+			frac += fracstep;
+			frac &= height_mask;
+
+		} while (count--);
+	}
+	else if (fracstep < height)
+	{
+		/* Slower power-of-two path. */
+		/* Avoids a modulo. */
+
+		do
+		{
+			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			frac += fracstep;
+			if (frac >= height)
+				frac -= height;
+
+		} while (count--);
+	}
+	else
+	{
+		/* Slowest power-of-two path. */
+		/* Suffers from a modulo. */
+
+		do
+		{
+			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			frac += fracstep;
+			frac %= height;
+
+		} while (count--);
+	}
 }
 
 /* A column is a vertical slice/span from a wall texture that, */
