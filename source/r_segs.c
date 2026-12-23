@@ -248,7 +248,7 @@ void R_RenderMaskedSegRange(drawseg_t *ds, int x1, int x2)
 			dc_iscale = 0xFFFFFFFFu / (unsigned int)spryscale;
 
 			/* draw the texture */
-			col = (column_t *)(R_GetColumn(texnum, maskedtexturecol[dc_x]) - 3);
+			col = R_GetColumn(texnum, maskedtexturecol[dc_x]);
 
 			R_DrawMaskedColumn(col);
 			maskedtexturecol[dc_x] = INT_MAX;

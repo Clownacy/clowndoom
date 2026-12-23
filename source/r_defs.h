@@ -274,6 +274,8 @@ typedef struct
 {
 	unsigned char                topdelta;       /* -1 is the last post in a column */
 	unsigned char                length;         /* length data bytes follows */
+	unsigned char                padding;
+	unsigned char                pixels[1];      /* Actually variable-length, followed by another padding byte. */
 } post_t;
 
 /* column_t is a list of 0 or more post_t, (byte)-1 terminated */

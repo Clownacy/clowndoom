@@ -342,15 +342,15 @@ void R_DrawMaskedColumn (column_t* column)
 
 		if (dc_yl <= dc_yh)
 		{
-			dc_source = (unsigned char *)column + 3;
+			dc_source = column;
 			dc_texturemid = basetexturemid - (column->topdelta<<FRACBITS);
-			/* dc_source = (byte *)column + 3 - column->topdelta; */
+			/* dc_source = (column_t*)((byte *)column - column->topdelta); */
 
 			/* Drawn by either R_DrawColumn */
 			/*  or (SHADOW) R_DrawFuzzColumn. */
 			colfunc ();
 		}
-		column = (column_t *)(  (unsigned char *)column + column->length + 4);
+		column = (column_t *)(  (unsigned char *)column + sizeof(column_t) + column->length);
 	}
 
 	dc_texturemid = basetexturemid;

@@ -78,7 +78,7 @@ fixed_t                 dc_iscale;
 fixed_t                 dc_texturemid;
 
 /* first pixel in a column (possibly virtual) */
-unsigned char*         dc_source;
+column_t*         dc_source;
 
 /* just for profiling */
 int                     dccount;
@@ -119,7 +119,7 @@ void R_DrawRepeatingColumn_PowerOfTwo (void)
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
 
-	height_mask = dc_source[-2] - 1;
+	height_mask = dc_source->length - 1;
 
 	/* Inner loop that does the actual texture mapping, */
 	/*  e.g. a DDA-lile scaling. */
@@ -128,7 +128,7 @@ void R_DrawRepeatingColumn_PowerOfTwo (void)
 	{
 		/* Re-map color indices from wall texture column */
 		/*  using a lighting/special effects LUT. */
-		*dest++ = dc_colormap[dc_source[(frac>>FRACBITS)&height_mask]];
+		*dest++ = dc_colormap[dc_source->pixels[(frac>>FRACBITS)&height_mask]];
 
 		frac += fracstep;
 
@@ -161,7 +161,7 @@ void R_DrawRepeatingColumn_NonPowerOfTwo (void)
 	/* Use columnofs LUT for subwindows? */
 	dest = ylookup[dc_yl] + columnofs[dc_x];
 
-	height = (fixed_t)dc_source[-2] << FRACBITS;
+	height = (fixed_t)dc_source->length << FRACBITS;
 
 	/* Determine scaling, */
 	/*  which is the only mapping to be done. */
@@ -176,7 +176,7 @@ void R_DrawRepeatingColumn_NonPowerOfTwo (void)
 
 		do
 		{
-			*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			*dest++ = dc_colormap[dc_source->pixels[frac>>FRACBITS]];
 			frac += fracstep;
 			if (frac >= height)
 				frac -= height;
@@ -190,7 +190,7 @@ void R_DrawRepeatingColumn_NonPowerOfTwo (void)
 
 		do
 		{
-			*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			*dest++ = dc_colormap[dc_source->pixels[frac>>FRACBITS]];
 			frac += fracstep;
 			frac %= height;
 
@@ -231,7 +231,7 @@ void R_DrawRepeatingColumnLow_PowerOfTwo (void)
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
 
-	height_mask = dc_source[-2] - 1;
+	height_mask = dc_source->length - 1;
 
 	/* Inner loop that does the actual texture mapping, */
 	/*  e.g. a DDA-lile scaling. */
@@ -240,7 +240,7 @@ void R_DrawRepeatingColumnLow_PowerOfTwo (void)
 	{
 		/* Re-map color indices from wall texture column */
 		/*  using a lighting/special effects LUT. */
-		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[(frac>>FRACBITS)&height_mask]];
+		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source->pixels[(frac>>FRACBITS)&height_mask]];
 
 		frac += fracstep;
 
@@ -277,7 +277,7 @@ void R_DrawRepeatingColumnLow_NonPowerOfTwo (void)
 	dest[0] = ylookup[dc_yl] + columnofs[dc_x*2];
 	dest[1] = dest[0] + SCREENHEIGHT;
 
-	height = (fixed_t)dc_source[-2] << FRACBITS;
+	height = (fixed_t)dc_source->length << FRACBITS;
 
 	fracstep = dc_iscale;
 	frac = dc_texturemid + (dc_yl-centery)*fracstep;
@@ -290,7 +290,7 @@ void R_DrawRepeatingColumnLow_NonPowerOfTwo (void)
 
 		do
 		{
-			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source->pixels[frac>>FRACBITS]];
 			frac += fracstep;
 			if (frac >= height)
 				frac -= height;
@@ -304,7 +304,7 @@ void R_DrawRepeatingColumnLow_NonPowerOfTwo (void)
 
 		do
 		{
-			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
+			*dest[0]++ = *dest[1]++ = dc_colormap[dc_source->pixels[frac>>FRACBITS]];
 			frac += fracstep;
 			frac %= height;
 
@@ -354,7 +354,7 @@ void R_DrawColumn (void)
 	{
 		/* Re-map color indices from wall texture column */
 		/*  using a lighting/special effects LUT. */
-		*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
+		*dest++ = dc_colormap[dc_source->pixels[frac>>FRACBITS]];
 
 		frac += fracstep;
 
@@ -395,7 +395,7 @@ void R_DrawColumnLow (void)
 
 	do
 	{
-		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
+		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source->pixels[frac>>FRACBITS]];
 		frac += fracstep;
 
 	} while (count--);
@@ -591,7 +591,7 @@ void R_DrawTranslatedColumn (void)
 		/*  used with PLAY sprites. */
 		/* Thus the "green" ramp of the player 0 sprite */
 		/*  is mapped to gray, red, black/indigo. */
-		*dest++ = dc_colormap[dc_translation[dc_source[frac>>FRACBITS]]];
+		*dest++ = dc_colormap[dc_translation[dc_source->pixels[frac>>FRACBITS]]];
 
 		frac += fracstep;
 	} while (count--);
@@ -634,7 +634,7 @@ void R_DrawTranslatedColumnLow (void)
 		/*  used with PLAY sprites. */
 		/* Thus the "green" ramp of the player 0 sprite */
 		/*  is mapped to gray, red, black/indigo. */
-		*dest[0]++ = *dest[1]++ = dc_colormap[dc_translation[dc_source[frac >> FRACBITS]]];
+		*dest[0]++ = *dest[1]++ = dc_colormap[dc_translation[dc_source->pixels[frac >> FRACBITS]]];
 
 		frac += fracstep;
 	} while (count--);

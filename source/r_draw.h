@@ -34,7 +34,7 @@ extern fixed_t          dc_iscale;
 extern fixed_t          dc_texturemid;
 
 /* first pixel in a column */
-extern unsigned char*            dc_source;
+extern column_t*            dc_source;
 
 
 /* The span blitting interface. */

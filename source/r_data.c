@@ -161,7 +161,7 @@ colourmap_t     colormaps[NUMLIGHTCOLORMAPS * 2 + 2];
 void
 R_DrawColumnInCache
 ( column_t*      patch,
-  unsigned char* cache,
+  column_t*      cache,
   int            originy,
   int            cacheheight )
 {
@@ -185,7 +185,7 @@ R_DrawColumnInCache
 			count = cacheheight - position;
 
 		if (count > 0)
-			memcpy(cache + position, source, count);
+			memcpy(cache->pixels + position, source, count);
 
 		patch = (column_t*)((unsigned char*)patch + patch->length + 4);
 	}
@@ -235,24 +235,25 @@ void R_GenerateComposite(int texnum)
 				continue;
 
 			patchcol = (column_t*)((unsigned char*)realpatch + M_BytesToLong(realpatch->columnofs[x - x1]));
-			R_DrawColumnInCache(patchcol, block + colofs[x], patch->originy, texture->height);
+			R_DrawColumnInCache(patchcol, (column_t*)(block + colofs[x]), patch->originy, texture->height);
 		}
 	}
 
 	/* BUGFIX: Construct a proper 'post_t' header and footer for composited columns; fixes the 'Medusa effect' bug. */
 	for (x = 0; x < texture->width; ++x)
 	{
-		unsigned char* post;
+		column_t* post;
 
 		/* Column does not have multiple patches? */
 		if (collump[x] >= 0)
 			continue;
 
-		post = block + colofs[x] - 3;
-		post[0] = 0;                        /* Current 'topdelta'. */
-		post[1] = texture->height;          /* Current 'length'. */
-		/* Skip padding bytes and texture contents... */
-		post[3 + texture->height + 1] = -1; /* Next 'topdelta'. */
+		post = (column_t*)(block + colofs[x]);
+		post->topdelta = 0;
+		post->length = texture->height;
+
+		post = (column_t*)(block + colofs[x] + sizeof(column_t) + texture->height);
+		post->topdelta = -1;
 	}
 
 	/* Now that the texture has been built in column cache, */
@@ -304,7 +305,7 @@ void R_GenerateLookup (int texnum)
 		{
 			++patchcount[x];
 			collump[x] = patch->patch;
-			colofs[x] = M_BytesToLong(realpatch->columnofs[x - x1]) + 3;
+			colofs[x] = M_BytesToLong(realpatch->columnofs[x - x1]);
 		}
 	}
 
@@ -322,14 +323,14 @@ void R_GenerateLookup (int texnum)
 			/* Use the cached block. */
 			/* BUGFIX: Adjusted to allocate room for a post_t header and footer, to fix the 'Medusa effect' bug. */
 			collump[x] = -1;
-			colofs[x] = texturecompositesize[texnum] + 3;
+			colofs[x] = texturecompositesize[texnum];
 
 			if (texturecompositesize[texnum] > 0x10000 - texture->height)
 			{
 				I_Error("R_GenerateLookup: texture %i is >64k", texnum);
 			}
 
-			texturecompositesize[texnum] += texture->height + 4 + 1; /* +4 for the post_t header and footer, and +1 for the terminating byte. */
+			texturecompositesize[texnum] += texture->height + sizeof(column_t) + 1; /* +4 for the post_t header and footer, and +1 for the terminating byte. */
 		}
 	}
 
@@ -337,7 +338,7 @@ void R_GenerateLookup (int texnum)
 }
 
 /* R_GetColumn */
-unsigned char* R_GetColumn(int tex, int col)
+column_t* R_GetColumn(int tex, int col)
 {
 	int lump;
 	int ofs;
@@ -347,12 +348,12 @@ unsigned char* R_GetColumn(int tex, int col)
 	ofs = texturecolumnofs[tex][col];
 
 	if (lump > 0)
-		return (unsigned char*)W_CacheLumpNum(lump, PU_CACHE) + ofs;
+		return (column_t*)((unsigned char*)W_CacheLumpNum(lump, PU_CACHE) + ofs);
 
 	if (!texturecomposite[tex])
 		R_GenerateComposite(tex);
 
-	return texturecomposite[tex] + ofs;
+	return (column_t*)(texturecomposite[tex] + ofs);
 }
 
 /* R_InitTextures */
