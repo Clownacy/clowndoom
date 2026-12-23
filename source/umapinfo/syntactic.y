@@ -312,9 +312,15 @@ map_info_header
 
 		state->current_map = &episode->maps[map.map];
 
-		/* Set the default label specifically if it is not initialised. */
+		/* Set the defaults specifically if they are not initialised. */
 		if (state->current_map->label.view.buffer == NULL)
 			state->current_map->label = $2;
+
+		if (state->current_map->interbackdrop.view.buffer == NULL)
+		{
+			static const StringView default_interbackdrop = STRING_VIEW_INITIALISER("FLOOR4_8");
+			String_CreateCopyView(&state->current_map->interbackdrop, &default_interbackdrop);
+		}
 	}
 	;
 

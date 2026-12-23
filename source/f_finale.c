@@ -67,8 +67,8 @@ void F_StartFinale (void)
 
 	S_ChangeMusic(String_View(&current_umapinfo->intermusic), cc_true);
 
-	finaleflat = String_Data(&current_umapinfo->interbackdrop);
-	finaletext = String_Data(&current_umapinfo->intertext);
+	finaleflat = String_CStr(&current_umapinfo->interbackdrop);
+	finaletext = String_CStr(&current_umapinfo->intertext);
 
 	finalestage = 0;
 	finalecount = 0;
