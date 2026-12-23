@@ -355,6 +355,12 @@ if(WILDMIDI)
 	endif()
 endif()
 
+# Link OpenMP.
+find_package(OpenMP COMPONENTS C)
+if(OpenMP_C_FOUND)
+	target_link_libraries(clowndoom PRIVATE OpenMP::OpenMP_C)
+endif()
+
 ################
 # Installation #
 ################

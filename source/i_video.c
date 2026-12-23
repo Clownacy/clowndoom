@@ -17,6 +17,10 @@
 
 ******************************************************************************/
 
+#ifdef _OPENMP
+	#include <omp.h>
+#endif
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -72,12 +76,10 @@ void I_FinishUpdate (void)
 {
 	static int lasttic;
 	int tics;
-	size_t x,y;
 	unsigned char *pixels;
 	size_t pitch;
 
 	colourindex_t* const indexed_pixels = screens[SCREEN_FRAMEBUFFER];
-	const colourindex_t *indexed_pixels_pointer;
 
 	/* draws little dots on the bottom of the screen */
 	if (devparm)
@@ -105,30 +107,45 @@ void I_FinishUpdate (void)
 	pixels += offset_x * bytes_per_pixel;
 	pixels += offset_y * pitch;
 
-	indexed_pixels_pointer = indexed_pixels;
-
-	for (y = 0; y < output_height; ++y)
+	#pragma omp parallel
 	{
-		if (upscale_y_deltas[y] != 0)
+		size_t y;
+
+		cc_bool first = cc_true;
+		const colourindex_t *indexed_pixels_pointer = indexed_pixels;
+
+	#ifdef _OPENMP
+		indexed_pixels_pointer += SCREENHEIGHT * omp_get_thread_num() / omp_get_num_threads();
+	#endif
+
+		#pragma omp for
+		for (y = 0; y < output_height; ++y)
 		{
-			const colourindex_t *input_line_pointer = indexed_pixels_pointer;
-			unsigned char *upscale_line_buffer_pointer = &pixels[y * pitch];
-
-			indexed_pixels_pointer += upscale_y_deltas[y];
-
-			for (x = 0; x < output_width; ++x)
+			if (upscale_y_deltas[y] != 0 || first)
 			{
-				const unsigned char *colour_pointer = &colors[*input_line_pointer * bytes_per_pixel];
+				size_t x;
 
-				input_line_pointer += upscale_x_deltas[x] * SCREENHEIGHT;
+				const colourindex_t *input_line_pointer = indexed_pixels_pointer;
+				unsigned char *upscale_line_buffer_pointer = &pixels[y * pitch];
 
-				memcpy(upscale_line_buffer_pointer, colour_pointer, bytes_per_pixel);
-				upscale_line_buffer_pointer += bytes_per_pixel;
+				first = cc_false;
+
+				indexed_pixels_pointer += upscale_y_deltas[y];
+
+				for (x = 0; x < output_width; ++x)
+				{
+					const unsigned char *colour_pointer = &colors[*input_line_pointer * bytes_per_pixel];
+
+					input_line_pointer += upscale_x_deltas[x] * SCREENHEIGHT;
+
+					memcpy(upscale_line_buffer_pointer, colour_pointer, bytes_per_pixel);
+					upscale_line_buffer_pointer += bytes_per_pixel;
+				}
 			}
-		}
-		else
-		{
-			memcpy(&pixels[y * pitch], &pixels[(y-1) * pitch], output_width * bytes_per_pixel);
+			else
+			{
+				memcpy(&pixels[y * pitch], &pixels[(y-1) * pitch], output_width * bytes_per_pixel);
+			}
 		}
 	}
 
