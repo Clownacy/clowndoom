@@ -282,7 +282,7 @@ void R_DrawPlanes (void)
 					angle = (viewangle + xtoviewangle[x])>>ANGLETOSKYSHIFT;
 					dc_x = x;
 					dc_source = R_GetColumn(skytexture, angle);
-					colfunc ();
+					reptcolfunc ();
 				}
 			}
 			continue;

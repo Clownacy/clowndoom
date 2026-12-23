@@ -119,6 +119,7 @@ int                     extralight;
 
 void (*colfunc) (void);
 void (*basecolfunc) (void);
+void (*reptcolfunc) (void);
 void (*fuzzcolfunc) (void);
 void (*transcolfunc) (void);
 void (*spanfunc) (void);
@@ -645,12 +646,14 @@ void R_ExecuteSetViewSize (void)
 	if (!detailshift)
 	{
 		colfunc = basecolfunc = R_DrawColumn;
+		reptcolfunc = R_DrawColumn;
 		fuzzcolfunc = R_DrawFuzzColumn;
 		transcolfunc = R_DrawTranslatedColumn;
 	}
 	else
 	{
 		colfunc = basecolfunc = R_DrawColumnLow;
+		reptcolfunc = R_DrawColumnLow;
 		fuzzcolfunc = R_DrawFuzzColumnLow;
 		transcolfunc = R_DrawTranslatedColumnLow;
 	}
