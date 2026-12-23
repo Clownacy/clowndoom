@@ -239,10 +239,16 @@ void R_GenerateComposite(int texnum)
 		}
 	}
 
-	/* BUGFIX: Construct a proper 'post_t' header and footer; fixes the 'Medusa effect' bug. */
+	/* BUGFIX: Construct a proper 'post_t' header and footer for composited columns; fixes the 'Medusa effect' bug. */
 	for (x = 0; x < texture->width; ++x)
 	{
-		unsigned char* const post = block + colofs[x] - 3;
+		unsigned char* post;
+
+		/* Column does not have multiple patches? */
+		if (collump[x] >= 0)
+			continue;
+
+		post = block + colofs[x] - 3;
 		post[0] = 0;                        /* Current 'topdelta'. */
 		post[1] = texture->height;          /* Current 'length'. */
 		/* Skip padding bytes and texture contents... */
