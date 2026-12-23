@@ -88,7 +88,7 @@ int                     dccount;
 /*  will always have constant z depth. */
 /* Thus a special case loop for very fast rendering can */
 /*  be used. It has also been used with Wolfenstein 3D. */
-void R_DrawColumn (void)
+void R_DrawRepeatingColumn (void)
 {
 	int                 count;
 	colourindex_t*      dest;
@@ -134,7 +134,7 @@ void R_DrawColumn (void)
 
 
 
-void R_DrawColumnLow (void)
+void R_DrawRepeatingColumnLow (void)
 {
 	int                 count;
 	colourindex_t*      dest[2];
@@ -167,6 +167,95 @@ void R_DrawColumnLow (void)
 	do
 	{
 		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[(frac>>FRACBITS)&127]];
+		frac += fracstep;
+
+	} while (count--);
+}
+
+/* A column is a vertical slice/span from a wall texture that, */
+/*  given the DOOM style restrictions on the view orientation, */
+/*  will always have constant z depth. */
+/* Thus a special case loop for very fast rendering can */
+/*  be used. It has also been used with Wolfenstein 3D. */
+void R_DrawColumn (void)
+{
+	int                 count;
+	colourindex_t*      dest;
+	fixed_t             frac;
+	fixed_t             fracstep;
+
+	count = dc_yh - dc_yl;
+
+	/* Zero length, column does not exceed a pixel. */
+	if (count < 0)
+		return;
+
+#ifdef RANGECHECK
+	if (dc_x >= SCREENWIDTH
+		|| dc_yl < 0
+		|| dc_yh >= SCREENHEIGHT)
+		I_Error ("R_DrawColumn: %i to %i at %i", dc_yl, dc_yh, dc_x);
+#endif
+
+	/* Framebuffer destination address. */
+	/* Use ylookup LUT to avoid multiply with ScreenWidth. */
+	/* Use columnofs LUT for subwindows? */
+	dest = ylookup[dc_yl] + columnofs[dc_x];
+
+	/* Determine scaling, */
+	/*  which is the only mapping to be done. */
+	fracstep = dc_iscale;
+	frac = dc_texturemid + (dc_yl-centery)*fracstep;
+
+	/* Inner loop that does the actual texture mapping, */
+	/*  e.g. a DDA-lile scaling. */
+	/* This is as fast as it gets. */
+	do
+	{
+		/* Re-map color indices from wall texture column */
+		/*  using a lighting/special effects LUT. */
+		*dest++ = dc_colormap[dc_source[frac>>FRACBITS]];
+
+		frac += fracstep;
+
+	} while (count--);
+}
+
+
+
+void R_DrawColumnLow (void)
+{
+	int                 count;
+	colourindex_t*      dest[2];
+	fixed_t             frac;
+	fixed_t             fracstep;
+
+	count = dc_yh - dc_yl;
+
+	/* Zero length. */
+	if (count < 0)
+		return;
+
+#ifdef RANGECHECK
+	if (dc_x >= SCREENWIDTH
+		|| dc_yl < 0
+		|| dc_yh >= SCREENHEIGHT)
+	{
+
+		I_Error ("R_DrawColumnLow: %i to %i at %i", dc_yl, dc_yh, dc_x);
+	}
+	/*  dccount++; */
+#endif
+	/* Blocky mode, need to multiply by 2. */
+	dest[0] = ylookup[dc_yl] + columnofs[dc_x*2];
+	dest[1] = dest[0] + SCREENHEIGHT;
+
+	fracstep = dc_iscale;
+	frac = dc_texturemid + (dc_yl-centery)*fracstep;
+
+	do
+	{
+		*dest[0]++ = *dest[1]++ = dc_colormap[dc_source[frac>>FRACBITS]];
 		frac += fracstep;
 
 	} while (count--);

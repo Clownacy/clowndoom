@@ -646,14 +646,14 @@ void R_ExecuteSetViewSize (void)
 	if (!detailshift)
 	{
 		colfunc = basecolfunc = R_DrawColumn;
-		reptcolfunc = R_DrawColumn;
+		reptcolfunc = R_DrawRepeatingColumn;
 		fuzzcolfunc = R_DrawFuzzColumn;
 		transcolfunc = R_DrawTranslatedColumn;
 	}
 	else
 	{
 		colfunc = basecolfunc = R_DrawColumnLow;
-		reptcolfunc = R_DrawColumnLow;
+		reptcolfunc = R_DrawRepeatingColumnLow;
 		fuzzcolfunc = R_DrawFuzzColumnLow;
 		transcolfunc = R_DrawTranslatedColumnLow;
 	}
