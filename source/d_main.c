@@ -1038,6 +1038,15 @@ void D_DoomMain (int argc, char **argv)
 		autostart = cc_true;
 	}
 
+	UMapInfo_LoadDefault();
+
+	/* init subsystems */
+	I_Info ("V_Init: allocate screens.\n");
+	V_Init ();
+
+	I_Info ("M_LoadDefaults: Load system defaults.\n");
+	M_LoadDefaults ();              /* load before initing other systems */
+
 	p = M_CheckParm ("-complevel");
 	if (p && p < myargc - 1)
 	{
@@ -1048,15 +1057,6 @@ void D_DoomMain (int argc, char **argv)
 
 		complevel = (complevel_t)value;
 	}
-
-	UMapInfo_LoadDefault();
-
-	/* init subsystems */
-	I_Info ("V_Init: allocate screens.\n");
-	V_Init ();
-
-	I_Info ("M_LoadDefaults: Load system defaults.\n");
-	M_LoadDefaults ();              /* load before initing other systems */
 
 	I_Info ("Z_Init: Init zone memory allocation daemon. \n");
 	Z_Init ();
