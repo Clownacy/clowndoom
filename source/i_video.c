@@ -107,79 +107,47 @@ void I_FinishUpdate (void)
 	pixels += offset_x * bytes_per_pixel;
 	pixels += offset_y * pitch;
 
-	if (bytes_per_pixel == 4)
+#define PROCESS_LINE(BYTES_PER_PIXEL) \
+	do \
+	{ \
+		typedef struct Pixel \
+		{ \
+			unsigned char bytes[4]; \
+		} Pixel; \
+		\
+		const Pixel* const pixel_colors = (const Pixel*)colors; \
+		unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch]; \
+		\
+		if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1]) \
+		{ \
+			size_t x; \
+			Pixel* const upscale_line_buffer_pixels = (Pixel*)upscale_line_buffer_pointer; \
+			colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y]; \
+			\
+			first = cc_false; \
+			\
+			for (x = 0; x < output_width; ++x) \
+				upscale_line_buffer_pixels[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]]; \
+		} \
+		else \
+		{ \
+			memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel)); \
+		} \
+	} while (0)
+
+	#pragma omp parallel
 	{
-		typedef struct Pixel
+		size_t y;
+
+		cc_bool first = cc_true;
+
+		#pragma omp for
+		for (y = 0; y < output_height; ++y)
 		{
-			unsigned char bytes[4];
-		} Pixel;
-
-		const Pixel* const pixel_colors = (const Pixel*)colors;
-
-		#pragma omp parallel
-		{
-			size_t y;
-
-			cc_bool first = cc_true;
-
-			#pragma omp for
-			for (y = 0; y < output_height; ++y)
-			{
-				unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch];
-
-				if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1])
-				{
-					size_t x;
-					Pixel* const upscale_line_buffer_pixels = (Pixel*)upscale_line_buffer_pointer;
-					colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y];
-
-					first = cc_false;
-
-					for (x = 0; x < output_width; ++x)
-						upscale_line_buffer_pixels[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]];
-				}
-				else
-				{
-					memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel));
-				}
-			}
-		}
-	}
-	else if (bytes_per_pixel == 2)
-	{
-		typedef struct Pixel
-		{
-			unsigned char bytes[2];
-		} Pixel;
-
-		const Pixel* const pixel_colors = (const Pixel*)colors;
-
-		#pragma omp parallel
-		{
-			size_t y;
-
-			cc_bool first = cc_true;
-
-			#pragma omp for
-			for (y = 0; y < output_height; ++y)
-			{
-				Pixel* const upscale_line_buffer_pointer = (Pixel*)(&pixels[y * pitch]);
-
-				if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1])
-				{
-					size_t x;
-					colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y];
-
-					first = cc_false;
-
-					for (x = 0; x < output_width; ++x)
-						upscale_line_buffer_pointer[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]];
-				}
-				else
-				{
-					memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel));
-				}
-			}
+			if (bytes_per_pixel == 4)
+				PROCESS_LINE(4);
+			else if (bytes_per_pixel == 2)
+				PROCESS_LINE(2);
 		}
 	}
 
