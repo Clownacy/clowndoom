@@ -123,20 +123,24 @@ void I_FinishUpdate (void)
 		{
 			if (upscale_y_deltas[y] != 0 || first)
 			{
+				const colourindex_t *input_line_pointer;
+				unsigned char *upscale_line_buffer_pointer;
 				size_t x;
-
-				const colourindex_t *input_line_pointer = indexed_pixels_pointer;
-				unsigned char *upscale_line_buffer_pointer = &pixels[y * pitch];
-
-				first = cc_false;
 
 				indexed_pixels_pointer += upscale_y_deltas[y];
 
+				input_line_pointer = indexed_pixels_pointer;
+				upscale_line_buffer_pointer = &pixels[y * pitch];
+
+				first = cc_false;
+
 				for (x = 0; x < output_width; ++x)
 				{
-					const unsigned char *colour_pointer = &colors[*input_line_pointer * bytes_per_pixel];
+					const unsigned char *colour_pointer;
 
 					input_line_pointer += upscale_x_deltas[x] * SCREENHEIGHT;
+
+					colour_pointer = &colors[*input_line_pointer * bytes_per_pixel];
 
 					memcpy(upscale_line_buffer_pointer, colour_pointer, bytes_per_pixel);
 					upscale_line_buffer_pointer += bytes_per_pixel;
@@ -283,8 +287,6 @@ void I_RenderSizeChanged(void)
 		last = current;
 	}
 
-	upscale_y_deltas[0] = 1;    /* Force a redraw on the first line */
-
 	for (last = 0, i = 0; i < output_width; ++i)
 	{
 		const size_t current = i * SCREENWIDTH / output_width;
@@ -293,6 +295,4 @@ void I_RenderSizeChanged(void)
 
 		last = current;
 	}
-
-	upscale_x_deltas[0] = 1;    /* Force a redraw on the first pixel */
 }
