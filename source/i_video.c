@@ -42,8 +42,8 @@ static unsigned char *colors;
 
 static size_t bytes_per_pixel;
 
-static unsigned char *upscale_x_deltas;
-static unsigned char *upscale_y_deltas;
+static unsigned long *upscale_x_offsets;
+static unsigned long *upscale_y_offsets;
 
 static size_t output_width;
 static size_t output_height;
@@ -112,43 +112,25 @@ void I_FinishUpdate (void)
 		size_t y;
 
 		cc_bool first = cc_true;
-		const colourindex_t *indexed_pixels_pointer = indexed_pixels;
-
-	#ifdef _OPENMP
-		indexed_pixels_pointer += SCREENHEIGHT * omp_get_thread_num() / omp_get_num_threads();
-	#endif
 
 		#pragma omp for
 		for (y = 0; y < output_height; ++y)
 		{
-			if (upscale_y_deltas[y] != 0 || first)
+			unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch];
+
+			if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1])
 			{
-				const colourindex_t *input_line_pointer;
-				unsigned char *upscale_line_buffer_pointer;
 				size_t x;
-
-				indexed_pixels_pointer += upscale_y_deltas[y];
-
-				input_line_pointer = indexed_pixels_pointer;
-				upscale_line_buffer_pointer = &pixels[y * pitch];
+				colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y];
 
 				first = cc_false;
 
 				for (x = 0; x < output_width; ++x)
-				{
-					const unsigned char *colour_pointer;
-
-					input_line_pointer += upscale_x_deltas[x] * SCREENHEIGHT;
-
-					colour_pointer = &colors[*input_line_pointer * bytes_per_pixel];
-
-					memcpy(upscale_line_buffer_pointer, colour_pointer, bytes_per_pixel);
-					upscale_line_buffer_pointer += bytes_per_pixel;
-				}
+					memcpy(&upscale_line_buffer_pointer[x * bytes_per_pixel], &colors[indexed_pixels_row[upscale_x_offsets[x]] * bytes_per_pixel], bytes_per_pixel);
 			}
 			else
 			{
-				memcpy(&pixels[y * pitch], &pixels[(y-1) * pitch], output_width * bytes_per_pixel);
+				memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * bytes_per_pixel);
 			}
 		}
 	}
@@ -251,8 +233,8 @@ void I_ShutdownGraphics(void)
 {
 	free(colors);
 
-	free(upscale_x_deltas);
-	free(upscale_y_deltas);
+	free(upscale_x_offsets);
+	free(upscale_y_offsets);
 
 	IB_ShutdownGraphics();
 }
@@ -270,29 +252,17 @@ void I_ToggleFullscreen(void)
 
 void I_RenderSizeChanged(void)
 {
-	size_t last, i;
+	size_t i;
 
 	/* Create LUTs for the upscaler */
-	free(upscale_x_deltas);
-	free(upscale_y_deltas);
-	upscale_x_deltas = (unsigned char*)malloc(output_width);
-	upscale_y_deltas = (unsigned char*)malloc(output_height);
+	free(upscale_x_offsets);
+	free(upscale_y_offsets);
+	upscale_x_offsets = (unsigned long*)malloc(output_width  * sizeof(unsigned long));
+	upscale_y_offsets = (unsigned long*)malloc(output_height * sizeof(unsigned long));
 
-	for (last = 0, i = 0; i < output_height; ++i)
-	{
-		const size_t current = i * SCREENHEIGHT / output_height;
+	for (i = 0; i < output_width; ++i)
+		upscale_x_offsets[i] = (i * SCREENWIDTH  / output_width) * SCREENHEIGHT;
 
-		upscale_y_deltas[i] = current - last;
-
-		last = current;
-	}
-
-	for (last = 0, i = 0; i < output_width; ++i)
-	{
-		const size_t current = i * SCREENWIDTH / output_width;
-
-		upscale_x_deltas[i] = current - last;
-
-		last = current;
-	}
+	for (i = 0; i < output_height; ++i)
+		upscale_y_offsets[i] = i * SCREENHEIGHT / output_height;
 }
