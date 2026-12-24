@@ -107,30 +107,78 @@ void I_FinishUpdate (void)
 	pixels += offset_x * bytes_per_pixel;
 	pixels += offset_y * pitch;
 
-	#pragma omp parallel
+	if (bytes_per_pixel == 4)
 	{
-		size_t y;
-
-		cc_bool first = cc_true;
-
-		#pragma omp for
-		for (y = 0; y < output_height; ++y)
+		typedef struct Pixel
 		{
-			unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch];
+			unsigned char bytes[4];
+		} Pixel;
 
-			if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1])
+		const Pixel* const pixel_colors = (const Pixel*)colors;
+
+		#pragma omp parallel
+		{
+			size_t y;
+
+			cc_bool first = cc_true;
+
+			#pragma omp for
+			for (y = 0; y < output_height; ++y)
 			{
-				size_t x;
-				colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y];
+				unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch];
 
-				first = cc_false;
+				if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1])
+				{
+					size_t x;
+					Pixel* const upscale_line_buffer_pixels = (Pixel*)upscale_line_buffer_pointer;
+					colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y];
 
-				for (x = 0; x < output_width; ++x)
-					memcpy(&upscale_line_buffer_pointer[x * bytes_per_pixel], &colors[indexed_pixels_row[upscale_x_offsets[x]] * bytes_per_pixel], bytes_per_pixel);
+					first = cc_false;
+
+					for (x = 0; x < output_width; ++x)
+						upscale_line_buffer_pixels[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]];
+				}
+				else
+				{
+					memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel));
+				}
 			}
-			else
+		}
+	}
+	else if (bytes_per_pixel == 2)
+	{
+		typedef struct Pixel
+		{
+			unsigned char bytes[2];
+		} Pixel;
+
+		const Pixel* const pixel_colors = (const Pixel*)colors;
+
+		#pragma omp parallel
+		{
+			size_t y;
+
+			cc_bool first = cc_true;
+
+			#pragma omp for
+			for (y = 0; y < output_height; ++y)
 			{
-				memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * bytes_per_pixel);
+				Pixel* const upscale_line_buffer_pointer = (Pixel*)(&pixels[y * pitch]);
+
+				if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1])
+				{
+					size_t x;
+					colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y];
+
+					first = cc_false;
+
+					for (x = 0; x < output_width; ++x)
+						upscale_line_buffer_pointer[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]];
+				}
+				else
+				{
+					memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel));
+				}
 			}
 		}
 	}
