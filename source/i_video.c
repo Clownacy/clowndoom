@@ -116,7 +116,7 @@ void I_FinishUpdate (void)
 	{ \
 		typedef struct Pixel \
 		{ \
-			unsigned char bytes[4]; \
+			unsigned char bytes[BYTES_PER_PIXEL]; \
 		} Pixel; \
 		\
 		const Pixel* const pixel_colors = (const Pixel*)colors; \
