@@ -49,6 +49,10 @@ static size_t output_width;
 static size_t output_height;
 static size_t offset_x, offset_y;
 
+#ifdef _OPENMP
+static unsigned int framebuffer_render_threads = 1;
+#endif
+
 
 /* I_StartFrame */
 void I_StartFrame (void)
@@ -135,13 +139,13 @@ void I_FinishUpdate (void)
 		} \
 	} while (0)
 
-	#pragma omp parallel
+	#pragma omp parallel num_threads(framebuffer_render_threads) if(framebuffer_render_threads > 1)
 	{
 		size_t y;
 
 		cc_bool first = cc_true;
 
-		#pragma omp for
+		#pragma omp for schedule(static)
 		for (y = 0; y < output_height; ++y)
 		{
 			if (bytes_per_pixel == 4)
@@ -281,4 +285,15 @@ void I_RenderSizeChanged(void)
 
 	for (i = 0; i < output_height; ++i)
 		upscale_y_offsets[i] = i * SCREENHEIGHT / output_height;
+
+#ifdef _OPENMP
+	{
+		/* Compute how many threads to use. */
+		const unsigned int maximum_cores = omp_get_max_threads() / 2; /* Assuming hyper-threading; we want physical cores, not threads. */
+		const unsigned int bytes_per_thread = 512 * 1024; /* 512 KiB; arbitrary. */
+		const size_t total_framebuffer_bytes = output_width * output_height * bytes_per_pixel;
+		framebuffer_render_threads = CC_MIN(maximum_cores, total_framebuffer_bytes / bytes_per_thread);
+		I_Info("I_RenderSizeChanged: Using %u framebuffer render threads.\n", framebuffer_render_threads);
+	}
+#endif
 }
