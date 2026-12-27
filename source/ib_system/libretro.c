@@ -39,14 +39,10 @@
 /* libretro stuff */
 /******************/
 
-#include "libco.h"
-
 LibretroCallbacks libretro;
 
-static cothread_t main_coroutine, game_coroutine;
 static char *iwad_path;
 static char *pwad_paths[1];
-static bool game_exited;
 static unsigned int current_tic;
 
 static int SCREENWIDTH_OPTION;
@@ -291,53 +287,14 @@ void IB_ChangedMusicVolume(void)
 	libretro.environment(RETRO_ENVIRONMENT_SET_VARIABLE, &variable);
 }
 
-static void GameEntryPoint(void)
-{
-	static char *argv[5];
-	size_t argc = 0;
-
-	argv[ 0] = "";
-	argv[ 1] = "-iwad";
-	argv[ 2] = iwad_path;
-	argv[ 3] = "-file";
-	argv[ 4] = pwad_paths[0];
-
-	while (argc < CC_COUNT_OF(argv) && argv[argc] != NULL)
-		++argc;
-
-	D_DoomInit(argc, argv);
-	while (!D_DoomQuitPending(NULL))
-		D_DoomLoop();
-	D_DoomDeinit();
-}
-
 void retro_init(void)
 {
-	/* Doom uses 'main-loops', which are incompatible with libretro's cooperative multitasking model.
-	   So, we use libretro's 'libco' library to work-around this issue with coroutines. */
-	main_coroutine = co_active();
-	game_coroutine = co_create(64 * 1024, GameEntryPoint);
-
-	UpdateOptions(true);
-
-	SCREENWIDTH = SCREENWIDTH_OPTION;
-	SCREENHEIGHT = SCREENWIDTH / aspect_ratio_option;
-	if (aspect_ratio_correction)
-		SCREENHEIGHT = SCREENHEIGHT * 5 / 6;
-
-	HUD_SCALE = HUD_SCALE_OPTION;
-
-	maximum_messages = maximum_messages_option;
+	
 }
 
 void retro_deinit(void)
 {
-	if (!game_exited)
-		I_Quit(0);
-
-	D_DoomDeinit();
-
-	co_delete(game_coroutine);
+	
 }
 
 unsigned int retro_api_version(void)
@@ -550,25 +507,61 @@ void retro_reset(void)
 
 void retro_run(void)
 {
-	bool options_updated;
+	static bool init_done;
 
-	/* TODO: Use 'libretro.audio' instead, so that this buffer is not needed. */
-	int16_t audio_buffer[LIBRETRO_SAMPLE_RATE / TICRATE][LIBRETRO_CHANNEL_COUNT];
+	if (!init_done)
+	{
+		static char *argv[5];
+		size_t argc = 0;
 
-	if (libretro.environment(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &options_updated) && options_updated)
-		UpdateOptions(false);
+		init_done = true;
 
-	/* `libretro.h` says this must be called every time that `retro_run` is called. */
-	libretro.input_poll();
+		argv[ 0] = "";
+		argv[ 1] = "-iwad";
+		argv[ 2] = iwad_path;
+		argv[ 3] = "-file";
+		argv[ 4] = pwad_paths[0];
 
-	co_switch(game_coroutine);
+		while (argc < CC_COUNT_OF(argv) && argv[argc] != NULL)
+			++argc;
 
-	/* Avoid touching audio state if it has all been deinitialised. */
-	if (game_exited)
-		return;
+		UpdateOptions(true);
 
-	libretro.generate_audio.callback(&audio_buffer[0][0], CC_COUNT_OF(audio_buffer), libretro.generate_audio.user_data);
-	libretro.audio_batch(&audio_buffer[0][0], CC_COUNT_OF(audio_buffer));
+		SCREENWIDTH = SCREENWIDTH_OPTION;
+		SCREENHEIGHT = SCREENWIDTH / aspect_ratio_option;
+		if (aspect_ratio_correction)
+			SCREENHEIGHT = SCREENHEIGHT * 5 / 6;
+
+		HUD_SCALE = HUD_SCALE_OPTION;
+
+		maximum_messages = maximum_messages_option;
+
+		D_DoomInit(argc, argv);
+	}
+
+	{
+		bool options_updated;
+
+		/* TODO: Use 'libretro.audio' instead, so that this buffer is not needed. */
+		int16_t audio_buffer[LIBRETRO_SAMPLE_RATE / TICRATE][LIBRETRO_CHANNEL_COUNT];
+
+		if (libretro.environment(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &options_updated) && options_updated)
+			UpdateOptions(false);
+
+		/* `libretro.h` says this must be called every time that `retro_run` is called. */
+		libretro.input_poll();
+
+		D_DoomLoop();
+
+		libretro.generate_audio.callback(&audio_buffer[0][0], CC_COUNT_OF(audio_buffer), libretro.generate_audio.user_data);
+		libretro.audio_batch(&audio_buffer[0][0], CC_COUNT_OF(audio_buffer));
+	}
+
+	if (D_DoomQuitPending(NULL))
+	{
+		D_DoomDeinit();
+		libretro.environment(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
+	}
 }
 
 bool retro_load_game(const struct retro_game_info* const info)
@@ -678,12 +671,7 @@ void IB_Init (void)
 /* IB_Deinit */
 void IB_Deinit (void)
 {
-	(void)exit_code;
-
-	game_exited = true;
-
-	libretro.environment(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
-	IB_Yield();
+	
 }
 
 
@@ -739,5 +727,5 @@ size_t IB_GetSaveDirectoryPath(char* const buffer, const size_t size)
 
 void IB_Yield(void)
 {
-	co_switch(main_coroutine);
+	
 }

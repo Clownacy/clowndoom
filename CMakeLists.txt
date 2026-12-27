@@ -269,7 +269,6 @@ elseif(BACKEND STREQUAL "libretro")
 		"external/libretro-common/encodings/encoding_utf.c"
 		"external/libretro-common/file/file_path.c"
 		"external/libretro-common/file/file_path_io.c"
-		"external/libretro-common/libco/libco.c"
 		"external/libretro-common/streams/file_stream.c"
 		"external/libretro-common/string/stdstring.c"
 		"external/libretro-common/time/rtime.c"

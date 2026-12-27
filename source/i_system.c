@@ -109,7 +109,9 @@ void I_Quit (int exit_code)
 
 cc_bool I_QuitPending(int *exit_code)
 {
-	*exit_code = pending_exit_code;
+	if (exit_code != NULL)
+		*exit_code = pending_exit_code;
+
 	return pending_quit;
 }
 
