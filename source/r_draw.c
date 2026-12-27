@@ -424,13 +424,13 @@ static const signed char fuzzoffset[FUZZTABLE] =
 
 static int GetFuzzOffset(void)
 {
-	static int fuzzpos = 0;
+	static fixed_t fuzzpos = 0;
 
-	const int value = FUZZOFF * fuzzoffset[fuzzpos];
+	const int value = FUZZOFF * fuzzoffset[fuzzpos>>FRACBITS];
 
 	/* Clamp table lookup index. */
-	if (++fuzzpos == FUZZTABLE)
-		fuzzpos = 0;
+	fuzzpos += dc_iscale;
+	fuzzpos %= FUZZTABLE<<FRACBITS;
 
 	return value;
 }
