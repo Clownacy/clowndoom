@@ -263,23 +263,15 @@ void D_ProcessEvents (void)
 gamestate_t     wipegamestate = GS_DEMOSCREEN;
 extern  cc_bool setsizeneeded; /* TODO: This is such spaghetti code bullshit */
 
-void D_Display (void)
+void D_Display (cc_bool wipe)
 {
 	static  cc_bool             viewactivestate = cc_false;
 	static  cc_bool             menuactivestate = cc_false;
 	static  cc_bool             inhelpscreensstate = cc_false;
 	static  cc_bool             fullscreen = cc_false;
 	static  gamestate_t         oldgamestate = GS_FORCEWIPE;
-	int                         nowtime;
-	int                         tics;
-	int                         wipestart;
 	int                         y;
-	cc_bool                     done;
-	cc_bool                     wipe;
 	cc_bool                     redrawsbar;
-
-	if (nodrawers)
-		return;                    /* for comparative timing / profiling */
 
 	redrawsbar = cc_false;
 
@@ -289,15 +281,6 @@ void D_Display (void)
 		R_ExecuteSetViewSize ();
 		oldgamestate = GS_FORCEWIPE;                      /* force background redraw */
 	}
-
-	/* save the current screen if about to wipe */
-	if (gamestate != wipegamestate)
-	{
-		wipe = cc_true;
-		wipe_StartScreen();
-	}
-	else
-		wipe = cc_false;
 
 	if (gamestate == GS_LEVEL && gametic)
 		HU_Erase();
@@ -380,68 +363,84 @@ void D_Display (void)
 	/* menus go directly to the screen */
 	M_Drawer ();          /* menu is drawn even on top of everything */
 	NetUpdate ();         /* send out any new accumulation */
-
-
-	/* normal update */
-	if (!wipe)
-	{
-		I_FinishUpdate ();              /* page flip or blit buffer */
-		return;
-	}
-
-	/* wipe update */
-	wipe_EndScreen();
-
-	wipestart = I_GetTime () - 1;
-
-	do
-	{
-		do
-		{
-			nowtime = I_GetTime ();
-			tics = nowtime - wipestart;
-			I_Sleep();
-		} while (!tics);
-		wipestart = nowtime;
-		done = wipe_ScreenWipe(wipe_Melt, tics);
-		I_UpdateNoBlit ();
-		M_Drawer ();                            /* menu is drawn even on top of wipes */
-		I_FinishUpdate ();                      /* page flip or blit buffer */
-	} while (!done);
 }
 
 
 
 /*  D_DoomLoop */
 extern  cc_bool         demorecording;
+static cc_bool wipe_mode_active;
+static int wipe_previous_tick;
 
 void D_DoomLoop (void)
 {
-	/* frame syncronous IO operations */
-	I_StartFrame ();
-
-	/* process one or more tics */
-	if (singletics)
+	if (!wipe_mode_active)
 	{
-		I_StartTic ();
-		D_ProcessEvents ();
-		G_BuildTiccmd (&netcmds[consoleplayer][maketic%BACKUPTICS]);
-		if (advancedemo)
-			D_DoAdvanceDemo ();
-		M_Ticker ();
-		G_Ticker ();
-		gametic++;
-		maketic++;
+		/* frame syncronous IO operations */
+		I_StartFrame ();
+
+		/* process one or more tics */
+		if (singletics)
+		{
+			I_StartTic ();
+			D_ProcessEvents ();
+			G_BuildTiccmd (&netcmds[consoleplayer][maketic%BACKUPTICS]);
+			if (advancedemo)
+				D_DoAdvanceDemo ();
+			M_Ticker ();
+			G_Ticker ();
+			gametic++;
+			maketic++;
+		}
+		else
+		{
+			TryRunTics (); /* will run at least one tic */
+		}
+
+		S_UpdateSounds (players[consoleplayer].mo);/* move positional sounds */
+
+		if (!nodrawers)                    /* for comparative timing / profiling */
+		{
+			wipe_mode_active = gamestate != wipegamestate;
+
+			/* save the current screen if about to wipe */
+			if (wipe_mode_active)
+				wipe_StartScreen();
+
+			/* Update display, next frame, with current state. */
+			D_Display (wipe_mode_active);
+
+			if (wipe_mode_active)
+				wipe_EndScreen();
+			else
+				I_FinishUpdate ();              /* page flip or blit buffer */
+
+			if (wipe_mode_active)
+				wipe_previous_tick = I_GetTime () - 1;
+		}
 	}
-	else
+
+	if (wipe_mode_active)
 	{
-		TryRunTics (); /* will run at least one tic */
+		/* wipe update */
+		int                         nowtime;
+		int                         tics;
+
+		/* Akwardly wait for at least one frame to pass. */
+		do
+		{
+			nowtime = I_GetTime ();
+			tics = nowtime - wipe_previous_tick;
+			I_Sleep();
+		} while (tics == 0);
+
+		wipe_previous_tick = nowtime;
+
+		wipe_mode_active = !wipe_ScreenWipe(wipe_Melt, tics);
+		I_UpdateNoBlit ();
+		M_Drawer ();                            /* menu is drawn even on top of wipes */
+		I_FinishUpdate ();                      /* page flip or blit buffer */
 	}
-
-	S_UpdateSounds (players[consoleplayer].mo);/* move positional sounds */
-
-	/* Update display, next frame, with current state. */
-	D_Display ();
 }
 
 
