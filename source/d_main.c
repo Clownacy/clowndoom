@@ -403,20 +403,21 @@ void D_DoomLoop (void)
 		{
 			wipe_mode_active = gamestate != wipegamestate;
 
-			/* save the current screen if about to wipe */
 			if (wipe_mode_active)
+			{
+				/* save the current screen if about to wipe */
 				wipe_StartScreen();
-
-			/* Update display, next frame, with current state. */
-			D_Display (wipe_mode_active);
-
-			if (wipe_mode_active)
+				D_Display (cc_true);
 				wipe_EndScreen();
-			else
-				I_FinishUpdate ();              /* page flip or blit buffer */
 
-			if (wipe_mode_active)
 				wipe_previous_tick = I_GetTime () - 1;
+			}
+			else
+			{
+				/* Update display, next frame, with current state. */
+				D_Display (cc_false);
+				I_FinishUpdate ();              /* page flip or blit buffer */
+			}
 		}
 	}
 
