@@ -289,7 +289,16 @@ void IB_ChangedMusicVolume(void)
 
 void retro_init(void)
 {
-	
+	UpdateOptions(true);
+
+	SCREENWIDTH = SCREENWIDTH_OPTION;
+	SCREENHEIGHT = SCREENWIDTH / aspect_ratio_option;
+	if (aspect_ratio_correction)
+		SCREENHEIGHT = SCREENHEIGHT * 5 / 6;
+
+	HUD_SCALE = HUD_SCALE_OPTION;
+
+	maximum_messages = maximum_messages_option;
 }
 
 void retro_deinit(void)
@@ -514,8 +523,6 @@ void retro_run(void)
 		static char *argv[5];
 		size_t argc = 0;
 
-		init_done = true;
-
 		argv[ 0] = "";
 		argv[ 1] = "-iwad";
 		argv[ 2] = iwad_path;
@@ -525,18 +532,9 @@ void retro_run(void)
 		while (argc < CC_COUNT_OF(argv) && argv[argc] != NULL)
 			++argc;
 
-		UpdateOptions(true);
-
-		SCREENWIDTH = SCREENWIDTH_OPTION;
-		SCREENHEIGHT = SCREENWIDTH / aspect_ratio_option;
-		if (aspect_ratio_correction)
-			SCREENHEIGHT = SCREENHEIGHT * 5 / 6;
-
-		HUD_SCALE = HUD_SCALE_OPTION;
-
-		maximum_messages = maximum_messages_option;
-
 		D_DoomInit(argc, argv);
+
+		init_done = true;
 	}
 
 	{
