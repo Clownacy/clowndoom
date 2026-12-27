@@ -306,8 +306,9 @@ static void GameEntryPoint(void)
 		++argc;
 
 	D_DoomInit(argc, argv);
-	for (;;)
+	while (!D_DoomQuitPending(NULL))
 		D_DoomLoop();
+	D_DoomDeinit();
 }
 
 void retro_init(void)
@@ -333,6 +334,8 @@ void retro_deinit(void)
 {
 	if (!game_exited)
 		I_Quit(0);
+
+	D_DoomDeinit();
 
 	co_delete(game_coroutine);
 }
@@ -672,8 +675,8 @@ void IB_Init (void)
 }
 
 
-/* IB_Quit */
-void IB_Quit (int exit_code)
+/* IB_Deinit */
+void IB_Deinit (void)
 {
 	(void)exit_code;
 

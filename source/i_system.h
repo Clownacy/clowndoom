@@ -31,6 +31,7 @@
 
 /* Called by DoomMain. */
 void I_Init (void);
+void I_Deinit (void);
 
 /* Called by startup code */
 /* to get the ammount of memory to malloc */
@@ -57,6 +58,7 @@ ticcmd_t* I_BaseTiccmd (void);
 /* Called by M_Responder when quit is selected. */
 /* Clean exit, displays sell blurb. */
 void I_Quit (int exit_code);
+cc_bool I_QuitPending(int *exit_code);
 
 
 void I_Tactile (int on, int off, int total);

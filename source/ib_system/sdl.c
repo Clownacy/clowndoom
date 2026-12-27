@@ -46,10 +46,12 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
 
 SDL_AppResult SDL_AppIterate(void *appstate)
 {
+	int exit_code;
+
 	(void)appstate;
 
 	D_DoomLoop();
-	return SDL_APP_CONTINUE;
+	return !D_DoomQuitPending(&exit_code) ? SDL_APP_CONTINUE : exit_code == 0 ? SDL_APP_SUCCESS : SDL_APP_FAILURE;
 }
 
 /* SDL_AppEvent is in `ib_video`. */
@@ -58,14 +60,18 @@ void SDL_AppQuit(void *appstate, SDL_AppResult result)
 {
 	(void)appstate;
 	(void)result;
+
+	D_DoomDeinit();
 }
 #else
 int main(int argc, char **argv)
 {
+	int exit_code;
 	D_DoomInit(argc, argv);
-	for (;;)
+	while (!D_DoomQuitPending(&exit_code))
 		D_DoomLoop();
-	return 0;
+	D_DoomDeinit();
+	return exit_code;
 }
 #endif
 
@@ -84,11 +90,10 @@ void IB_Init (void)
 }
 
 
-/* IB_Quit */
-void IB_Quit (int exit_code)
+/* IB_Deinit */
+void IB_Deinit (void)
 {
 	SDL_Quit();
-	exit(exit_code);
 }
 
 

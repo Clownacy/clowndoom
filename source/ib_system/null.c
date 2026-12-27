@@ -22,10 +22,12 @@
 
 int main(int argc, char **argv)
 {
+	int exit_code;
 	D_DoomInit(argc, argv);
-	for (;;)
+	while (!D_DoomQuitPending(&exit_code))
 		D_DoomLoop();
-	return 0;
+	D_DoomDeinit();
+	return exit_code;
 }
 
 
@@ -44,8 +46,8 @@ void IB_Init (void)
 }
 
 
-/* IB_Quit */
-void IB_Quit (void)
+/* IB_Deinit */
+void IB_Deinit (void)
 {
 	
 }

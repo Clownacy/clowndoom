@@ -86,15 +86,31 @@ void I_Init (void)
 	I_InitGraphics();
 }
 
-/* I_Quit */
-void I_Quit (int exit_code)
+/* I_Deinit */
+void I_Deinit (void)
 {
 	D_QuitNetGame ();
 	I_ShutdownSound();
 	M_SaveDefaults ();
 	I_ShutdownGraphics();
 
-	IB_Quit(exit_code);
+	IB_Deinit();
+}
+
+static cc_bool pending_quit;
+static int pending_exit_code;
+
+/* I_Quit */
+void I_Quit (int exit_code)
+{
+	pending_quit = cc_true;
+	pending_exit_code = exit_code;
+}
+
+cc_bool I_QuitPending(int *exit_code)
+{
+	*exit_code = pending_exit_code;
+	return pending_quit;
 }
 
 void I_WaitFrames(int count)

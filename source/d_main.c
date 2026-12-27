@@ -1138,3 +1138,13 @@ void D_DoomInit (int argc, char **argv)
 		debugfile = fopen (filename,"w");
 	}
 }
+
+void D_DoomDeinit(void)
+{
+	I_Deinit();
+}
+
+cc_bool D_DoomQuitPending(int *exit_code)
+{
+	return I_QuitPending(exit_code);
+}

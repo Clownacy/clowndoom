@@ -38,6 +38,8 @@ void D_AddFile (const char *file);
 /* If not overrided by user input, calls N_AdvanceDemo. */
 void D_DoomInit (int argc, char **argv);
 void D_DoomLoop (void);
+void D_DoomDeinit (void);
+cc_bool D_DoomQuitPending (int* exit_code);
 
 /* Called by IO functions when input is detected. */
 void D_PostEvent (const event_t* ev);
