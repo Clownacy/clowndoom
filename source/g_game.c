@@ -590,9 +590,6 @@ void G_Ticker (void)
 		case ga_completed:
 			G_DoCompleted ();
 			break;
-		case ga_victory:
-			F_StartFinale (String_CStr(&current_umapinfo->intertext));
-			break;
 		case ga_worlddone:
 			G_DoWorldDone ();
 			break;
