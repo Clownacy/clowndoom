@@ -160,9 +160,9 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		/* Key. */
 		"clowndoom_default_compatibility_level",
 		/* Label. */
-		"General > Default Compatibility Level",
+		"General > Compatibility Level",
 		/* Categorised label. */
-		"Default Compatibility Level",
+		"Compatibility Level",
 		/* Description. */
 		"Set game behaviour to match a particular revision; important for demos. Restart to apply.",
 		/* Categorised description. */
