@@ -28,7 +28,9 @@
 
 int main(int argc, char **argv)
 {
-	D_DoomMain(argc, argv);
+	D_DoomInit(argc, argv);
+	for (;;)
+		D_DoomLoop();
 	return 0;
 }
 

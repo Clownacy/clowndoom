@@ -305,7 +305,9 @@ static void GameEntryPoint(void)
 	while (argc < CC_COUNT_OF(argv) && argv[argc] != NULL)
 		++argc;
 
-	D_DoomMain(argc, argv);
+	D_DoomInit(argc, argv);
+	for (;;)
+		D_DoomLoop();
 }
 
 void retro_init(void)

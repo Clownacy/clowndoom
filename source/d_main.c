@@ -417,45 +417,31 @@ extern  cc_bool         demorecording;
 
 void D_DoomLoop (void)
 {
-	if (demorecording)
-		G_BeginRecording ();
+	/* frame syncronous IO operations */
+	I_StartFrame ();
 
-	if (M_CheckParm ("-debugfile"))
+	/* process one or more tics */
+	if (singletics)
 	{
-		char    filename[20];
-		sprintf (filename,"debug%i.txt",consoleplayer);
-		I_Info ("debug output to: %s\n",filename);
-		debugfile = fopen (filename,"w");
+		I_StartTic ();
+		D_ProcessEvents ();
+		G_BuildTiccmd (&netcmds[consoleplayer][maketic%BACKUPTICS]);
+		if (advancedemo)
+			D_DoAdvanceDemo ();
+		M_Ticker ();
+		G_Ticker ();
+		gametic++;
+		maketic++;
+	}
+	else
+	{
+		TryRunTics (); /* will run at least one tic */
 	}
 
-	while (1)
-	{
-		/* frame syncronous IO operations */
-		I_StartFrame ();
+	S_UpdateSounds (players[consoleplayer].mo);/* move positional sounds */
 
-		/* process one or more tics */
-		if (singletics)
-		{
-			I_StartTic ();
-			D_ProcessEvents ();
-			G_BuildTiccmd (&netcmds[consoleplayer][maketic%BACKUPTICS]);
-			if (advancedemo)
-				D_DoAdvanceDemo ();
-			M_Ticker ();
-			G_Ticker ();
-			gametic++;
-			maketic++;
-		}
-		else
-		{
-			TryRunTics (); /* will run at least one tic */
-		}
-
-		S_UpdateSounds (players[consoleplayer].mo);/* move positional sounds */
-
-		/* Update display, next frame, with current state. */
-		D_Display ();
-	}
+	/* Update display, next frame, with current state. */
+	D_Display ();
 }
 
 
@@ -812,8 +798,8 @@ void FindResponseFile (void)
 }
 
 
-/* D_DoomMain */
-void D_DoomMain (int argc, char **argv)
+/* D_DoomInit */
+void D_DoomInit (int argc, char **argv)
 {
 	int  p;
 	char file[256];
@@ -1113,31 +1099,42 @@ void D_DoomMain (int argc, char **argv)
 	{
 		singledemo = cc_true;              /* quit after one demo */
 		G_DeferedPlayDemo (M_basename(myargv[p+1]));
-		D_DoomLoop ();  /* never returns */
 	}
-
-	p = M_CheckParm ("-timedemo");
-	if (p && p < myargc-1)
+	else
 	{
-		G_TimeDemo (M_basename(myargv[p+1]));
-		D_DoomLoop ();  /* never returns */
-	}
-
-	p = M_CheckParm ("-loadgame");
-	if (p && p < myargc-1)
-	{
-		G_LoadGame (M_GetSaveFilePath(myargv[p+1][0] - '0'));
-	}
-
-
-	if ( gameaction != ga_loadgame )
-	{
-		if (autostart || netgame)
-			G_InitNew (startskill, startepisode, startmap);
+		p = M_CheckParm ("-timedemo");
+		if (p && p < myargc-1)
+		{
+			G_TimeDemo (M_basename(myargv[p+1]));
+		}
 		else
-			D_StartTitle ();                /* start up intro loop */
+		{
+			p = M_CheckParm ("-loadgame");
+			if (p && p < myargc-1)
+			{
+				G_LoadGame (M_GetSaveFilePath(myargv[p+1][0] - '0'));
+			}
 
+
+			if ( gameaction != ga_loadgame )
+			{
+				if (autostart || netgame)
+					G_InitNew (startskill, startepisode, startmap);
+				else
+					D_StartTitle ();                /* start up intro loop */
+
+			}
+		}
 	}
 
-	D_DoomLoop ();  /* never returns */
+	if (demorecording)
+		G_BeginRecording ();
+
+	if (M_CheckParm ("-debugfile"))
+	{
+		char    filename[20];
+		sprintf (filename,"debug%i.txt",consoleplayer);
+		I_Info ("debug output to: %s\n",filename);
+		debugfile = fopen (filename,"w");
+	}
 }
