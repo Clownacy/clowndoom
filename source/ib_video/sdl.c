@@ -280,263 +280,279 @@ static void SubmitJoystickEvent(void)
 }
 #endif
 
-/* IB_StartTic */
-void IB_StartTic (void)
+static void ProcessEvent(const SDL_Event* const sdl_event)
 {
 	event_t event;
 	static int button_state;
+
+	switch (sdl_event->type)
+	{
+		case SDL_QUIT:
+			I_Quit(0);
+			break;
+
+		case SDL_KEYDOWN:
+		#if SDL_MAJOR_VERSION >= 2
+			/* Ignore repeat key-presses. */
+			if (sdl_event->key.repeat)
+				break;
+		#endif
+
+			event.type = ev_keydown;
+			event.data1 = SDLKeyToNative(sdl_event);
+			if (event.data1 != -1)
+				D_PostEvent(&event);
+			/* I_Info("k"); */
+			break;
+		case SDL_KEYUP:
+			event.type = ev_keyup;
+			event.data1 = SDLKeyToNative(sdl_event);
+			if (event.data1 != -1)
+				D_PostEvent(&event);
+			/* I_Info("ku"); */
+			break;
+		case SDL_MOUSEBUTTONDOWN:
+		case SDL_MOUSEBUTTONUP:
+		{
+			int button_index;
+			const cc_bool button_down = sdl_event->type == SDL_MOUSEBUTTONDOWN;
+
+			button_index = -1;
+
+			switch (sdl_event->button.button)
+			{
+				default:
+					break;
+				case SDL_BUTTON_LEFT:
+					button_index = 0;
+					break;
+				case SDL_BUTTON_RIGHT:
+					button_index = 1;
+					break;
+				case SDL_BUTTON_MIDDLE:
+					button_index = 2;
+					break;
+			}
+
+			if (button_index != -1)
+			{
+				const unsigned int mask = 1U << button_index;
+
+				if (button_down)
+					button_state |= mask;
+				else
+					button_state &= ~mask;
+			}
+
+			event.type = ev_mouse;
+			event.data1 = button_state;
+			event.data2 = event.data3 = 0;
+			D_PostEvent(&event);
+			/* I_Info(button_down ? "b" : "bu"); */
+			break;
+		}
+		case SDL_MOUSEMOTION:
+			event.type = ev_mouse;
+			event.data1 = button_state;
+			event.data2 = sdl_event->motion.xrel * (1 << 5);
+			event.data3 = -sdl_event->motion.yrel * (1 << 5);
+
+			if (event.data2 || event.data3)
+			{
+				D_PostEvent(&event);
+				/* I_Info("m"); */
+			}
+			break;
+		#if SDL_MAJOR_VERSION >= 3
+		case SDL_EVENT_GAMEPAD_ADDED:
+			SDL_OpenGamepad(sdl_event->gdevice.which);
+			break;
+		case SDL_EVENT_GAMEPAD_REMOVED:
+			SDL_CloseGamepad(SDL_GetGamepadFromID(sdl_event->gdevice.which));
+			break;
+		#elif SDL_MAJOR_VERSION >= 2
+		case SDL_CONTROLLERDEVICEADDED:
+			SDL_GameControllerOpen(sdl_event->cdevice.which);
+			break;
+		case SDL_CONTROLLERDEVICEREMOVED:
+			SDL_GameControllerClose(SDL_GameControllerFromInstanceID(sdl_event->cdevice.which));
+			break;
+		#endif
+		#if SDL_MAJOR_VERSION >= 2
+		case SDL_CONTROLLERBUTTONDOWN:
+		case SDL_CONTROLLERBUTTONUP:
+		{
+			int button_index, x_delta, y_delta;
+
+			const cc_bool button_down = sdl_event->type == SDL_CONTROLLERBUTTONDOWN;
+
+			button_index = -1;
+			x_delta = y_delta = 0;
+
+		#if SDL_MAJOR_VERSION >= 3
+			switch (sdl_event->gbutton.button)
+		#else
+			switch (sdl_event->cbutton.button)
+		#endif
+			{
+				default:
+					break;
+				case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:
+					button_index = 0;
+					break;
+				case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:
+					button_index = 1;
+					break;
+				case SDL_CONTROLLER_BUTTON_X:
+					button_index = 2;
+					break;
+				case SDL_CONTROLLER_BUTTON_A:
+					button_index = 3;
+					break;
+				case SDL_CONTROLLER_BUTTON_Y:
+					button_index = 4;
+					break;
+				case SDL_CONTROLLER_BUTTON_B:
+					button_index = 5;
+					break;
+				case SDL_CONTROLLER_BUTTON_START:
+					button_index = 6;
+					break;
+				case SDL_CONTROLLER_BUTTON_BACK:
+					button_index = 7;
+					break;
+				case SDL_CONTROLLER_BUTTON_LEFTSTICK:
+					button_index = 8;
+					break;
+				case SDL_CONTROLLER_BUTTON_RIGHTSTICK:
+					button_index = 9;
+					break;
+				case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
+					x_delta = -1;
+					break;
+				case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
+					x_delta = 1;
+					break;
+				case SDL_CONTROLLER_BUTTON_DPAD_UP:
+					y_delta = -1;
+					break;
+				case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
+					y_delta = 1;
+					break;
+			}
+
+			if (!button_down)
+			{
+				x_delta = -x_delta;
+				y_delta = -y_delta;
+			}
+
+			joystick_x_dpad += x_delta;
+			joystick_y_dpad += y_delta;
+
+			if (button_index != -1)
+				SetJoystickButton(button_index, button_down);
+
+			SubmitJoystickEvent();
+			/* I_Info(button_down ? "j" : "ju"); */
+			break;
+		}
+		case SDL_CONTROLLERAXISMOTION:
+		{
+		#if SDL_MAJOR_VERSION >= 3
+			const SDL_GamepadAxisEvent* const axis = &sdl_event->gaxis;
+		#else
+			const SDL_ControllerAxisEvent* const axis = &sdl_event->caxis;
+		#endif
+			unsigned long value = axis->value;
+
+			switch (axis->axis)
+			{
+				case SDL_CONTROLLER_AXIS_LEFTX:
+				case SDL_CONTROLLER_AXIS_LEFTY:
+					/* Deadzone. */
+					if (SDL_abs(value) < 0x7FFF / 4)
+						value = 0;
+
+					if (axis->axis == SDL_CONTROLLER_AXIS_LEFTX)
+						joystick_x_left = value;
+					else
+						joystick_y_left = value;
+
+					break;
+
+				case SDL_CONTROLLER_AXIS_RIGHTX:
+					value *= value;
+					value /= 0x8000;
+
+					/* Deadzone. */
+					if (value < 0x7FFF / 0x10)
+						value = 0;
+
+					if (axis->value < 0)
+						value = -value;
+
+					joystick_x_right = value;
+
+					break;
+
+				case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
+				case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
+					/* Deadzone. */
+					SetJoystickButton(axis->axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ? 10 : 11, value >= 0x7FFF / 4);
+					break;
+			}
+
+			SubmitJoystickEvent();
+			break;
+		}
+		#if SDL_MAJOR_VERSION == 2
+		case SDL_WINDOWEVENT:
+			switch (sdl_event->window.event)
+			{
+		#endif
+				case SDL_WINDOWEVENT_SIZE_CHANGED:
+					surface = SDL_GetWindowSurface(window);
+					/* Clear surface of any garbage pixels. */
+					SDL_FillRect(surface, NULL, 0);
+					output_size_changed_callback(surface->w, surface->h, aspect_ratio_correction);
+					break;
+		#if SDL_MAJOR_VERSION == 2
+			}
+			break;
+		#endif
+		#else
+		case SDL_VIDEORESIZE:
+			surface = SDL_SetVideoMode(sdl_event->resize.w, sdl_event->resize.h, 32, SDL_SWSURFACE | SDL_ANYFORMAT | SDL_RESIZABLE);
+			output_size_changed_callback(sdl_event->resize.w, sdl_event->resize.h, aspect_ratio_correction);
+
+			if (surface == NULL)
+				I_Error("Could not create SDL window surface");
+
+			break;
+		#endif
+	}
+}
+
+#ifdef USE_SDL3
+SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event)
+{
+	(void)appstate;
+
+	ProcessEvent(event);
+	return SDL_APP_CONTINUE;
+}
+#endif
+
+/* IB_StartTic */
+void IB_StartTic (void)
+{
+#ifndef USE_SDL3
 	SDL_Event sdl_event;
 
 	while (SDL_PollEvent(&sdl_event))
-	{
-		switch (sdl_event.type)
-		{
-			case SDL_QUIT:
-				I_Quit(0);
-				break;
-
-			case SDL_KEYDOWN:
-			#if SDL_MAJOR_VERSION >= 2
-				/* Ignore repeat key-presses. */
-				if (sdl_event.key.repeat)
-					break;
-			#endif
-
-				event.type = ev_keydown;
-				event.data1 = SDLKeyToNative(&sdl_event);
-				if (event.data1 != -1)
-					D_PostEvent(&event);
-				/* I_Info("k"); */
-				break;
-			case SDL_KEYUP:
-				event.type = ev_keyup;
-				event.data1 = SDLKeyToNative(&sdl_event);
-				if (event.data1 != -1)
-					D_PostEvent(&event);
-				/* I_Info("ku"); */
-				break;
-			case SDL_MOUSEBUTTONDOWN:
-			case SDL_MOUSEBUTTONUP:
-			{
-				int button_index;
-				const cc_bool button_down = sdl_event.type == SDL_MOUSEBUTTONDOWN;
-
-				button_index = -1;
-
-				switch (sdl_event.button.button)
-				{
-					default:
-						break;
-					case SDL_BUTTON_LEFT:
-						button_index = 0;
-						break;
-					case SDL_BUTTON_RIGHT:
-						button_index = 1;
-						break;
-					case SDL_BUTTON_MIDDLE:
-						button_index = 2;
-						break;
-				}
-
-				if (button_index != -1)
-				{
-					const unsigned int mask = 1U << button_index;
-
-					if (button_down)
-						button_state |= mask;
-					else
-						button_state &= ~mask;
-				}
-
-				event.type = ev_mouse;
-				event.data1 = button_state;
-				event.data2 = event.data3 = 0;
-				D_PostEvent(&event);
-				/* I_Info(button_down ? "b" : "bu"); */
-				break;
-			}
-			case SDL_MOUSEMOTION:
-				event.type = ev_mouse;
-				event.data1 = button_state;
-				event.data2 = sdl_event.motion.xrel * (1 << 5);
-				event.data3 = -sdl_event.motion.yrel * (1 << 5);
-
-				if (event.data2 || event.data3)
-				{
-					D_PostEvent(&event);
-					/* I_Info("m"); */
-				}
-				break;
-			#if SDL_MAJOR_VERSION >= 3
-			case SDL_EVENT_GAMEPAD_ADDED:
-				SDL_OpenGamepad(sdl_event.gdevice.which);
-				break;
-			case SDL_EVENT_GAMEPAD_REMOVED:
-				SDL_CloseGamepad(SDL_GetGamepadFromID(sdl_event.gdevice.which));
-				break;
-			#elif SDL_MAJOR_VERSION >= 2
-			case SDL_CONTROLLERDEVICEADDED:
-				SDL_GameControllerOpen(sdl_event.cdevice.which);
-				break;
-			case SDL_CONTROLLERDEVICEREMOVED:
-				SDL_GameControllerClose(SDL_GameControllerFromInstanceID(sdl_event.cdevice.which));
-				break;
-			#endif
-			#if SDL_MAJOR_VERSION >= 2
-			case SDL_CONTROLLERBUTTONDOWN:
-			case SDL_CONTROLLERBUTTONUP:
-			{
-				int button_index, x_delta, y_delta;
-
-				const cc_bool button_down = sdl_event.type == SDL_CONTROLLERBUTTONDOWN;
-
-				button_index = -1;
-				x_delta = y_delta = 0;
-
-			#if SDL_MAJOR_VERSION >= 3
-				switch (sdl_event.gbutton.button)
-			#else
-				switch (sdl_event.cbutton.button)
-			#endif
-				{
-					default:
-						break;
-					case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER:
-						button_index = 0;
-						break;
-					case SDL_CONTROLLER_BUTTON_LEFTSHOULDER:
-						button_index = 1;
-						break;
-					case SDL_CONTROLLER_BUTTON_X:
-						button_index = 2;
-						break;
-					case SDL_CONTROLLER_BUTTON_A:
-						button_index = 3;
-						break;
-					case SDL_CONTROLLER_BUTTON_Y:
-						button_index = 4;
-						break;
-					case SDL_CONTROLLER_BUTTON_B:
-						button_index = 5;
-						break;
-					case SDL_CONTROLLER_BUTTON_START:
-						button_index = 6;
-						break;
-					case SDL_CONTROLLER_BUTTON_BACK:
-						button_index = 7;
-						break;
-					case SDL_CONTROLLER_BUTTON_LEFTSTICK:
-						button_index = 8;
-						break;
-					case SDL_CONTROLLER_BUTTON_RIGHTSTICK:
-						button_index = 9;
-						break;
-					case SDL_CONTROLLER_BUTTON_DPAD_LEFT:
-						x_delta = -1;
-						break;
-					case SDL_CONTROLLER_BUTTON_DPAD_RIGHT:
-						x_delta = 1;
-						break;
-					case SDL_CONTROLLER_BUTTON_DPAD_UP:
-						y_delta = -1;
-						break;
-					case SDL_CONTROLLER_BUTTON_DPAD_DOWN:
-						y_delta = 1;
-						break;
-				}
-
-				if (!button_down)
-				{
-					x_delta = -x_delta;
-					y_delta = -y_delta;
-				}
-
-				joystick_x_dpad += x_delta;
-				joystick_y_dpad += y_delta;
-
-				if (button_index != -1)
-					SetJoystickButton(button_index, button_down);
-
-				SubmitJoystickEvent();
-				/* I_Info(button_down ? "j" : "ju"); */
-				break;
-			}
-			case SDL_CONTROLLERAXISMOTION:
-			{
-			#if SDL_MAJOR_VERSION >= 3
-				SDL_GamepadAxisEvent* const axis = &sdl_event.gaxis;
-			#else
-				SDL_ControllerAxisEvent* const axis = &sdl_event.caxis;
-			#endif
-				unsigned long value = axis->value;
-
-				switch (axis->axis)
-				{
-					case SDL_CONTROLLER_AXIS_LEFTX:
-					case SDL_CONTROLLER_AXIS_LEFTY:
-						/* Deadzone. */
-						if (SDL_abs(value) < 0x7FFF / 4)
-							value = 0;
-
-						if (axis->axis == SDL_CONTROLLER_AXIS_LEFTX)
-							joystick_x_left = value;
-						else
-							joystick_y_left = value;
-
-						break;
-
-					case SDL_CONTROLLER_AXIS_RIGHTX:
-						value *= value;
-						value /= 0x8000;
-
-						/* Deadzone. */
-						if (value < 0x7FFF / 0x10)
-							value = 0;
-
-						if (axis->value < 0)
-							value = -value;
-
-						joystick_x_right = value;
-
-						break;
-
-					case SDL_CONTROLLER_AXIS_TRIGGERLEFT:
-					case SDL_CONTROLLER_AXIS_TRIGGERRIGHT:
-						/* Deadzone. */
-						SetJoystickButton(axis->axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT ? 10 : 11, value >= 0x7FFF / 4);
-						break;
-				}
-
-				SubmitJoystickEvent();
-				break;
-			}
-			#if SDL_MAJOR_VERSION == 2
-			case SDL_WINDOWEVENT:
-				switch (sdl_event.window.event)
-				{
-			#endif
-					case SDL_WINDOWEVENT_SIZE_CHANGED:
-						surface = SDL_GetWindowSurface(window);
-						/* Clear surface of any garbage pixels. */
-						SDL_FillRect(surface, NULL, 0);
-						output_size_changed_callback(surface->w, surface->h, aspect_ratio_correction);
-						break;
-			#if SDL_MAJOR_VERSION == 2
-				}
-				break;
-			#endif
-			#else
-			case SDL_VIDEORESIZE:
-				surface = SDL_SetVideoMode(sdl_event.resize.w, sdl_event.resize.h, 32, SDL_SWSURFACE | SDL_ANYFORMAT | SDL_RESIZABLE);
-				output_size_changed_callback(sdl_event.resize.w, sdl_event.resize.h, aspect_ratio_correction);
-
-				if (surface == NULL)
-					I_Error("Could not create SDL window surface");
-
-				break;
-			#endif
-		}
-	}
+		ProcessEvent(&sdl_event);
+#endif
 }
 
 

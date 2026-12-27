@@ -19,6 +19,7 @@
 #include <stdlib.h>
 
 #ifdef USE_SDL3
+	#define SDL_MAIN_USE_CALLBACKS
 	#include <SDL3/SDL.h>
 	#include <SDL3/SDL_main.h>
 #else
@@ -34,6 +35,31 @@
 
 #include "../ib_system.h"
 
+#ifdef USE_SDL3
+SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
+{
+	(void)appstate;
+
+	D_DoomInit(argc, argv);
+	return SDL_APP_CONTINUE;
+}
+
+SDL_AppResult SDL_AppIterate(void *appstate)
+{
+	(void)appstate;
+
+	D_DoomLoop();
+	return SDL_APP_CONTINUE;
+}
+
+/* SDL_AppEvent is in `ib_video`. */
+
+void SDL_AppQuit(void *appstate, SDL_AppResult result)
+{
+	(void)appstate;
+	(void)result;
+}
+#else
 int main(int argc, char **argv)
 {
 	D_DoomInit(argc, argv);
@@ -41,6 +67,7 @@ int main(int argc, char **argv)
 		D_DoomLoop();
 	return 0;
 }
+#endif
 
 /* IB_GetTime */
 /* returns time in 1/35th second tics */
