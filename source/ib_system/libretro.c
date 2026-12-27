@@ -677,8 +677,7 @@ void IB_Deinit (void)
 
 void IB_WaitFrames(int count)
 {
-	while (count-- != 0)
-		IB_Yield();
+
 }
 
 
@@ -722,10 +721,4 @@ size_t IB_GetConfigDirectoryPath(char* const buffer, const size_t size)
 size_t IB_GetSaveDirectoryPath(char* const buffer, const size_t size)
 {
 	return IB_GetDirectoryCommon(buffer, size, RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY);
-}
-
-
-void IB_Yield(void)
-{
-	
 }
