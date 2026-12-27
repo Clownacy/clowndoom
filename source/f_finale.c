@@ -58,7 +58,7 @@ cc_bool F_CastResponder (const event_t *ev);
 void    F_CastDrawer (void);
 
 /* F_StartFinale */
-void F_StartFinale (void)
+void F_StartFinale (const char* const text)
 {
 	gameaction = ga_nothing;
 	gamestate = GS_FINALE;
@@ -68,7 +68,7 @@ void F_StartFinale (void)
 	S_ChangeMusic(String_View(&current_umapinfo->intermusic), cc_true);
 
 	finaleflat = String_CStr(&current_umapinfo->interbackdrop);
-	finaletext = String_CStr(&current_umapinfo->intertext);
+	finaletext = text;
 
 	finalestage = 0;
 	finalecount = 0;

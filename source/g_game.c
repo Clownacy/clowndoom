@@ -591,7 +591,7 @@ void G_Ticker (void)
 			G_DoCompleted ();
 			break;
 		case ga_victory:
-			F_StartFinale ();
+			F_StartFinale (String_CStr(&current_umapinfo->intertext));
 			break;
 		case ga_worlddone:
 			G_DoWorldDone ();
@@ -1001,12 +1001,12 @@ void G_WorldDone (void)
 	if (secretexit)
 	{
 		if (!String_Empty(&current_umapinfo->intertextsecret))
-			F_StartFinale();
+			F_StartFinale(String_CStr(&current_umapinfo->intertextsecret));
 	}
 	else
 	{
 		if (!String_Empty(&current_umapinfo->intertext))
-			F_StartFinale();
+			F_StartFinale(String_CStr(&current_umapinfo->intertext));
 	}
 }
 
