@@ -1797,10 +1797,11 @@ void WI_initVariables(wbstartstruct_t* wbstartstruct)
 
 	for (i = 0; i < MAXPLAYERS; ++i)
 	{
-		/* TODO: Find a way to fix the '0/0=0' bug without breaking demo compatibility. */
-		kill_percent[i] = wbs->maxkills == 0 ? 0 : plrs[i].skills * 100 / wbs->maxkills;
-		item_percent[i] = wbs->maxitems == 0 ? 0 : plrs[i].sitems * 100 / wbs->maxitems;
-		secret_percent[i] = wbs->maxsecret == 0 ? 0 : plrs[i].ssecret * 100 / wbs->maxsecret;
+		/* Changing this affects demo-compatibility (due to the counting-up animation), so only change this in non-compatibility mode. */
+		const int default_percentage = complevel == COMPLEVEL_CUSTOM ? 100 : 0;
+		kill_percent[i]   = wbs->maxkills  == 0 ? default_percentage : plrs[i].skills  * 100 / wbs->maxkills;
+		item_percent[i]   = wbs->maxitems  == 0 ? default_percentage : plrs[i].sitems  * 100 / wbs->maxitems;
+		secret_percent[i] = wbs->maxsecret == 0 ? default_percentage : plrs[i].ssecret * 100 / wbs->maxsecret;
 	}
 }
 
