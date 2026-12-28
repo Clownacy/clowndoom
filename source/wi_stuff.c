@@ -122,43 +122,43 @@ typedef struct
 /* There is another anim_t used in p_spec. */
 typedef struct
 {
-	animenum_t  type;
+	animenum_t   type;
 
 	/* period in tics between animations */
-	int         period;
+	int          period;
 
 	/* number of animation frames */
-	int         nanims;
+	unsigned int nanims;
 
 	/* location of animation */
-	point_t     loc;
+	point_t      loc;
 
 	/* ALWAYS: n/a, */
 	/* RANDOM: period deviation (<256), */
 	/* LEVEL: level */
-	int         data1;
+	int          data1;
 
 	/* ALWAYS: n/a, */
 	/* RANDOM: random base period, */
 	/* LEVEL: n/a */
-	int         data2;
+	int          data2;
 
 	/* actual graphics for frames of animations */
-	patch_t*    p[3];
+	patch_t*     p[3];
 
 	/* following must be initialized to zero before use! */
 
 	/* next value of bcnt (used in conjunction with period) */
-	int         nexttic;
+	int          nexttic;
 
 	/* last drawn animation frame */
-	int         lastdrawn;
+	int          lastdrawn;
 
 	/* next frame number to animate */
-	int         ctr;
+	unsigned int ctr;
 
 	/* used by RANDOM and LEVEL when animating */
-	int         state;
+	int          state;
 
 } anim_t;
 
@@ -247,7 +247,7 @@ static anim_t epsd2animinfo[] =
 	{ ANIM_ALWAYS, TICRATE/4, 3, {  40,   0 }, 0, 0, {NULL, NULL, NULL}, 0, 0, 0, 0 }
 };
 
-static const int NUMANIMS[NUMEPISODES] =
+static const unsigned int NUMANIMS[NUMEPISODES] =
 {
 	CC_COUNT_OF(epsd0animinfo),
 	CC_COUNT_OF(epsd1animinfo),
@@ -307,7 +307,7 @@ static int              cnt_par;
 static int              cnt_pause;
 
 /* # of commercial levels */
-static int              NUMCMAPS;
+#define NUMCMAPS 32
 
 
 /*      GRAPHICS */
@@ -474,8 +474,8 @@ WI_drawOnLnode
 
 void WI_initAnimatedBack(void)
 {
-	int     i;
-	anim_t *a;
+	unsigned int i;
+	anim_t      *a;
 
 	if (gamemode == commercial)
 		return;
@@ -503,8 +503,8 @@ void WI_initAnimatedBack(void)
 
 void WI_updateAnimatedBack(void)
 {
-	int         i;
-	anim_t*     a;
+	unsigned int i;
+	anim_t*      a;
 
 	if (gamemode == commercial)
 		return;
@@ -554,7 +554,7 @@ void WI_updateAnimatedBack(void)
 
 void WI_drawAnimatedBack(void)
 {
-	int                 i;
+	unsigned int        i;
 	anim_t*             a;
 
 	if (gamemode == commercial)
@@ -567,7 +567,7 @@ void WI_drawAnimatedBack(void)
 	{
 		a = &anims[wbs->epsd][i];
 
-		if (a->ctr >= 0)
+		if (a->ctr != (unsigned int)-1)
 			V_DrawPatch(X_CENTRE(a->loc.x), Y_CENTRE(a->loc.y), SCREEN_FRAMEBUFFER, a->p[a->ctr]);
 	}
 
@@ -623,8 +623,8 @@ WI_drawNum
 	while (digits--)
 	{
 		x -= fontwidth;
-		V_DrawPatch(x, y, SCREEN_FRAMEBUFFER, num[ n % 10 ]);
-		n /= 10;
+		V_DrawPatch(x, y, SCREEN_FRAMEBUFFER, num[ n % CC_COUNT_OF(num) ]);
+		n /= CC_COUNT_OF(num);
 	}
 
 	/* draw a minus sign if necessary */
@@ -1515,10 +1515,10 @@ void WI_Ticker(void)
 
 void WI_loadData(void)
 {
-	int         i;
-	int         j;
-	char        name[9];
-	anim_t*     a;
+	unsigned int i;
+	unsigned int j;
+	char         name[9];
+	anim_t*      a;
 	const char* background_lump_name;
 
 	if (!String_Empty(&current_umapinfo->exitpic))
@@ -1555,7 +1555,6 @@ void WI_loadData(void)
 
 	if (gamemode == commercial)
 	{
-		NUMCMAPS = 32;
 		lnames = (patch_t **) Z_Malloc(sizeof(patch_t*) * NUMCMAPS,
 									   PU_STATIC, NULL);
 		for (i=0 ; i<NUMCMAPS ; i++)
@@ -1610,7 +1609,7 @@ void WI_loadData(void)
 	/* More hacks on minus sign. */
 	wiminus = (patch_t*)W_CacheLumpName("WIMINUS", PU_STATIC);
 
-	for (i=0;i<10;i++)
+	for (i=0;i<CC_COUNT_OF(num);i++)
 	{
 		 /* numbers 0-9 */
 		sprintf(name, "WINUM%u", i);
@@ -1691,12 +1690,12 @@ void WI_loadData(void)
 
 void WI_unloadData(void)
 {
-	int         i;
-	int         j;
+	unsigned int i;
+	unsigned int j;
 
 	Z_ChangeTag(wiminus, PU_CACHE);
 
-	for (i=0 ; i<10 ; i++)
+	for (i=0 ; i<CC_COUNT_OF(num) ; i++)
 		Z_ChangeTag(num[i], PU_CACHE);
 
 	if (gamemode == commercial)
