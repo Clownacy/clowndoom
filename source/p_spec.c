@@ -208,12 +208,12 @@ getSector
 /* twoSided() */
 /* Given the sector number and the line number, */
 /*  it will tell you whether the line is two-sided or not. */
-int
+cc_bool
 twoSided
 ( int   sector,
   int   line )
 {
-	return (sectors[sector].lines[line])->flags & ML_TWOSIDED;
+	return ((sectors[sector].lines[line])->flags & ML_TWOSIDED) != 0;
 }
 
 
@@ -1112,7 +1112,7 @@ void P_UpdateSpecials (void)
 
 
 /* Special Stuff that can not be categorized */
-int EV_DoDonut(line_t*  line)
+cc_bool EV_DoDonut(line_t*  line)
 {
 	sector_t*           s1;
 	sector_t*           s2;
@@ -1123,7 +1123,7 @@ int EV_DoDonut(line_t*  line)
 	floormove_t*        floor;
 
 	secnum = -1;
-	rtn = 0;
+	rtn = cc_false;
 	while ((secnum = P_FindSectorFromLineTag(line,secnum)) >= 0)
 	{
 		s1 = &sectors[secnum];
@@ -1132,7 +1132,7 @@ int EV_DoDonut(line_t*  line)
 		if (s1->specialdata)
 			continue;
 
-		rtn = 1;
+		rtn = cc_true;
 		s2 = getNextSector(s1->lines[0],s1);
 		for (i = 0;i < s2->linecount;i++)
 		{

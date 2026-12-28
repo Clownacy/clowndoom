@@ -34,7 +34,7 @@
 
 
 /* TELEPORTATION */
-int
+cc_bool
 EV_Teleport
 ( line_t*       line,
   int           side,
@@ -53,12 +53,12 @@ EV_Teleport
 
 	/* don't teleport missiles */
 	if (thing->flags & MF_MISSILE)
-		return 0;
+		return cc_false;
 
 	/* Don't teleport if hit back of line, */
 	/*  so you can get out of teleporter. */
 	if (side == 1)
-		return 0;
+		return cc_false;
 
 
 	tag = line->tag;
@@ -91,7 +91,7 @@ EV_Teleport
 				oldz = thing->z;
 
 				if (!P_TeleportMove (thing, m->x, m->y))
-					return 0;
+					return cc_false;
 
 				/* Final Doom-specific bug: teleporters do not set the Z coordinate. */
 				if (complevel != COMPLEVEL_FINAL_DOOM)
@@ -116,10 +116,10 @@ EV_Teleport
 
 				thing->angle = m->angle;
 				thing->momx = thing->momy = thing->momz = 0;
-				return 1;
+				return cc_true;
 			}
 		}
 	}
-	return 0;
+	return cc_false;
 }
 

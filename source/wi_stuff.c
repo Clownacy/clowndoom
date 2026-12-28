@@ -1525,17 +1525,14 @@ void WI_loadData(void)
 	{
 		background_lump_name = String_CStr(&current_umapinfo->exitpic);
 	}
+	else if (gamemission == doom && wbs->epsd < 3)
+	{
+		sprintf(name, "WIMAP%d", wbs->epsd);
+		background_lump_name = name;
+	}
 	else
 	{
-		if (gamemission == doom && wbs->epsd < 3)
-		{
-			sprintf(name, "WIMAP%d", wbs->epsd);
-			background_lump_name = name;
-		}
-		else
-		{
-			background_lump_name = "INTERPIC";
-		}
+		background_lump_name = "INTERPIC";
 	}
 
 	/* background */

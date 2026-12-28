@@ -65,7 +65,7 @@ P_CrossSpecialLine
 
 void    P_PlayerInSpecialSector (player_t* player);
 
-int
+cc_bool
 twoSided
 ( int           sector,
   int           line );
@@ -110,7 +110,7 @@ getNextSector
 
 
 /* SPECIAL */
-int EV_DoDonut(line_t* line);
+cc_bool EV_DoDonut(line_t* line);
 
 
 
@@ -301,7 +301,7 @@ extern plat_t*  activeplats[MAXPLATS];
 
 void    T_PlatRaise(plat_t*     plat);
 
-int
+cc_bool
 EV_DoPlat
 ( line_t*       line,
   plattype_e    type,
@@ -358,12 +358,12 @@ EV_VerticalDoor
 ( line_t*       line,
   mobj_t*       thing );
 
-int
+cc_bool
 EV_DoDoor
 ( line_t*       line,
   vldoor_e      type );
 
-int
+cc_bool
 EV_DoLockedDoor
 ( line_t*       line,
   vldoor_e      type,
@@ -503,7 +503,7 @@ typedef struct
 
 extern ceiling_t*       activeceilings[MAXCEILINGS];
 
-int
+cc_bool
 EV_DoCeiling
 ( line_t*       line,
   ceiling_e     type );
@@ -511,7 +511,7 @@ EV_DoCeiling
 void    T_MoveCeiling (ceiling_t* ceiling);
 void    P_AddActiveCeiling(ceiling_t* c);
 void    P_RemoveActiveCeiling(ceiling_t* c);
-int     EV_CeilingCrushStop(line_t* line);
+cc_bool EV_CeilingCrushStop(line_t* line);
 void    P_ActivateInStasisCeiling(line_t* line);
 
 
@@ -599,12 +599,12 @@ T_MovePlane
   int           floorOrCeiling,
   int           direction );
 
-int
+cc_bool
 EV_BuildStairs
 ( line_t*       line,
   stair_e       type );
 
-int
+cc_bool
 EV_DoFloor
 ( line_t*       line,
   floor_e       floortype );
@@ -612,7 +612,7 @@ EV_DoFloor
 void T_MoveFloor( floormove_t* floor);
 
 /* P_TELEPT */
-int
+cc_bool
 EV_Teleport
 ( line_t*       line,
   int           side,

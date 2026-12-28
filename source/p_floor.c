@@ -242,7 +242,7 @@ void T_MoveFloor(floormove_t* floor)
 }
 
 /* HANDLE FLOOR TYPES */
-int
+cc_bool
 EV_DoFloor
 ( line_t*       line,
   floor_e       floortype )
@@ -254,7 +254,7 @@ EV_DoFloor
 	floormove_t*        floor;
 
 	secnum = -1;
-	rtn = 0;
+	rtn = cc_false;
 	while ((secnum = P_FindSectorFromLineTag(line,secnum)) >= 0)
 	{
 		sec = &sectors[secnum];
@@ -264,7 +264,7 @@ EV_DoFloor
 			continue;
 
 		/* new floor thinker */
-		rtn = 1;
+		rtn = cc_true;
 		floor = (floormove_t*)Z_Malloc (sizeof(*floor), PU_LEVEL, NULL);
 		P_AddThinker (&floor->thinker);
 		sec->specialdata = floor;
@@ -434,7 +434,7 @@ EV_DoFloor
 
 
 /* BUILD A STAIRCASE! */
-int
+cc_bool
 EV_BuildStairs
 ( line_t*       line,
   stair_e       type )
@@ -456,7 +456,7 @@ EV_BuildStairs
 	fixed_t             speed;
 
 	secnum = -1;
-	rtn = 0;
+	rtn = cc_false;
 	while ((secnum = P_FindSectorFromLineTag(line,secnum)) >= 0)
 	{
 		sec = &sectors[secnum];
@@ -466,7 +466,7 @@ EV_BuildStairs
 			continue;
 
 		/* new floor thinker */
-		rtn = 1;
+		rtn = cc_true;
 		floor = (floormove_t*)Z_Malloc (sizeof(*floor), PU_LEVEL, NULL);
 		P_AddThinker (&floor->thinker);
 		sec->specialdata = floor;

@@ -123,7 +123,7 @@ void T_PlatRaise(plat_t* plat)
 
 /* Do Platforms */
 /*  "amount" is only used for SOME platforms. */
-int
+cc_bool
 EV_DoPlat
 ( line_t*       line,
   plattype_e    type,
@@ -135,7 +135,7 @@ EV_DoPlat
 	sector_t*   sec;
 
 	secnum = -1;
-	rtn = 0;
+	rtn = cc_false;
 
 
 	/*  Activate all <type> plats that are in_stasis */
@@ -157,7 +157,7 @@ EV_DoPlat
 			continue;
 
 		/* Find lowest & highest floors around sector */
-		rtn = 1;
+		rtn = cc_true;
 		plat = (plat_t*)Z_Malloc( sizeof(*plat), PU_LEVEL, NULL);
 		P_AddThinker(&plat->thinker);
 

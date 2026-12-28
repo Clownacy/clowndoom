@@ -157,18 +157,18 @@ void T_MoveCeiling (ceiling_t* ceiling)
 
 /* EV_DoCeiling */
 /* Move a ceiling up/down and all around! */
-int
+cc_bool
 EV_DoCeiling
 ( line_t*       line,
   ceiling_e     type )
 {
 	int         secnum;
-	int         rtn;
+	cc_bool     rtn;
 	sector_t*   sec;
 	ceiling_t*  ceiling;
 
 	secnum = -1;
-	rtn = 0;
+	rtn = cc_false;
 
 	/*  Reactivate in-stasis ceilings...for certain types. */
 	switch(type)
@@ -188,7 +188,7 @@ EV_DoCeiling
 			continue;
 
 		/* new door thinker */
-		rtn = 1;
+		rtn = cc_true;
 		ceiling = (ceiling_t*)Z_Malloc (sizeof(*ceiling), PU_LEVEL, NULL);
 		P_AddThinker (&ceiling->thinker);
 		sec->specialdata = ceiling;
@@ -293,12 +293,12 @@ void P_ActivateInStasisCeiling(line_t* line)
 
 /* EV_CeilingCrushStop */
 /* Stop a ceiling from crushing! */
-int     EV_CeilingCrushStop(line_t      *line)
+cc_bool     EV_CeilingCrushStop(line_t      *line)
 {
 	int         i;
 	int         rtn;
 
-	rtn = 0;
+	rtn = cc_false;
 	for (i = 0;i < MAXCEILINGS;i++)
 	{
 		if (activeceilings[i]
@@ -308,7 +308,7 @@ int     EV_CeilingCrushStop(line_t      *line)
 			activeceilings[i]->olddirection = activeceilings[i]->direction;
 			activeceilings[i]->thinker.function.acv = (actionf_v)NULL;
 			activeceilings[i]->direction = 0;           /* in-stasis */
-			rtn = 1;
+			rtn = cc_true;
 		}
 	}
 

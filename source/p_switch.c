@@ -35,7 +35,7 @@
 
 
 /* CHANGE THE TEXTURE OF A WALL SWITCH TO ITS OPPOSITE */
-switchlist_t alphSwitchList[] =
+static const switchlist_t alphSwitchList[] =
 {
 	/* Doom shareware episode 1 switches */
 	{"SW1BRCOM", "SW2BRCOM",     1},
@@ -86,8 +86,9 @@ switchlist_t alphSwitchList[] =
 	{"\0",       "\0",           0}
 };
 
-int             switchlist[MAXSWITCHES * 2];
-int             numswitches;
+static int      switchlist[MAXSWITCHES * 2];
+static int      numswitches;
+
 button_t        buttonlist[MAXBUTTONS];
 
 /* P_InitSwitchList */

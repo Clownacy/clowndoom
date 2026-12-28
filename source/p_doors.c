@@ -200,7 +200,7 @@ void T_VerticalDoor (vldoor_t* door)
 /* EV_DoLockedDoor */
 /* Move a locked door up/down */
 
-int
+cc_bool
 EV_DoLockedDoor
 ( line_t*       line,
   vldoor_e      type,
@@ -211,44 +211,44 @@ EV_DoLockedDoor
 	p = thing->player;
 
 	if (!p)
-		return 0;
+		return cc_false;
 
 	switch(line->special)
 	{
 	case 99:  /* Blue Lock */
 	case 133:
 		if ( !p )
-			return 0;
+			return cc_false;
 		if (!p->cards[it_bluecard] && !p->cards[it_blueskull])
 		{
 			p->message = PD_BLUEO;
 			S_StartSound(NULL,sfx_oof);
-			return 0;
+			return cc_false;
 		}
 		break;
 
 	case 134: /* Red Lock */
 	case 135:
 		if ( !p )
-			return 0;
+			return cc_false;
 		if (!p->cards[it_redcard] && !p->cards[it_redskull])
 		{
 			p->message = PD_REDO;
 			S_StartSound(NULL,sfx_oof);
-			return 0;
+			return cc_false;
 		}
 		break;
 
 	case 136: /* Yellow Lock */
 	case 137:
 		if ( !p )
-			return 0;
+			return cc_false;
 		if (!p->cards[it_yellowcard] &&
 			!p->cards[it_yellowskull])
 		{
 			p->message = PD_YELLOWO;
 			S_StartSound(NULL,sfx_oof);
-			return 0;
+			return cc_false;
 		}
 		break;
 	}
@@ -257,7 +257,7 @@ EV_DoLockedDoor
 }
 
 
-int
+cc_bool
 EV_DoDoor
 ( line_t*       line,
   vldoor_e      type )
@@ -267,7 +267,7 @@ EV_DoDoor
 	vldoor_t*   door;
 
 	secnum = -1;
-	rtn = 0;
+	rtn = cc_false;
 
 	while ((secnum = P_FindSectorFromLineTag(line,secnum)) >= 0)
 	{
@@ -277,7 +277,7 @@ EV_DoDoor
 
 
 		/* new door thinker */
-		rtn = 1;
+		rtn = cc_true;
 		door = (vldoor_t*)Z_Malloc (sizeof(*door), PU_LEVEL, NULL);
 		P_AddThinker (&door->thinker);
 		sec->specialdata = door;
