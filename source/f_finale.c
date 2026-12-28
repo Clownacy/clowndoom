@@ -193,7 +193,7 @@ typedef struct
 	mobjtype_t  type;
 } castinfo_t;
 
-castinfo_t      castorder[] = {
+static const castinfo_t      castorder[] = {
 	{CC_ZOMBIE, MT_POSSESSED},
 	{CC_SHOTGUN, MT_SHOTGUY},
 	{CC_HEAVY, MT_CHAINGUY},
