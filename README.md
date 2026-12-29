@@ -63,6 +63,8 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
   effect for the light amplification visor from the Press Release Pre-Beta.
 - `screen_width` - The screen's horizontal resolution. The maximum is 5040.
 - `screen_height` - The screen's vertical resolution. The maximum is 1800.
+- `automatic_resolution` - Makes the resolution match the size of the window;
+  overrides the above two options.
 - `hud_scale` - Multiplies the size of the user interface. 1 renders elements
   at their native resolutions, 2 renders them at double their resolution,
   etc. The maximum value is 9.
