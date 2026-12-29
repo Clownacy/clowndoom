@@ -21,6 +21,8 @@
 #ifndef __F_WIPE_H__
 #define __F_WIPE_H__
 
+#include "doomdef.h"
+
 /*                       SCREEN WIPE PACKAGE */
 
 enum
@@ -36,6 +38,6 @@ enum
 
 void wipe_StartScreen(void);
 void wipe_EndScreen(void);
-int wipe_ScreenWipe(int wipeno, int ticks);
+cc_bool wipe_ScreenWipe(int wipeno, int ticks);
 
 #endif

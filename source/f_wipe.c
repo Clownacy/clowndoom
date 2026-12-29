@@ -35,24 +35,24 @@
 #define PIXELS_PER_COLUMN (2 * MELT_SCALE)
 
 /* when zero, stop the wipe */
-static cc_bool go = 0;
+static cc_bool go = cc_false;
 
 static colourindex_t*    wipe_scr_start;
 static colourindex_t*    wipe_scr_end;
 static colourindex_t*    wipe_scr;
 
 
-static int
+static cc_bool
 wipe_initColorXForm
 ( int   ticks )
 {
 	(void)ticks;
 
 	memcpy(wipe_scr, wipe_scr_start, SCREENWIDTH*SCREENHEIGHT*sizeof(colourindex_t));
-	return 0;
+	return cc_false;
 }
 
-static int
+static cc_bool
 wipe_doColorXForm
 ( int   ticks )
 {
@@ -99,7 +99,7 @@ wipe_doColorXForm
 
 static int     y[MAXIMUM_SCREENWIDTH];
 
-static int
+static cc_bool
 wipe_initMelt
 ( int   ticks )
 {
@@ -123,10 +123,10 @@ wipe_initMelt
 	for (i=0;i<SCREENWIDTH;i++)
 		y[i] *= MELT_SCALE;
 
-	return 0;
+	return cc_false;
 }
 
-static int
+static cc_bool
 wipe_doMelt
 ( int   ticks )
 {
@@ -186,13 +186,13 @@ void wipe_EndScreen(void)
 	memcpy(screens[SCREEN_FRAMEBUFFER], wipe_scr_start, SCREENWIDTH*SCREENHEIGHT*sizeof(colourindex_t)); /* restore start scr. */
 }
 
-int
+cc_bool
 wipe_ScreenWipe
 ( int   wipeno,
   int   ticks )
 {
-	int rc;
-	static int (* const wipes[][2])(int) =
+	cc_bool rc;
+	static cc_bool (* const wipes[][2])(int) =
 	{
 		{wipe_initColorXForm, wipe_doColorXForm},
 		{wipe_initMelt, wipe_doMelt}
@@ -201,7 +201,7 @@ wipe_ScreenWipe
 	/* initial stuff */
 	if (!go)
 	{
-		go = 1;
+		go = cc_true;
 		/*wipe_scr = (lighttable_t*) Z_Malloc(SCREENWIDTH*SCREENHEIGHT*sizeof(lighttable_t), PU_STATIC, NULL);*/ /* DEBUG */
 		wipe_scr = screens[SCREEN_FRAMEBUFFER];
 		wipes[wipeno][0](ticks);
@@ -213,7 +213,7 @@ wipe_ScreenWipe
 
 	/* final stuff */
 	if (rc)
-		go = 0;
+		go = cc_false;
 
 	return !go;
 }
