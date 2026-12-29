@@ -148,7 +148,7 @@ R_FindPlane
 	check->maxy = -1;
 
 	for (i = 0; i < CC_COUNT_OF(check->top); ++i)
-		check->top[i] = INT_MAX;
+		check->top[i] = SHRT_MAX;
 
 	return check;
 }
@@ -191,7 +191,7 @@ R_CheckPlane
 	}
 
 	for (x=intrl ; x<= intrh ; x++)
-		if (pl->top[x] != INT_MAX)
+		if (pl->top[x] != SHRT_MAX)
 			break;
 
 	if (x > intrh)
@@ -218,7 +218,7 @@ R_CheckPlane
 	pl->maxy = -1;
 
 	for (i = 0; i < CC_COUNT_OF(pl->top); ++i)
-		pl->top[i] = INT_MAX;
+		pl->top[i] = SHRT_MAX;
 
 	return pl;
 }
@@ -304,8 +304,8 @@ void R_DrawPlanes (void)
 
 		planezlight = zlight[light];
 
-		pl->top[pl->maxx+1] = INT_MAX;
-		pl->top[pl->minx-1] = INT_MAX;
+		pl->top[pl->maxx+1] = SHRT_MAX;
+		pl->top[pl->minx-1] = SHRT_MAX;
 
 		stop = pl->maxx + 1;
 

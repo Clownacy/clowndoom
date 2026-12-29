@@ -435,15 +435,15 @@ typedef struct
 
   /* leave pads for [minx-1]/[maxx+1] */
 
-  int     pad1;
+  short   pad1;
   /* Here lies the rub for all */
   /*  dynamic resize/change of resolution. */
-  int     top[MAXIMUM_SCREENWIDTH];
-  int     pad2;
-  int     pad3;
+  short   top[MAXIMUM_SCREENWIDTH];
+  short   pad2;
+  short   pad3;
   /* See above. */
-  int     bottom[MAXIMUM_SCREENWIDTH];
-  int     pad4;
+  short   bottom[MAXIMUM_SCREENWIDTH];
+  short   pad4;
 
 } visplane_t;
 
