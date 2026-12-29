@@ -66,7 +66,7 @@ P_SetMobjState
 		/* Modified handling. */
 		/* Call action functions when the state is set */
 		if (st->action.acp1)
-			st->action.acp1(mobj);
+			st->action.acp1((thinker_t*)mobj);
 
 		state = st->nextstate;
 	} while (!mobj->tics);
@@ -422,7 +422,7 @@ void P_MobjThinker (mobj_t* mobj)
 		P_XYMovement (mobj);
 
 		/* FIXME: decent NOP/NULL/Nil function pointer please. */
-		if (mobj->thinker.function.acv == (actionf_v) (-1))
+		if (mobj->thinker.function.acv == ACV_PENDING_DELETION)
 			return;             /* mobj was removed */
 	}
 	if ( (mobj->z != mobj->floorz)
@@ -431,7 +431,7 @@ void P_MobjThinker (mobj_t* mobj)
 		P_ZMovement (mobj);
 
 		/* FIXME: decent NOP/NULL/Nil function pointer please. */
-		if (mobj->thinker.function.acv == (actionf_v) (-1))
+		if (mobj->thinker.function.acv == ACV_PENDING_DELETION)
 			return;             /* mobj was removed */
 	}
 

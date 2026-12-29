@@ -306,7 +306,7 @@ cc_bool     EV_CeilingCrushStop(line_t      *line)
 			&& (activeceilings[i]->direction != 0))
 		{
 			activeceilings[i]->olddirection = activeceilings[i]->direction;
-			activeceilings[i]->thinker.function.acv = (actionf_v)NULL;
+			activeceilings[i]->thinker.function.acv = ACV_BLANK;
 			activeceilings[i]->direction = 0;           /* in-stasis */
 			rtn = cc_true;
 		}

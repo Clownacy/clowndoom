@@ -408,7 +408,7 @@ size_t P_ArchiveSpecials (unsigned char* const buffer, size_t index)
 				continue; \
 			}
 
-		if (th->function.acv == (actionf_v)NULL)
+		if (th->function.acv == ACV_BLANK)
 		{
 			for (i = 0; i < MAXCEILINGS;i++)
 				if (activeceilings[i] == (ceiling_t *)th)

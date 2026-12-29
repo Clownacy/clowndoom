@@ -23,20 +23,25 @@
 #ifndef __D_THINK__
 #define __D_THINK__
 
+struct thinker_s;
+struct player_s;
+struct pspdef_s;
 
+#define ACV_BLANK            ((actionf_v)NULL)
+#define ACV_PENDING_DELETION ((actionf_v)-1)
 
 /* Experimental stuff. */
 /* To compile this as "ANSI C with classes" */
 /*  we will need to handle the various */
 /*  action functions cleanly. */
 typedef  void (*actionf_v)();
-typedef  void (*actionf_p1)( void* );
-typedef  void (*actionf_p2)( void*, void* );
+typedef  void (*actionf_p1)( struct thinker_s* );
+typedef  void (*actionf_p2)( struct player_s*, struct pspdef_s* );
 
 typedef union
 {
-  actionf_p1    acp1;
   actionf_v     acv;
+  actionf_p1    acp1;
   actionf_p2    acp2;
 
 } actionf_t;
