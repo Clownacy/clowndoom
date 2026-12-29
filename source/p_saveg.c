@@ -36,12 +36,12 @@ size_t P_ArchivePlayers (unsigned char* const buffer, size_t index)
 	int         j;
 	player_t*   dest;
 
+	PADSAVEP();
+
 	for (i=0 ; i<MAXPLAYERS ; i++)
 	{
 		if (!playeringame[i])
 			continue;
-
-		PADSAVEP();
 
 		if (buffer != NULL)
 		{
@@ -71,12 +71,12 @@ size_t P_UnArchivePlayers (const unsigned char* const buffer, size_t index)
 	int         i;
 	int         j;
 
+	PADSAVEP();
+
 	for (i=0 ; i<MAXPLAYERS ; i++)
 	{
 		if (!playeringame[i])
 			continue;
-
-		PADSAVEP();
 
 		players[i] = *(player_t*)&buffer[index];
 		index += sizeof(player_t);
@@ -109,6 +109,8 @@ size_t P_ArchiveWorld (unsigned char* const buffer, size_t index)
 	line_t*             li;
 	side_t*             si;
 	short*              put;
+
+	PADSAVEP();
 
 	put = buffer == NULL ? NULL : (short *)&buffer[index];
 
@@ -177,6 +179,8 @@ size_t P_UnArchiveWorld (const unsigned char* const buffer, size_t index)
 	side_t*             si;
 	short*              get;
 
+	PADSAVEP();
+
 	get = (short *)&buffer[index];
 
 	/* do sectors */
@@ -229,6 +233,8 @@ size_t P_ArchiveThinkers (unsigned char* const buffer, size_t index)
 	mobj_t*             mobj;
 	size_t              total_mobjs;
 
+	PADSAVEP();
+
 	total_mobjs = 0;
 
 	/* temporarily replace the prev pointer with an index into the thinker list */
@@ -239,7 +245,6 @@ size_t P_ArchiveThinkers (unsigned char* const buffer, size_t index)
 	if (buffer != NULL)
 		*(size_t*)&buffer[index] = total_mobjs;
 	index += sizeof(size_t);
-	PADSAVEP();
 
 	/* save off the current thinkers */
 	for (th = thinkercap.next ; th != &thinkercap ; th=th->next)
@@ -285,6 +290,8 @@ size_t P_UnArchiveThinkers (const unsigned char* const buffer, size_t index)
 	thinker_t*          next;
 	size_t              total_mobjs;
 
+	PADSAVEP();
+
 	/* remove all the current thinkers */
 	currentthinker = thinkercap.next;
 	while (currentthinker != &thinkercap)
@@ -302,7 +309,6 @@ size_t P_UnArchiveThinkers (const unsigned char* const buffer, size_t index)
 
 	total_mobjs = *(size_t*)&buffer[index];
 	index += sizeof(size_t);
-	PADSAVEP();
 
 	if (total_mobjs != 0)
 	{
@@ -381,6 +387,8 @@ size_t P_ArchiveSpecials (unsigned char* const buffer, size_t index)
 	thinker_t*          th;
 	int                 i;
 
+	PADSAVEP();
+
 	/* save off the current thinkers */
 	for (th = thinkercap.next ; th != &thinkercap ; th=th->next)
 	{
@@ -433,6 +441,7 @@ size_t P_ArchiveSpecials (unsigned char* const buffer, size_t index)
 	if (buffer != NULL)
 		buffer[index] = tc_endspecials;
 	++index;
+	PADSAVEP();
 	return index;
 }
 
@@ -440,12 +449,13 @@ size_t P_ArchiveSpecials (unsigned char* const buffer, size_t index)
 /* P_UnArchiveSpecials */
 size_t P_UnArchiveSpecials (const unsigned char* const buffer, size_t index)
 {
+	PADSAVEP();
+
 	/* read in saved thinkers */
 	while (1)
 	{
 		#define UNARCHIVE_SPECIAL(TYPE) \
 			TYPE *special; \
-			PADSAVEP(); \
 			special = (TYPE*)Z_Malloc (sizeof(*special), PU_LEVEL, NULL); \
 			*special = *(TYPE*)&buffer[index]; \
 			index += sizeof(*special); \
@@ -453,6 +463,7 @@ size_t P_UnArchiveSpecials (const unsigned char* const buffer, size_t index)
 			P_AddThinker (&special->thinker)
 
 		const specials_e tclass = (specials_e)buffer[index++];
+		PADSAVEP();
 		switch (tclass)
 		{
 		case tc_endspecials:
