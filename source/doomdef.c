@@ -24,6 +24,7 @@
 /* Location for any defines turned variables. */
 
 int SCREENWIDTH = ORIGINAL_SCREEN_WIDTH, SCREENHEIGHT = ORIGINAL_SCREEN_HEIGHT;
+int automatic_resolution = 0;
 
 /* Try to keep this to powers of two to prevent rounding errors. */
 int HUD_SCALE = 1;

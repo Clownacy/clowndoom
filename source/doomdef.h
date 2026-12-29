@@ -86,6 +86,7 @@ typedef enum
 #define ORIGINAL_SCREEN_HEIGHT 200
 
 extern int SCREENWIDTH, SCREENHEIGHT;
+extern int automatic_resolution;
 
 #ifdef LOW_END
 #define MAXIMUM_RESOLUTION_SCALE 1

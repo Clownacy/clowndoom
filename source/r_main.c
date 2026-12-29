@@ -464,6 +464,55 @@ void R_InitTables (void)
 
 
 
+static double FOV_RadiansToLinear(const double radians)
+{
+	return tan(radians / 2.0);
+}
+
+static double FOV_LinearToRadians(const double linear)
+{
+	return atan(linear) * 2.0;
+}
+
+static double FOV_DegreesToLinear(const unsigned int degrees)
+{
+	return FOV_RadiansToLinear(CC_DEGREE_TO_RADIAN(degrees));
+}
+
+static unsigned int FOV_LinearToDegrees(const double linear)
+{
+	return (unsigned int)CC_RADIAN_TO_DEGREE(FOV_LinearToRadians(linear));
+}
+
+static unsigned int FOV_Scale(const unsigned int fov, const double scale)
+{
+	return FOV_LinearToDegrees(FOV_DegreesToLinear(fov) * scale);
+}
+
+void R_InitFieldOfView(void)
+{
+	/* Generate various values which are related to the field-of-view and aspect-ratio. */
+	const double original_aspect_ratio = (double)ORIGINAL_SCREEN_WIDTH / ORIGINAL_SCREEN_HEIGHT;
+	const double new_aspect_ratio = (double)SCREENWIDTH / SCREENHEIGHT;
+
+	const unsigned int original_vertical_fov = 64; /* Absolutely disgusting! */
+	const unsigned int original_horizontal_fov = FOV_Scale(original_vertical_fov, original_aspect_ratio);
+
+	const unsigned int new_vertical_fov = field_of_view;
+	const unsigned int new_horizontal_fov = FOV_Scale(new_vertical_fov, new_aspect_ratio);
+
+	horizontal_fov_correction = FRACUNIT * FOV_DegreesToLinear(original_horizontal_fov) / FOV_DegreesToLinear(new_horizontal_fov);
+	vertical_fov_correction = FRACUNIT * FOV_DegreesToLinear(original_vertical_fov) / FOV_DegreesToLinear(new_vertical_fov);
+
+	field_of_view_angles = FINEANGLES * new_horizontal_fov / 360;
+
+	light_x_scale = FixedMul((1 << 12) / LIGHTINGRESOLUTIONSCALE, (SCREENWIDTH << FRACBITS) / ORIGINAL_SCREEN_WIDTH);
+	light_y_scale = FixedMul((1 << 12) / LIGHTINGRESOLUTIONSCALE, (SCREENHEIGHT << FRACBITS) / ORIGINAL_SCREEN_HEIGHT);
+	light_y_scale = VERTICAL_FOV_CORRECTION(light_y_scale);
+}
+
+
+
 /* R_InitTextureMapping */
 void R_InitTextureMapping (void)
 {
@@ -571,25 +620,16 @@ void R_InitLightTables (void)
 cc_bool         setsizeneeded;
 int             setblocks;
 int             setdetail;
-int             setscreenwidth;
-int             setscreenheight;
-int             sethudscale;
 
 
 void
 R_SetViewSize
 ( int           blocks,
-  int           detail,
-  int           new_screen_width,
-  int           new_screen_height,
-  int           new_hud_scale )
+  int           detail )
 {
 	setsizeneeded = cc_true;
 	setblocks = blocks;
 	setdetail = detail;
-	setscreenwidth = new_screen_width;
-	setscreenheight = new_screen_height;
-	sethudscale = new_hud_scale;
 }
 
 
@@ -605,14 +645,8 @@ void R_ExecuteSetViewSize (void)
 
 	setsizeneeded = cc_false;
 
-	/* TODO: These really should be moved somewhere else, somewhere higher-level. */
-	SCREENWIDTH = setscreenwidth;
-	SCREENHEIGHT = setscreenheight;
-	HUD_SCALE = sethudscale;
-
 	ST_setRefreshPending();
 	AM_resolutionChanged();
-	I_RenderSizeChanged();
 	V_ClearScreen(SCREEN_STATUS_BAR);
 
 	switch (setblocks)
@@ -729,55 +763,9 @@ void R_ExecuteSetViewSize (void)
 }
 
 
-static double FOV_RadiansToLinear(const double radians)
-{
-	return tan(radians / 2.0);
-}
-
-static double FOV_LinearToRadians(const double linear)
-{
-	return atan(linear) * 2.0;
-}
-
-static double FOV_DegreesToLinear(const unsigned int degrees)
-{
-	return FOV_RadiansToLinear(CC_DEGREE_TO_RADIAN(degrees));
-}
-
-static unsigned int FOV_LinearToDegrees(const double linear)
-{
-	return (unsigned int)CC_RADIAN_TO_DEGREE(FOV_LinearToRadians(linear));
-}
-
-static unsigned int FOV_Scale(const unsigned int fov, const double scale)
-{
-	return FOV_LinearToDegrees(FOV_DegreesToLinear(fov) * scale);
-}
-
 /* R_Init */
 void R_Init (void)
 {
-	{
-		/* Generate various values which are related to the field-of-view and aspect-ratio. */
-		const double original_aspect_ratio = (double)ORIGINAL_SCREEN_WIDTH / ORIGINAL_SCREEN_HEIGHT;
-		const double new_aspect_ratio = (double)SCREENWIDTH / SCREENHEIGHT;
-
-		const unsigned int original_vertical_fov = 64; /* Absolutely disgusting! */
-		const unsigned int original_horizontal_fov = FOV_Scale(original_vertical_fov, original_aspect_ratio);
-
-		const unsigned int new_vertical_fov = field_of_view;
-		const unsigned int new_horizontal_fov = FOV_Scale(new_vertical_fov, new_aspect_ratio);
-
-		horizontal_fov_correction = FRACUNIT * FOV_DegreesToLinear(original_horizontal_fov) / FOV_DegreesToLinear(new_horizontal_fov);
-		vertical_fov_correction = FRACUNIT * FOV_DegreesToLinear(original_vertical_fov) / FOV_DegreesToLinear(new_vertical_fov);
-
-		field_of_view_angles = FINEANGLES * new_horizontal_fov / 360;
-	}
-
-	light_x_scale = FixedMul((1 << 12) / LIGHTINGRESOLUTIONSCALE, (SCREENWIDTH << FRACBITS) / ORIGINAL_SCREEN_WIDTH);
-	light_y_scale = FixedMul((1 << 12) / LIGHTINGRESOLUTIONSCALE, (SCREENHEIGHT << FRACBITS) / ORIGINAL_SCREEN_HEIGHT);
-	light_y_scale = VERTICAL_FOV_CORRECTION(light_y_scale);
-
 	R_InitData ();
 	I_Info ("\nR_InitData");
 	R_InitPointToAngle ();
@@ -786,9 +774,11 @@ void R_Init (void)
 	/* viewwidth / viewheight / detailLevel are set by the defaults */
 	I_Info ("\nR_InitTables");
 
-	R_SetViewSize (screenblocks, detailLevel, SCREENWIDTH, SCREENHEIGHT, HUD_SCALE);
+	R_SetViewSize (screenblocks, detailLevel);
 	R_InitPlanes ();
 	I_Info ("\nR_InitPlanes");
+	R_InitFieldOfView ();
+	I_Info ("\nR_InitFieldOfView");
 	R_InitLightTables ();
 	I_Info ("\nR_InitLightTables");
 	R_InitSkyMap ();

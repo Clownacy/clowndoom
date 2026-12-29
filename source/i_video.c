@@ -31,6 +31,7 @@
 #include "m_argv.h"
 #include "d_main.h"
 #include "m_misc.h"
+#include "r_main.h"
 
 #include "doomdef.h"
 
@@ -192,27 +193,42 @@ void I_SetPalette (palette_t* const palette, const size_t total_palettes)
 	}
 }
 
-
 static void OutputSizeChanged(const size_t width, const size_t height, const cc_bool aspect_ratio_correction)
 {
-	const size_t aspect_ratio_w = SCREENWIDTH;
-	const size_t aspect_ratio_h = aspect_ratio_correction ? SCREENHEIGHT * 6 / 5 : SCREENHEIGHT;
-	const size_t alternate_width = height * aspect_ratio_w / aspect_ratio_h;
-	const size_t alternate_height = width * aspect_ratio_h / aspect_ratio_w;
-
-	if (width >= alternate_width)
+	if (automatic_resolution)
 	{
-		output_width = alternate_width;
-		output_height = height;
+		output_width = SCREENWIDTH = width;
+		output_height = SCREENHEIGHT = height;
+
+		if (aspect_ratio_correction)
+			SCREENHEIGHT = height * 5 / 6;
+
+		R_InitFieldOfView ();
+		R_InitLightTables ();
+
+		R_SetViewSize (screenblocks, detailLevel);
 	}
 	else
 	{
-		output_width = width;
-		output_height = alternate_height;
-	}
+		const size_t aspect_ratio_w = SCREENWIDTH;
+		const size_t aspect_ratio_h = aspect_ratio_correction ? SCREENHEIGHT * 6 / 5 : SCREENHEIGHT;
+		const size_t alternate_width = height * aspect_ratio_w / aspect_ratio_h;
+		const size_t alternate_height = width * aspect_ratio_h / aspect_ratio_w;
 
-	offset_x = (width - output_width) / 2;
-	offset_y = (height - output_height) / 2;
+		if (width >= alternate_width)
+		{
+			output_width = alternate_width;
+			output_height = height;
+		}
+		else
+		{
+			output_width = width;
+			output_height = alternate_height;
+		}
+
+		offset_x = (width - output_width) / 2;
+		offset_y = (height - output_height) / 2;
+	}
 
 	I_RenderSizeChanged();
 }
