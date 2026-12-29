@@ -72,6 +72,9 @@ extern int full_colour;
 extern int prototype_light_amplification_visor_effect;
 extern int automap_stats;
 extern int maximum_messages;
+extern int initial_screen_width;
+extern int initial_screen_height;
+extern int initial_hud_scale;
 
 extern int musicVolume;
 extern int sfxVolume;

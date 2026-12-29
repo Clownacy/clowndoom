@@ -192,6 +192,7 @@ int             automap_stats = 0;
 int             maximum_messages = 1;
 int             initial_screen_width = ORIGINAL_SCREEN_WIDTH;
 int             initial_screen_height = ORIGINAL_SCREEN_HEIGHT;
+int             initial_hud_scale = 8;
 
 int             musicVolume = 8;
 int             sfxVolume = 8;
@@ -278,7 +279,7 @@ static const default_t       defaults[] =
 	{"automatic_resolution",&automatic_resolution, cc_false},
 	{"screen_width",&initial_screen_width, cc_false},
 	{"screen_height",&initial_screen_height, cc_false},
-	{"hud_scale",&HUD_SCALE, cc_false},
+	{"hud_scale",&initial_hud_scale, cc_false},
 	{"field_of_view",&field_of_view, cc_false},
 
 	/* Audio */
@@ -408,7 +409,7 @@ void M_LoadDefaults (void)
 	/* Clamp options to sane values. */
 	SCREENWIDTH  = CC_CLAMP(ORIGINAL_SCREEN_WIDTH,  MAXIMUM_SCREENWIDTH,  initial_screen_width);
 	SCREENHEIGHT = CC_CLAMP(ORIGINAL_SCREEN_HEIGHT, MAXIMUM_SCREENHEIGHT, initial_screen_height);
-	HUD_SCALE = CC_CLAMP(1, CC_MIN(SCREENWIDTH / ORIGINAL_SCREEN_WIDTH, SCREENHEIGHT / ORIGINAL_SCREEN_HEIGHT), HUD_SCALE);
+	HUD_SCALE = CC_CLAMP(1, CC_MIN(SCREENWIDTH / ORIGINAL_SCREEN_WIDTH, SCREENHEIGHT / ORIGINAL_SCREEN_HEIGHT), initial_hud_scale);
 }
 
 void M_ChangedShowMessages(void)

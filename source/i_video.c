@@ -203,6 +203,11 @@ static void OutputSizeChanged(const size_t width, const size_t height, const cc_
 		if (aspect_ratio_correction)
 			SCREENHEIGHT = height * 5 / 6;
 
+		/* TODO: Deduplicate this with the code in `M_LoadDefaults`. */
+		SCREENWIDTH  = CC_CLAMP(ORIGINAL_SCREEN_WIDTH,  MAXIMUM_SCREENWIDTH,  SCREENWIDTH);
+		SCREENHEIGHT = CC_CLAMP(ORIGINAL_SCREEN_HEIGHT, MAXIMUM_SCREENHEIGHT, SCREENHEIGHT);
+		HUD_SCALE = CC_CLAMP(1, CC_MIN(SCREENWIDTH / ORIGINAL_SCREEN_WIDTH, SCREENHEIGHT / ORIGINAL_SCREEN_HEIGHT), initial_hud_scale);
+
 		R_InitFieldOfView ();
 		R_InitLightTables ();
 
