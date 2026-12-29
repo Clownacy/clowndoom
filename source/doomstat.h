@@ -71,6 +71,7 @@ extern  int             startmap;
 
 extern  cc_bool         autostart;
 extern  complevel_t     complevel;
+extern  cc_bool         complevel_forced;
 
 /* Selected by user. */
 extern  skill_t         gameskill;

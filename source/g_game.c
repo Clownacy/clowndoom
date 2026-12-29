@@ -1399,6 +1399,32 @@ void G_BeginRecording (void)
 }
 
 
+static complevel_t G_GetCompatibilityLevel(const int version)
+{
+	switch (gamemission)
+	{
+		case doom:
+		case doom2:
+			if (gamemode == retail)
+				return COMPLEVEL_ULTIMATE_DOOM;
+			if (version >= 109)
+				return COMPLEVEL_DOOM_1_9;
+			if (version >= 106)
+				return COMPLEVEL_DOOM_1_666;
+			return COMPLEVEL_DOOM_1_2;
+		case pack_tnt:
+		case pack_plut:
+			return COMPLEVEL_FINAL_DOOM;
+		case pack_master:
+		case pack_nerve:
+			return COMPLEVEL_DOOM_1_9; /* As expected by 'Doom + Doom II'. */
+		case none:
+			break;
+	}
+
+	return COMPLEVEL_CUSTOM;
+}
+
 /* G_PlayDemo */
 
 const char*     defdemoname;
@@ -1412,12 +1438,12 @@ void G_DeferedPlayDemo (const char* name)
 void G_DoPlayDemo (void)
 {
 	skill_t skill;
-	int             i, episode, map;
+	int             i, version, episode, map;
 
 	gameaction = ga_nothing;
 	demobuffer = demo_p = (unsigned char*)W_CacheLumpName (defdemoname, PU_STATIC);
-	/* TODO: Proper demo backwards-compatibility would be nice. */
-	if ( *demo_p++ > VERSION)
+	version = *demo_p++;
+	if ( version > VERSION)
 	{
 		I_Info("Demo is from a newer game version!\n");
 		return;
@@ -1439,6 +1465,9 @@ void G_DoPlayDemo (void)
 		netgame = cc_true;
 		netdemo = cc_true;
 	}
+
+	if (!complevel_forced)
+		complevel = G_GetCompatibilityLevel(version);
 
 	/* don't spend a lot of time in loadlevel */
 	precache = cc_false;
@@ -1492,6 +1521,8 @@ cc_bool G_CheckDemoStatus (void)
 
 		Z_ChangeTag (demobuffer, PU_CACHE);
 		demoplayback = cc_false;
+		if (!complevel_forced)
+			complevel = (complevel_t)default_compatibility_level;
 		netdemo = cc_false;
 		netgame = cc_false;
 		deathmatch = DM_OFF;

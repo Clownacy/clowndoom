@@ -111,6 +111,7 @@ int             startepisode;
 int             startmap;
 cc_bool         autostart;
 complevel_t     complevel;
+cc_bool         complevel_forced;
 
 FILE*           debugfile;
 
@@ -1041,7 +1042,9 @@ void D_DoomInit (int argc, char **argv)
 		if ((value < COMPLEVEL_DOOM_1_9 || value > COMPLEVEL_FINAL_DOOM) && value != COMPLEVEL_CUSTOM)
 			I_Error("Unsupported complevel '%d'.\n", value);
 
+		default_compatibility_level = value;
 		complevel = (complevel_t)value;
+		complevel_forced = cc_true;
 	}
 
 	I_Info ("Z_Init: Init zone memory allocation daemon. \n");
