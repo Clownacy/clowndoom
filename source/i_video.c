@@ -241,6 +241,7 @@ static void OutputSizeChanged(const size_t width, const size_t height, const cc_
 
 void I_InitGraphics(void)
 {
+	/* TODO: Isn't this stuff useless now? */
 	int multiply;
 
 	multiply = 1;
