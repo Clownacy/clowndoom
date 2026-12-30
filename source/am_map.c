@@ -919,7 +919,7 @@ AM_drawFline
 	}
 #endif
 
-#define PUTDOT(xx,yy,cc) fb[(yy)+(xx)*SCREENHEIGHT]=(cc)
+#define PUTDOT(xx,yy,cc) fb[(yy)+(SCREENWIDTH-(xx)-1)*SCREENHEIGHT]=(cc)
 
 	dx = fl->b.x - fl->a.x;
 	ax = 2 * (dx<0 ? -dx : dx);

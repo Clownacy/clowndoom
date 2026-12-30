@@ -159,14 +159,14 @@ V_CopyRect
 	}
 #endif
 
-	src = screens[srcscrn]+srcy+SCREENHEIGHT*srcx;
-	dest = screens[destscrn]+desty+SCREENHEIGHT*destx;
+	src = screens[srcscrn]+srcy+SCREENHEIGHT*(SCREENWIDTH-srcx-1);
+	dest = screens[destscrn]+desty+SCREENHEIGHT*(SCREENWIDTH-destx-1);
 
 	for ( ; width>0 ; width--)
 	{
 		memcpy (dest, src, height*sizeof(colourindex_t));
-		src += SCREENHEIGHT;
-		dest += SCREENHEIGHT;
+		src -= SCREENHEIGHT;
+		dest -= SCREENHEIGHT;
 	}
 }
 
@@ -246,11 +246,11 @@ V_DrawPatchFlipped
 #endif
 
 	col = 0;
-	desttop = screens[scrn]+y+x*SCREENHEIGHT;
+	desttop = screens[scrn]+y+(SCREENWIDTH-x-1)*SCREENHEIGHT;
 
 	w = SHORT(patch->width);
 
-	for ( ; col<w ; col++, desttop += SCREENHEIGHT*HUD_SCALE)
+	for ( ; col<w ; col++, desttop -= SCREENHEIGHT*HUD_SCALE)
 		V_DrawPatchColumnInternal(desttop, patch, flip ? w - 1 - col : col);
 }
 
@@ -338,7 +338,7 @@ V_FillScreenWithPattern
 	int x,y,w;
 
 	const unsigned char* const src = (unsigned char*)W_CacheLumpName ( lump_name , PU_CACHE);
-	colourindex_t *dest = screens[screen];
+	colourindex_t *dest = screens[screen]+SCREENWIDTH*SCREENHEIGHT;
 
 	for (x=0 ; x<(SCREENWIDTH+(HUD_SCALE-1))/HUD_SCALE ; x++)
 	{
@@ -352,13 +352,13 @@ V_FillScreenWithPattern
 		/* Repeatedly copy the upscaled row to the screen. */
 		for (w=0 ; w<CC_MIN(HUD_SCALE,SCREENWIDTH-x*HUD_SCALE); w++)
 		{
+			dest -= SCREENHEIGHT + height;
 			for (y=0 ; y<height; y+=BG_TILE_DST_SIZE)
 			{
 				const int pixels_to_do = CC_MIN(BG_TILE_DST_SIZE, height - y);
 				memcpy (dest, line_buffer, pixels_to_do * sizeof(colourindex_t));
 				dest += pixels_to_do;
 			}
-			dest += SCREENHEIGHT - height;
 		}
 	}
 }

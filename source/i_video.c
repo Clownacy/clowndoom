@@ -303,7 +303,7 @@ void I_RenderSizeChanged(void)
 	upscale_y_offsets = (unsigned long*)malloc(output_height * sizeof(unsigned long));
 
 	for (i = 0; i < output_width; ++i)
-		upscale_x_offsets[i] = (i * SCREENWIDTH  / output_width) * SCREENHEIGHT;
+		upscale_x_offsets[output_width - i - 1] = (i * SCREENWIDTH  / output_width) * SCREENHEIGHT;
 
 	for (i = 0; i < output_height; ++i)
 		upscale_y_offsets[i] = i * SCREENHEIGHT / output_height;

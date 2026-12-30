@@ -873,7 +873,7 @@ R_InitBuffer
 
 	/* Column offset. For windows. */
 	for (i=0 ; i<width ; i++)
-		columnofs[i] = (viewwindowx + i) * SCREENHEIGHT;
+		columnofs[width - i - 1] = (viewwindowx + i) * SCREENHEIGHT;
 
 	/* Same with base row offset. */
 	if (width == SCREENWIDTH)
