@@ -291,12 +291,12 @@ void retro_init(void)
 {
 	UpdateOptions(true);
 
-	SCREENWIDTH = SCREENWIDTH_OPTION;
-	SCREENHEIGHT = SCREENWIDTH / aspect_ratio_option;
+	SCREENWIDTH = initial_screen_width = SCREENWIDTH_OPTION;
+	SCREENHEIGHT = initial_screen_height = initial_screen_width / aspect_ratio_option;
 	if (aspect_ratio_correction)
-		SCREENHEIGHT = SCREENHEIGHT * 5 / 6;
+		SCREENHEIGHT = initial_screen_height = initial_screen_height * 5 / 6;
 
-	HUD_SCALE = HUD_SCALE_OPTION;
+	initial_hud_scale = HUD_SCALE_OPTION;
 
 	maximum_messages = maximum_messages_option;
 }
