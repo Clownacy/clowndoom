@@ -209,7 +209,6 @@ wipe_ScreenWipe
 
 	/* do a piece of wipe-in */
 	rc = wipes[wipeno][1](ticks);
-	/*V_DrawBlock(0, 0, SCREEN_FRAMEBUFFER, SCREENWIDTH, SCREENHEIGHT, wipe_scr);*/ /* DEBUG */
 
 	/* final stuff */
 	if (rc)

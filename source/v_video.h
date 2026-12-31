@@ -101,26 +101,6 @@ V_FillScreenWithPattern
 
 #define V_ClearScreen(scrn) if (SCREENWIDTH != ORIGINAL_SCREEN_WIDTH * HUD_SCALE || SCREENHEIGHT != ORIGINAL_SCREEN_HEIGHT * HUD_SCALE) memset(screens[scrn], 0, SCREENWIDTH*SCREENHEIGHT*sizeof(colourindex_t));
 
-/* Draw a linear block of pixels into the view buffer. */
-void
-V_DrawBlock
-( int           x,
-  int           y,
-  screen_t      scrn,
-  int           width,
-  int           height,
-  const colourindex_t* src );
-
-/* Reads a linear block of pixels into the view buffer. */
-void
-V_GetBlock
-( int            x,
-  int            y,
-  screen_t       scrn,
-  int            width,
-  int            height,
-  colourindex_t* dest );
-
 /* Selects palette to display. */
 palette_t* V_GetPalette(size_t *length);
 void V_SetPalette(const int palette_id);
