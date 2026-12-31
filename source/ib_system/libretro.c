@@ -55,8 +55,8 @@ static void GetGeometry(struct retro_game_geometry* const geometry)
 	geometry->base_width = SCREENWIDTH;
 	geometry->base_height = SCREENHEIGHT;
 	geometry->aspect_ratio = (float)SCREENWIDTH / SCREENHEIGHT;
-	if (aspect_ratio_correction)
-		geometry->aspect_ratio = geometry->aspect_ratio * 5 / 6;
+	/* Aspect ratio correction. */
+	geometry->aspect_ratio = geometry->aspect_ratio * 5 / 6;
 }
 
 static bool DoOptionBoolean(const char* const key, const char* const true_value)
@@ -155,14 +155,6 @@ static void UpdateOptions(const bool initial)
 
 	if (DoOptionNumericalWithCallback(initial, &usegamma, "clowndoom_use_gamma"))
 		M_ChangedUseGamma();
-
-	if (DoOptionBooleanWithCallback(initial, &aspect_ratio_correction, "clowndoom_aspect_ratio_correction", "enabled"))
-	{
-		/* Update the frontend with the game's chosen resolution. */
-		struct retro_game_geometry geometry;
-		GetGeometry(&geometry);
-		libretro.environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);
-	}
 
 	if (DoOptionBooleanWithCallback(initial, &full_colour, "clowndoom_full_colour", "enabled"))
 		M_ChangedFullColour();
@@ -293,8 +285,8 @@ void retro_init(void)
 
 	SCREENWIDTH = initial_screen_width = SCREENWIDTH_OPTION;
 	SCREENHEIGHT = initial_screen_height = initial_screen_width / aspect_ratio_option;
-	if (aspect_ratio_correction)
-		SCREENHEIGHT = initial_screen_height = initial_screen_height * 5 / 6;
+	/* Aspect ratio correction. */
+	SCREENHEIGHT = initial_screen_height = initial_screen_height * 5 / 6;
 
 	initial_hud_scale = HUD_SCALE_OPTION;
 

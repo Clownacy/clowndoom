@@ -49,6 +49,7 @@ static unsigned long *upscale_y_offsets;
 static size_t output_width;
 static size_t output_height;
 static size_t offset_x, offset_y;
+static cc_bool aspect_ratio_correction;
 
 #ifdef _OPENMP
 static unsigned int framebuffer_render_threads = 1;

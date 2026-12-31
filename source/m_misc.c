@@ -185,7 +185,6 @@ int             screenblocks = 10;
 /* Blocky mode, has default, 0 = high, 1 = normal */
 int             detailLevel = 0;
 int             usegamma = 0;
-int             aspect_ratio_correction = 1;
 int             full_colour = 0;
 int             prototype_light_amplification_visor_effect = 0;
 int             automap_stats = 0;
@@ -271,7 +270,6 @@ static const default_t       defaults[] =
 	{"screenblocks",&screenblocks, cc_false},
 	{"detaillevel",&detailLevel, cc_false},
 	{"usegamma",&usegamma, cc_false},
-	{"aspect_ratio_correction",&aspect_ratio_correction, cc_false},
 	{"full_colour",&full_colour, cc_false},
 	{"prototype_light_amplification_visor_effect",&prototype_light_amplification_visor_effect, cc_false},
 	{"automap_stats",&automap_stats, cc_false},

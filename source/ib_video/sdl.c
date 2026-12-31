@@ -515,7 +515,7 @@ static void ProcessEvent(const SDL_Event* const sdl_event)
 					surface = SDL_GetWindowSurface(window);
 					/* Clear surface of any garbage pixels. */
 					SDL_FillRect(surface, NULL, 0);
-					output_size_changed_callback(surface->w, surface->h, aspect_ratio_correction);
+					output_size_changed_callback(surface->w, surface->h, cc_true);
 					break;
 		#if SDL_MAJOR_VERSION == 2
 			}
@@ -524,7 +524,7 @@ static void ProcessEvent(const SDL_Event* const sdl_event)
 		#else
 		case SDL_VIDEORESIZE:
 			surface = SDL_SetVideoMode(sdl_event->resize.w, sdl_event->resize.h, 32, SDL_SWSURFACE | SDL_ANYFORMAT | SDL_RESIZABLE);
-			output_size_changed_callback(sdl_event->resize.w, sdl_event->resize.h, aspect_ratio_correction);
+			output_size_changed_callback(sdl_event->resize.w, sdl_event->resize.h, cc_true);
 
 			if (surface == NULL)
 				I_Error("Could not create SDL window surface");
@@ -640,7 +640,7 @@ void IB_InitGraphics(const char *title, size_t screen_width, size_t screen_heigh
 	*bytes_per_pixel = surface->format->BytesPerPixel;
 #endif
 
-	output_size_changed_callback(surface->w, surface->h, aspect_ratio_correction);
+	output_size_changed_callback(surface->w, surface->h, cc_true);
 }
 
 

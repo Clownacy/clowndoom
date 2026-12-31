@@ -354,28 +354,6 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 	},
 	{
 		/* Key. */
-		"clowndoom_aspect_ratio_correction",
-		/* Label. */
-		"Video > Aspect Ratio Correction",
-		/* Categorised label. */
-		"Aspect Ratio Correction",
-		/* Description. */
-		"Makes the pixels non-square to restore the DOS release's aspect ratio.",
-		/* Categorised description. */
-		NULL,
-		/* Category. */
-		"video",
-		/* Values. */
-		{
-			{"enabled", NULL},
-			{"disabled", NULL},
-			{NULL, NULL},
-		},
-		/* Default value. */
-		"enabled"
-	},
-	{
-		/* Key. */
 		"clowndoom_full_colour",
 		/* Label. */
 		"Video > Full Colour",

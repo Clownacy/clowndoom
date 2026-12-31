@@ -643,7 +643,7 @@ void IB_InitGraphics(const char *title, size_t screen_width, size_t screen_heigh
 
 	*bytes_per_pixel = 4;
 
-	output_size_changed_callback(screen_width, screen_height);
+	output_size_changed_callback(screen_width, screen_height, cc_true);
 }
 
 
