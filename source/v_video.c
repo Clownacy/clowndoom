@@ -159,14 +159,14 @@ V_CopyRect
 	}
 #endif
 
-	src = screens[srcscrn]+srcy+SCREENHEIGHT*(SCREENWIDTH-srcx-1);
-	dest = screens[destscrn]+desty+SCREENHEIGHT*(SCREENWIDTH-destx-1);
+	src = screens[srcscrn]+srcy+SCREENHEIGHT*(SCREENWIDTH-srcx-width);
+	dest = screens[destscrn]+desty+SCREENHEIGHT*(SCREENWIDTH-destx-width);
 
 	for ( ; width>0 ; width--)
 	{
 		memcpy (dest, src, height*sizeof(colourindex_t));
-		src -= SCREENHEIGHT;
-		dest -= SCREENHEIGHT;
+		src += SCREENHEIGHT;
+		dest += SCREENHEIGHT;
 	}
 }
 
@@ -246,12 +246,15 @@ V_DrawPatchFlipped
 #endif
 
 	col = 0;
-	desttop = screens[scrn]+y+(SCREENWIDTH-x-1)*SCREENHEIGHT;
+	desttop = screens[scrn]+y+(SCREENWIDTH-x)*SCREENHEIGHT;
 
 	w = SHORT(patch->width);
 
-	for ( ; col<w ; col++, desttop -= SCREENHEIGHT*HUD_SCALE)
+	for ( ; col<w ; col++)
+	{
+		desttop -= SCREENHEIGHT*HUD_SCALE;
 		V_DrawPatchColumnInternal(desttop, patch, flip ? w - 1 - col : col);
+	}
 }
 
 
