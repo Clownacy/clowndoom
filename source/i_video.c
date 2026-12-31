@@ -113,54 +113,38 @@ void I_FinishUpdate (void)
 	pixels += offset_x * bytes_per_pixel;
 	pixels += offset_y * pitch;
 
-#define PROCESS_LINE(BYTES_PER_PIXEL) \
-	do \
-	{ \
-		typedef struct Pixel \
-		{ \
-			unsigned char bytes[BYTES_PER_PIXEL]; \
-		} Pixel; \
-		\
-		const Pixel* const pixel_colors = (const Pixel*)colors; \
-		unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch]; \
-		\
-		if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1]) \
-		{ \
-			size_t x; \
-			Pixel* const upscale_line_buffer_pixels = (Pixel*)upscale_line_buffer_pointer; \
-			colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y]; \
-			\
-			first = cc_false; \
-			\
-			for (x = 0; x < output_width; ++x) \
-				upscale_line_buffer_pixels[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]]; \
-		} \
-		else \
-		{ \
-			memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel)); \
-		} \
-	} while (0)
-
 	#pragma omp parallel num_threads(framebuffer_render_threads) if(framebuffer_render_threads > 1)
 	if (passthrough_framebuffer)
 	{
-		int x, y;
-
-		typedef struct Pixel
-		{
-			unsigned char bytes[4];
-		} Pixel;
-
-		const Pixel* const pixel_colors = (const Pixel*)colors;
+		int x;
 
 		#pragma omp for schedule(static)
 		for (x = 0; x < SCREENWIDTH; ++x)
 		{
-			const colourindex_t* const source_pointer = &indexed_pixels[x * SCREENHEIGHT];
-			Pixel* const destination_pointer = (Pixel*)&pixels[x * pitch];
+		#define PROCESS_LINE(BYTES_PER_PIXEL) \
+			do \
+			{ \
+				typedef struct Pixel \
+				{ \
+					unsigned char bytes[BYTES_PER_PIXEL]; \
+				} Pixel; \
+				\
+				const Pixel* const pixel_colors = (const Pixel*)colors; \
+				const colourindex_t* const source_pointer = &indexed_pixels[x * SCREENHEIGHT]; \
+				Pixel* const destination_pointer = (Pixel*)&pixels[x * pitch]; \
+				int y; \
+				\
+				for (y = 0; y < SCREENHEIGHT; ++y) \
+					destination_pointer[y] = pixel_colors[source_pointer[y]]; \
+			} \
+			while (0)
 
-			for (y = 0; y < SCREENHEIGHT; ++y)
-				destination_pointer[y] = pixel_colors[source_pointer[y]];
+			if (bytes_per_pixel == 4)
+				PROCESS_LINE(4);
+			else if (bytes_per_pixel == 2)
+				PROCESS_LINE(2);
+
+			#undef PROCESS_LINE
 		}
 	}
 	else
@@ -172,10 +156,40 @@ void I_FinishUpdate (void)
 		#pragma omp for schedule(static)
 		for (y = 0; y < output_height; ++y)
 		{
+		#define PROCESS_LINE(BYTES_PER_PIXEL) \
+			do \
+			{ \
+				typedef struct Pixel \
+				{ \
+					unsigned char bytes[BYTES_PER_PIXEL]; \
+				} Pixel; \
+				\
+				const Pixel* const pixel_colors = (const Pixel*)colors; \
+				unsigned char* const upscale_line_buffer_pointer = &pixels[y * pitch]; \
+				\
+				if (first || upscale_y_offsets[y] != upscale_y_offsets[y - 1]) \
+				{ \
+					size_t x; \
+					Pixel* const upscale_line_buffer_pixels = (Pixel*)upscale_line_buffer_pointer; \
+					colourindex_t* const indexed_pixels_row = indexed_pixels + upscale_y_offsets[y]; \
+					\
+					first = cc_false; \
+					\
+					for (x = 0; x < output_width; ++x) \
+						upscale_line_buffer_pixels[x] = pixel_colors[indexed_pixels_row[upscale_x_offsets[x]]]; \
+				} \
+				else \
+				{ \
+					memcpy(upscale_line_buffer_pointer, upscale_line_buffer_pointer - pitch, output_width * sizeof(Pixel)); \
+				} \
+			} while (0)
+
 			if (bytes_per_pixel == 4)
 				PROCESS_LINE(4);
 			else if (bytes_per_pixel == 2)
 				PROCESS_LINE(2);
+
+			#undef PROCESS_LINE
 		}
 	}
 
