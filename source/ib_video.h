@@ -25,7 +25,7 @@
 
 #include "doomtype.h"
 
-typedef void (*IB_OutputSizeChangedCallback)(size_t width, size_t height, cc_bool aspect_ratio_correction);
+typedef void (*IB_OutputSizeChangedCallback)(size_t width, size_t height, cc_bool aspect_ratio_correction, cc_bool passthrough_framebuffer);
 
 void IB_StartTic (void);
 void IB_GetFramebuffer(unsigned char **pixels, size_t *pitch);

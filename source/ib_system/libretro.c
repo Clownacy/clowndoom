@@ -346,6 +346,11 @@ void retro_get_system_av_info(struct retro_system_av_info* const info)
 
 		libretro.framebuffer_format = format;
 	}
+
+	{
+		unsigned int rotation = 3;
+		libretro.supports_framebuffer_rotation = libretro.environment(RETRO_ENVIRONMENT_SET_ROTATION, &rotation);
+	}
 }
 
 static unsigned int KeycodeToNative(const unsigned int keycode)

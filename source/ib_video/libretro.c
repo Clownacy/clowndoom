@@ -164,14 +164,16 @@ static unsigned int GetPixelSize(void)
 void IB_GetFramebuffer(unsigned char **pixels, size_t *pitch)
 {
 	*pixels = (unsigned char*)framebuffer;
-	*pitch = SCREENWIDTH * GetPixelSize();
+	*pitch = (libretro.supports_framebuffer_rotation ? SCREENHEIGHT : SCREENWIDTH) * GetPixelSize();
 }
 
 
 /* IB_FinishUpdate */
 void IB_FinishUpdate (void)
 {
-	libretro.video(framebuffer, SCREENWIDTH, SCREENHEIGHT, SCREENWIDTH * GetPixelSize());
+	const int width = libretro.supports_framebuffer_rotation ? SCREENHEIGHT : SCREENWIDTH;
+	const int height = libretro.supports_framebuffer_rotation ? SCREENWIDTH : SCREENHEIGHT;
+	libretro.video(framebuffer, width, height, width * GetPixelSize());
 }
 
 
@@ -240,7 +242,7 @@ void IB_InitGraphics(const char *title, size_t screen_width, size_t screen_heigh
 	/* TODO: Handle failed allocation. */
 	framebuffer = malloc(SCREENWIDTH * SCREENHEIGHT * *bytes_per_pixel);
 
-	output_size_changed_callback(SCREENWIDTH, SCREENHEIGHT, cc_false);
+	output_size_changed_callback(SCREENWIDTH, SCREENHEIGHT, cc_false, libretro.supports_framebuffer_rotation);
 }
 
 

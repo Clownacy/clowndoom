@@ -3,6 +3,7 @@
 
 #include "libretro.h"
 
+#include "../doomtype.h"
 #include "../ib_sound.h"
 
 #define LIBRETRO_SAMPLE_RATE 48000
@@ -22,6 +23,7 @@ typedef struct LibretroCallbacks
 		void *user_data;
 	} generate_audio;
 	enum retro_pixel_format framebuffer_format;
+	cc_bool supports_framebuffer_rotation;
 } LibretroCallbacks;
 
 extern LibretroCallbacks libretro;

@@ -49,7 +49,7 @@ static unsigned long *upscale_y_offsets;
 static size_t output_width;
 static size_t output_height;
 static size_t offset_x, offset_y;
-static cc_bool aspect_ratio_correction;
+static cc_bool passthrough_framebuffer;
 
 #ifdef _OPENMP
 static unsigned int framebuffer_render_threads = 1;
@@ -142,6 +142,28 @@ void I_FinishUpdate (void)
 	} while (0)
 
 	#pragma omp parallel num_threads(framebuffer_render_threads) if(framebuffer_render_threads > 1)
+	if (passthrough_framebuffer)
+	{
+		int x, y;
+
+		typedef struct Pixel
+		{
+			unsigned char bytes[4];
+		} Pixel;
+
+		const Pixel* const pixel_colors = (const Pixel*)colors;
+
+		#pragma omp for schedule(static)
+		for (x = 0; x < SCREENWIDTH; ++x)
+		{
+			const colourindex_t* const source_pointer = &indexed_pixels[x * SCREENHEIGHT];
+			Pixel* const destination_pointer = (Pixel*)&pixels[x * pitch];
+
+			for (y = 0; y < SCREENHEIGHT; ++y)
+				destination_pointer[y] = pixel_colors[source_pointer[y]];
+		}
+	}
+	else
 	{
 		size_t y;
 
@@ -194,8 +216,10 @@ void I_SetPalette (palette_t* const palette, const size_t total_palettes)
 	}
 }
 
-static void OutputSizeChanged(const size_t width, const size_t height, const cc_bool aspect_ratio_correction)
+static void OutputSizeChanged(const size_t width, const size_t height, const cc_bool aspect_ratio_correction, const cc_bool passthrough_framebuffer_p)
 {
+	passthrough_framebuffer = passthrough_framebuffer_p;
+
 	if (automatic_resolution)
 	{
 		output_width = SCREENWIDTH = width;
@@ -203,6 +227,8 @@ static void OutputSizeChanged(const size_t width, const size_t height, const cc_
 
 		if (aspect_ratio_correction)
 			SCREENHEIGHT = height * 5 / 6;
+
+		offset_x = offset_y = 0;
 
 		/* TODO: Deduplicate this with the code in `M_LoadDefaults`. */
 		SCREENWIDTH  = CC_CLAMP(ORIGINAL_SCREEN_WIDTH,  MAXIMUM_SCREENWIDTH,  SCREENWIDTH);
@@ -242,27 +268,6 @@ static void OutputSizeChanged(const size_t width, const size_t height, const cc_
 
 void I_InitGraphics(void)
 {
-	/* TODO: Isn't this stuff useless now? */
-	int multiply;
-
-	multiply = 1;
-
-	if (M_CheckParm("-2"))
-		multiply = 2;
-
-	if (M_CheckParm("-3"))
-		multiply = 3;
-
-	if (M_CheckParm("-4"))
-		multiply = 4;
-
-	output_width = SCREENWIDTH * multiply;
-
-	if (aspect_ratio_correction)
-		output_height = SCREENWIDTH * multiply * 3 / 4;
-	else
-		output_height = SCREENHEIGHT * multiply;
-
 	IB_InitGraphics("clowndoom", 320 * 4, 240 * 4, &bytes_per_pixel, OutputSizeChanged);
 
 	I_GrabMouse(cc_true);
