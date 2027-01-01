@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.19)
 
 project(clowndoom LANGUAGES C)
 
-set(BACKEND "SDL3" CACHE STRING "Which backend to use: Xlib, SDL1, SDL2, SDL3, libretro, or Null")
+set(BACKEND "SDL3" CACHE STRING "Which backend to use: SDL1, SDL2, SDL3, libretro, or Null")
 option(WILDMIDI "Render MIDI using the WildMIDI library" ON)
 option(FRENCH "Change the language of various strings to French" OFF)
 option(LOW_END "Exchange visual fidelity for resource usage, reducing RAM usage and CPU usage" OFF)
@@ -180,21 +180,7 @@ if(LIBM)
 endif()
 
 # Handle backends
-if(BACKEND STREQUAL "Xlib")
-	target_sources(clowndoom PRIVATE
-		"source/ib_file/stdio.c"
-		"source/ib_sound/miniaudio.c"
-		"source/ib_sound/miniaudio.h"
-		"source/ib_system/posix.c"
-		"source/ib_video/xlib.c"
-	)
-
-	# These are for the X11 stuff.
-	target_link_libraries(clowndoom PRIVATE Xext X11)
-
-	# These are for miniaudio.
-	target_link_libraries(clowndoom PRIVATE ${CMAKE_DL_LIBS} pthread)
-elseif(BACKEND STREQUAL "SDL1")
+if(BACKEND STREQUAL "SDL1")
 	target_sources(clowndoom PRIVATE
 		"source/ib_file/stdio.c"
 		"source/ib_sound/sdl.c"

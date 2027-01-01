@@ -35,12 +35,7 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
 - Addressed various compiler warnings.
 - Support for 64-bit CPUs.
 - Support for Windows and modern Linux:
-  - The X11 code has been converted from 8bpp to 24bpp, which is supported by
-    modern X11 servers.
-  - The audio code has been migrated from OSS to the miniaudio middleware
-    library (supports OSS, ALSA, PulseAudio, JACK, and more).
-  - As an alternative to X11 and miniaudio, SDL1, SDL2, and SDL3 backends are
-    available.
+  - SDL1, SDL2, and SDL3 backends are available.
   - The codebase can be compiled with MSVC.
   - Windows networking code has been added.
 - Eliminated reliance on C99 and C extensions, making the codebase pure ANSI C.
@@ -88,11 +83,9 @@ lightweight and highly portable. Think 'Crispy Doom minus the bloat'.
 
 ## Configuration
 
-Additional settings are found in the configuration file. In POSIX builds, this
-file can be found in the user's standard configuration directory
-(`XDG_CONFIG_HOME`, or `~/.config/` if it is undefined), named `clowndoomrc`.
-In SDL builds, it can be found in the ['pref dir'](https://wiki.libsdl.org/SDL2/SDL_GetPrefPath),
-at `clownacy/clowndoom/default.cfg`.
+Additional settings are found in the configuration file. This file can be found
+in the ['pref dir'](https://wiki.libsdl.org/SDL2/SDL_GetPrefPath), at
+`clownacy/clowndoom/default.cfg`.
 
 For wavetable synthesis to work, WildMIDI requires a collection of GUS patches.
 The patches should come with a Timidity-compatible '.cfg'. file. Set the
