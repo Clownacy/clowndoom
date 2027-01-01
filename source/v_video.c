@@ -247,9 +247,9 @@ V_DrawPatchFlipped
 
 	for ( ; col<w ; col++)
 	{
-		int x;
+		int i;
 
-		for (x = 0; x < HUD_SCALE; ++x)
+		for (i = 0; i < HUD_SCALE; ++i)
 		{
 			desttop -= SCREENHEIGHT;
 			V_DrawPatchColumnInternal(desttop, patch, flip ? w - 1 - col : col);
@@ -294,9 +294,9 @@ void V_DrawPatchWideCustomBounds(
 
 	for (col = 0 ; col<w ; col++)
 	{
-		int x;
+		int i;
 
-		for (x = 0; x < HUD_SCALE; ++x)
+		for (i = 0; i < HUD_SCALE; ++i)
 		{
 			desttop -= SCREENHEIGHT;
 
