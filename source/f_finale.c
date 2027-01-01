@@ -470,10 +470,14 @@ void F_BunnyScroll (void)
 
 	for ( x=0 ; x<320 ; x++)
 	{
-		if (x+scrolled < 320)
-			V_DrawPatchColumn (X_CENTRE(320 - x - 1), Y_CENTRE(0), SCREEN_FRAMEBUFFER, p1, x+scrolled);
-		else
-			V_DrawPatchColumn (X_CENTRE(320 - x - 1), Y_CENTRE(0), SCREEN_FRAMEBUFFER, p2, x+scrolled - 320);
+		int i;
+		for (i = 0; i < HUD_SCALE; ++i)
+		{
+			if (x+scrolled < 320)
+				V_DrawPatchColumn (X_CENTRE(ORIGINAL_SCREEN_WIDTH - x - 1) + i, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p1, x+scrolled);
+			else
+				V_DrawPatchColumn (X_CENTRE(ORIGINAL_SCREEN_WIDTH - x - 1) + i, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p2, x+scrolled - 320);
+		}
 	}
 
 	if (finalecount < 1130)

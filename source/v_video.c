@@ -187,23 +187,18 @@ V_DrawPatchColumnInternal
 	/* step through the posts in a column */
 	while (column->topdelta != 0xff )
 	{
-		int x;
+		source = (unsigned char *)column + 3;
+		dest = desttop + column->topdelta*HUD_SCALE;
+		count = column->length;
 
-		for (x = 0; x < HUD_SCALE; ++x)
+		while (count--)
 		{
-			source = (unsigned char *)column + 3;
-			dest = desttop + column->topdelta*HUD_SCALE + x*SCREENHEIGHT;
-			count = column->length;
+			int y;
 
-			while (count--)
-			{
-				int y;
+			const unsigned char pixel = *source++;
 
-				const unsigned char pixel = *source++;
-
-				for (y = 0; y < HUD_SCALE; ++y)
-					*dest++ = pixel;
-			}
+			for (y = 0; y < HUD_SCALE; ++y)
+				*dest++ = pixel;
 		}
 
 		column = (column_t *)((unsigned char *)column + column->length + 4);
@@ -252,8 +247,13 @@ V_DrawPatchFlipped
 
 	for ( ; col<w ; col++)
 	{
-		desttop -= SCREENHEIGHT*HUD_SCALE;
-		V_DrawPatchColumnInternal(desttop, patch, flip ? w - 1 - col : col);
+		int x;
+
+		for (x = 0; x < HUD_SCALE; ++x)
+		{
+			desttop -= SCREENHEIGHT;
+			V_DrawPatchColumnInternal(desttop, patch, flip ? w - 1 - col : col);
+		}
 	}
 }
 
