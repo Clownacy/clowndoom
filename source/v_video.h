@@ -99,7 +99,7 @@ V_DrawPatchWideCustomBounds
   int            left_limit,
   int            right_limit );
 
-#define V_DrawPatchWide(scrn, patch) V_DrawPatchWideCustomBounds((SCREENWIDTH - SHORT(patch->width) * HUD_SCALE) / 2, (SCREENHEIGHT - SHORT(patch->height) * HUD_SCALE) / 2, scrn, patch, 0, SCREENWIDTH)
+#define V_DrawPatchWide(scrn, patch) V_DrawPatchWideCustomBounds((SCREENWIDTH - SHORT((patch)->width) * HUD_SCALE) / 2, (SCREENHEIGHT - SHORT((patch)->height) * HUD_SCALE) / 2, scrn, patch, 0, SCREENWIDTH)
 
 /* V_DrawPatch */
 /* Masks a column based masked pic to the screen. */

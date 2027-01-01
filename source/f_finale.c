@@ -431,7 +431,7 @@ void F_CastDrawer (void)
 	patch_t*            patch;
 
 	/* erase the entire screen to a background */
-	V_DrawPatch (X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER, (patch_t*)W_CacheLumpName ("BOSSBACK", PU_CACHE));
+	V_DrawPatchWide (SCREEN_FRAMEBUFFER, (patch_t*)W_CacheLumpName ("BOSSBACK", PU_CACHE));
 
 	F_CastPrint (castorder[castnum].name);
 
@@ -523,7 +523,7 @@ void F_Drawer (void)
 		}
 		else if (!String_Empty(&current_umapinfo->endpic)) /* TODO: This should be 'not clear', not 'not empty'! */
 		{
-			V_DrawPatch(X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER,
+			V_DrawPatchWide(SCREEN_FRAMEBUFFER,
 					 (patch_t*)W_CacheLumpName(gamemode == shareware || gamemode == registered ? "HELP2" : String_CStr(&current_umapinfo->endpic),PU_CACHE));
 		}
 	}

@@ -654,12 +654,12 @@ void M_DrawReadThis1(void)
 	switch ( gamemode )
 	{
 	case commercial:
-		V_DrawPatch (X_CENTRE(0),Y_CENTRE(0),SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("HELP",PU_CACHE));
+		V_DrawPatchWide (SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("HELP",PU_CACHE));
 		break;
 	case shareware:
 	case registered:
 	case retail:
-		V_DrawPatch (X_CENTRE(0),Y_CENTRE(0),SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("HELP1",PU_CACHE));
+		V_DrawPatchWide (SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("HELP1",PU_CACHE));
 		break;
 	default:
 		break;
@@ -679,11 +679,11 @@ void M_DrawReadThis2(void)
 	case retail:
 	case commercial:
 		/* This hack keeps us from having to change menus. */
-		V_DrawPatch (X_CENTRE(0),Y_CENTRE(0),SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("CREDIT",PU_CACHE));
+		V_DrawPatchWide (SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("CREDIT",PU_CACHE));
 		break;
 	case shareware:
 	case registered:
-		V_DrawPatch (X_CENTRE(0),Y_CENTRE(0),SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("HELP2",PU_CACHE));
+		V_DrawPatchWide (SCREEN_FRAMEBUFFER,(patch_t*)W_CacheLumpName("HELP2",PU_CACHE));
 		break;
 	default:
 		break;
