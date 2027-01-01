@@ -284,13 +284,14 @@ V_FillScreenWithPattern
 		/* Repeatedly copy the upscaled row to the screen. */
 		for (w=0 ; w<CC_MIN(HUD_SCALE,SCREENWIDTH-x*HUD_SCALE); w++)
 		{
-			dest -= SCREENHEIGHT + height;
+			dest -= SCREENHEIGHT;
 			for (y=0 ; y<height; y+=BG_TILE_DST_SIZE)
 			{
 				const int pixels_to_do = CC_MIN(BG_TILE_DST_SIZE, height - y);
 				memcpy (dest, line_buffer, pixels_to_do * sizeof(colourindex_t));
 				dest += pixels_to_do;
 			}
+			dest -= height;
 		}
 	}
 }
