@@ -229,6 +229,15 @@ void IB_GetColor(unsigned char* const bytes, const unsigned char red, const unsi
 	}
 }
 
+void IB_ResizeFramebuffer(size_t screen_width, size_t screen_height)
+{
+	/* TODO: Handle failed allocation. */
+	free(framebuffer);
+	framebuffer = malloc(screen_width * screen_height * GetPixelSize());
+
+	libretro.output_size_changed_callback(screen_width, screen_height, cc_false, libretro.supports_framebuffer_rotation);
+}
+
 void IB_InitGraphics(const char *title, size_t screen_width, size_t screen_height, size_t *bytes_per_pixel, const IB_OutputSizeChangedCallback output_size_changed_callback)
 {
 	(void)title;
@@ -239,10 +248,9 @@ void IB_InitGraphics(const char *title, size_t screen_width, size_t screen_heigh
 
 	*bytes_per_pixel = GetPixelSize();
 
-	/* TODO: Handle failed allocation. */
-	framebuffer = malloc(SCREENWIDTH * SCREENHEIGHT * *bytes_per_pixel);
+	libretro.output_size_changed_callback = output_size_changed_callback;
 
-	output_size_changed_callback(SCREENWIDTH, SCREENHEIGHT, cc_false, libretro.supports_framebuffer_rotation);
+	IB_ResizeFramebuffer(SCREENWIDTH, SCREENHEIGHT);
 }
 
 

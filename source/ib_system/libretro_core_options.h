@@ -404,7 +404,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		/* Categorised label. */
 		"Horizontal Resolution",
 		/* Description. */
-		"Vertical resolution is automatically adjusted. Restart to apply.",
+		"Vertical resolution is automatically adjusted.",
 		/* Categorised description. */
 		NULL,
 		/* Category. */
@@ -430,7 +430,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		/* Categorised label. */
 		"Aspect Ratio",
 		/* Description. */
-		"Aspect ratio of video output. Restart to apply.",
+		"Aspect ratio of video output.",
 		/* Categorised description. */
 		NULL,
 		/* Category. */
@@ -457,7 +457,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		/* Categorised label. */
 		"HUD Scale",
 		/* Description. */
-		"Scaling to counteract increased internal resolution. Restart to apply.",
+		"Scaling to counteract increased internal resolution.",
 		/* Categorised description. */
 		NULL,
 		/* Category. */
@@ -481,7 +481,7 @@ struct retro_core_option_v2_definition option_defs_us[] = {
 		/* Categorised label. */
 		"Field of View",
 		/* Description. */
-		"Vertical. Restart to apply.",
+		"Vertical.",
 		/* Categorised description. */
 		NULL,
 		/* Category. */

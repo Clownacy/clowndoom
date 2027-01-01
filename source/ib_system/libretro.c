@@ -46,7 +46,6 @@ static char *pwad_paths[1];
 static unsigned int current_tic;
 
 static int SCREENWIDTH_OPTION;
-static int HUD_SCALE_OPTION;
 static double aspect_ratio_option;
 static int maximum_messages_option;
 
@@ -57,6 +56,26 @@ static void GetGeometry(struct retro_game_geometry* const geometry)
 	geometry->aspect_ratio = (float)SCREENWIDTH / SCREENHEIGHT;
 	/* Aspect ratio correction. */
 	geometry->aspect_ratio = geometry->aspect_ratio * 5 / 6;
+}
+
+static void ComputeResolution(void)
+{
+	initial_screen_width = SCREENWIDTH_OPTION;
+	initial_screen_height = initial_screen_width / aspect_ratio_option;
+	/* Aspect ratio correction. */
+	initial_screen_height = initial_screen_height * 5 / 6;
+}
+
+static void UpdateResolution(void)
+{
+	ComputeResolution();
+	IB_ResizeFramebuffer(initial_screen_width, initial_screen_height);
+
+	{
+		struct retro_game_geometry geometry;
+		GetGeometry(&geometry);
+		libretro.environment(RETRO_ENVIRONMENT_SET_GEOMETRY, &geometry);
+	}
 }
 
 static bool DoOptionBoolean(const char* const key, const char* const true_value)
@@ -162,10 +181,17 @@ static void UpdateOptions(const bool initial)
 	if (DoOptionBooleanWithCallback(initial, &prototype_light_amplification_visor_effect, "clowndoom_prototype_light_amplification_visor_effect", "enabled"))
 		M_ChangedPrototypeLightAmplificationVisorEffect();
 
-	DoOptionNumericalWithCallback(initial, &SCREENWIDTH_OPTION, "clowndoom_horizontal_resolution");
-	DoOptionNumericalWithCallback(initial, &HUD_SCALE_OPTION, "clowndoom_hud_scale");
-	DoOptionFloatingWithCallback(initial, &aspect_ratio_option, "clowndoom_aspect_ratio");
-	DoOptionNumericalWithCallback(initial, &field_of_view, "clowndoom_field_of_view");
+	if (DoOptionNumericalWithCallback(initial, &SCREENWIDTH_OPTION, "clowndoom_horizontal_resolution"))
+		UpdateResolution();
+
+	if (DoOptionNumericalWithCallback(initial, &initial_hud_scale, "clowndoom_hud_scale"))
+		UpdateResolution();
+
+	if (DoOptionFloatingWithCallback(initial, &aspect_ratio_option, "clowndoom_aspect_ratio"))
+		UpdateResolution();
+
+	if (DoOptionNumericalWithCallback(initial, &field_of_view, "clowndoom_field_of_view"))
+		UpdateResolution();
 
 	/* Audio. */
 
@@ -283,14 +309,12 @@ void retro_init(void)
 {
 	UpdateOptions(true);
 
-	SCREENWIDTH = initial_screen_width = SCREENWIDTH_OPTION;
-	SCREENHEIGHT = initial_screen_height = initial_screen_width / aspect_ratio_option;
-	/* Aspect ratio correction. */
-	SCREENHEIGHT = initial_screen_height = initial_screen_height * 5 / 6;
-
-	initial_hud_scale = HUD_SCALE_OPTION;
+	ComputeResolution();
+	SCREENWIDTH = initial_screen_width;
+	SCREENHEIGHT = initial_screen_height;
 
 	maximum_messages = maximum_messages_option;
+	automatic_resolution = cc_true;
 }
 
 void retro_deinit(void)
