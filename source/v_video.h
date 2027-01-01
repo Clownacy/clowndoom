@@ -75,14 +75,6 @@ V_CopyRect
   screen_t      destscrn );
 
 void
-V_DrawPatchColumnInternal
-( colourindex_t* desttop,
-  const patch_t* patch,
-  int            col);
-
-#define V_DrawPatchColumn(x, y, scrn, patch, col) V_DrawPatchColumnInternal(&screens[scrn][(y)+(x)*SCREENHEIGHT], patch, col)
-
-void
 V_DrawPatchFlipped
 ( int            x,
   int            y,

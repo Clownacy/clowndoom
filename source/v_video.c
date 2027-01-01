@@ -171,7 +171,7 @@ V_CopyRect
 }
 
 
-void
+static void
 V_DrawPatchColumnInternal
 ( colourindex_t* desttop,
   const patch_t* patch,
