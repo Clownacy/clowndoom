@@ -468,15 +468,18 @@ void F_BunnyScroll (void)
 	if (scrolled < 0)
 		scrolled = 0;
 
-	for ( x=0 ; x<320 ; x++)
+	for ( x=0 ; x<p1->width ; x++)
 	{
 		int i;
 		for (i = 0; i < HUD_SCALE; ++i)
 		{
-			if (x+scrolled < 320)
-				V_DrawPatchColumn (X_CENTRE(ORIGINAL_SCREEN_WIDTH - x - 1) + i, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p1, x+scrolled);
+			int x_coordinate = (SCREENWIDTH - (p1->width * HUD_SCALE)) / 2 + x * HUD_SCALE + i;
+			x_coordinate = SCREENWIDTH - x_coordinate - 1;
+
+			if (x+scrolled < p1->width)
+				V_DrawPatchColumn (x_coordinate, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p1, x+scrolled);
 			else
-				V_DrawPatchColumn (X_CENTRE(ORIGINAL_SCREEN_WIDTH - x - 1) + i, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p2, x+scrolled - 320);
+				V_DrawPatchColumn (x_coordinate, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p2, x+scrolled - p1->width);
 		}
 	}
 
