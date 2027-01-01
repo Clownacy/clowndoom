@@ -1385,7 +1385,8 @@ void WI_updateStats(void)
 	{
 		if (acceleratestage)
 		{
-			if (current_umapinfo->endgame)
+			extern cc_bool secretexit; /* TODO: Hack; expose this variable properly instead. */
+			if (current_umapinfo->endgame && !secretexit)
 			{
 				WI_End();
 				G_WorldDone();
