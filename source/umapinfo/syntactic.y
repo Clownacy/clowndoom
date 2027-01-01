@@ -426,9 +426,6 @@ setting
 	| TOKEN_ENDGAME '=' TOKEN_BOOLEAN
 	{
 		state->current_map->endgame = $3;
-		String_Destroy(&state->current_map->endpic);
-		state->current_map->endbunny = cc_false;
-		state->current_map->endcast = cc_false;
 	}
 	| TOKEN_ENDPIC '=' TOKEN_STRING
 	{
