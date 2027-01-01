@@ -466,8 +466,10 @@ void D_PageTicker (void)
 /* D_PageDrawer */
 void D_PageDrawer (void)
 {
+	const patch_t* const patch = (patch_t*)W_CacheLumpName(pagename, PU_CACHE);
+
 	V_ClearScreen(SCREEN_FRAMEBUFFER);
-	V_DrawPatch (X_CENTRE(0), Y_CENTRE(0), SCREEN_FRAMEBUFFER, (patch_t*)W_CacheLumpName(pagename, PU_CACHE));
+	V_DrawPatch ((SCREENWIDTH - patch->width * HUD_SCALE) / 2, (SCREENHEIGHT - patch->height * HUD_SCALE) / 2, SCREEN_FRAMEBUFFER, patch);
 }
 
 
