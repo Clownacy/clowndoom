@@ -452,7 +452,6 @@ void F_CastDrawer (void)
 void F_BunnyScroll (void)
 {
 	int         scrolled;
-	int         x;
 	patch_t*    p1;
 	patch_t*    p2;
 	char        name[5];
@@ -468,19 +467,12 @@ void F_BunnyScroll (void)
 	if (scrolled < 0)
 		scrolled = 0;
 
-	for ( x=0 ; x<p1->width ; x++)
 	{
-		int i;
-		for (i = 0; i < HUD_SCALE; ++i)
-		{
-			int x_coordinate = (SCREENWIDTH - (p1->width * HUD_SCALE)) / 2 + x * HUD_SCALE + i;
-			x_coordinate = SCREENWIDTH - x_coordinate - 1;
-
-			if (x+scrolled < p1->width)
-				V_DrawPatchColumn (x_coordinate, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p1, x+scrolled);
-			else
-				V_DrawPatchColumn (x_coordinate, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p2, x+scrolled - p1->width);
-		}
+		const int width = SHORT(p1->width);
+		const int boundary = (SCREENWIDTH - (width * HUD_SCALE)) / 2;
+		const int clamped_boundary = CC_MAX(0, boundary);
+		V_DrawPatchWideCustomBounds(boundary - scrolled * HUD_SCALE, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p1, 0 + clamped_boundary, SCREENWIDTH - clamped_boundary);
+		V_DrawPatchWideCustomBounds(boundary - scrolled * HUD_SCALE + width * HUD_SCALE, Y_CENTRE(0), SCREEN_FRAMEBUFFER, p2, 0 + clamped_boundary, SCREENWIDTH - clamped_boundary);
 	}
 
 	if (finalecount < 1130)

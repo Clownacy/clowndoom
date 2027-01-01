@@ -30,6 +30,7 @@
 
 #include "doomdef.h"
 
+#include "m_swap.h"
 /* Needed because we are refering to patches. */
 #include "r_data.h"
 
@@ -88,6 +89,17 @@ V_DrawPatchFlipped
   screen_t       scrn,
   const patch_t* patch,
   cc_bool         flip );
+
+void
+V_DrawPatchWideCustomBounds
+( int            x,
+  int            y,
+  screen_t       scrn,
+  const patch_t* patch,
+  int            left_limit,
+  int            right_limit );
+
+#define V_DrawPatchWide(scrn, patch) V_DrawPatchWideCustomBounds((SCREENWIDTH - SHORT(patch->width) * HUD_SCALE) / 2, (SCREENHEIGHT - SHORT(patch->height) * HUD_SCALE) / 2, scrn, patch, 0, SCREENWIDTH)
 
 /* V_DrawPatch */
 /* Masks a column based masked pic to the screen. */

@@ -57,6 +57,7 @@
 #include "m_argv.h"
 #include "m_misc.h"
 #include "m_menu.h"
+#include "m_swap.h"
 #include "m_umapinfo.h"
 
 #include "i_system.h"
@@ -469,7 +470,7 @@ void D_PageDrawer (void)
 	const patch_t* const patch = (patch_t*)W_CacheLumpName(pagename, PU_CACHE);
 
 	V_ClearScreen(SCREEN_FRAMEBUFFER);
-	V_DrawPatch ((SCREENWIDTH - patch->width * HUD_SCALE) / 2, (SCREENHEIGHT - patch->height * HUD_SCALE) / 2, SCREEN_FRAMEBUFFER, patch);
+	V_DrawPatchWide (SCREEN_FRAMEBUFFER, patch);
 }
 
 

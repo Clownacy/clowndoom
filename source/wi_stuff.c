@@ -720,7 +720,7 @@ static void WI_drawBackground(const char* lump_name)
 {
 	patch_t* bg = (patch_t*)W_CacheLumpName(lump_name, PU_CACHE);
 	V_ClearScreen(SCREEN_BACK);
-	V_DrawPatch(SCREENWIDTH/2-160*HUD_SCALE, SCREENHEIGHT/2-100*HUD_SCALE, SCREEN_BACK, bg);
+	V_DrawPatchWide (SCREEN_BACK, bg);
 }
 
 void WI_initShowNextLoc(void)

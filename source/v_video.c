@@ -257,6 +257,57 @@ V_DrawPatchFlipped
 	}
 }
 
+void V_DrawPatchWideCustomBounds(
+  int            x,
+  int            y,
+  screen_t       scrn,
+  const patch_t* patch,
+  int            left_limit,
+  int            right_limit )
+{
+	int         col;
+	colourindex_t       *desttop,*dest_limit_left,*dest_limit_right;
+	int         w;
+
+#ifdef RANGECHECK
+	const int scaled_height = SHORT(patch->height) * HUD_SCALE;
+#endif
+
+	x -= SHORT(patch->leftoffset) * HUD_SCALE;
+	y -= SHORT(patch->topoffset) * HUD_SCALE;
+#ifdef RANGECHECK
+	if (y<0
+		|| y+scaled_height>SCREENHEIGHT
+		|| scrn>SCREEN__MAX)
+	{
+	  I_Info("Patch at %d,%d exceeds LFB\n", x,y );
+	  /* TODO: No I_Error abort - what is up with TNT.WAD? */
+	  I_Info("V_DrawPatch: bad patch (ignored)\n");
+	  return;
+	}
+#endif
+
+	desttop = screens[scrn]+y+(SCREENWIDTH-x)*SCREENHEIGHT;
+	dest_limit_left = screens[scrn]+y+(SCREENWIDTH-left_limit)*SCREENHEIGHT;
+	dest_limit_right = screens[scrn]+y+(SCREENWIDTH-right_limit)*SCREENHEIGHT;
+	w = SHORT(patch->width);
+
+	for (col = 0 ; col<w ; col++)
+	{
+		int x;
+
+		for (x = 0; x < HUD_SCALE; ++x)
+		{
+			desttop -= SCREENHEIGHT;
+
+			if (desttop >= dest_limit_left || desttop < dest_limit_right)
+				continue;
+
+			V_DrawPatchColumnInternal(desttop, patch, col);
+		}
+	}
+}
+
 
 #define BG_TILE_SRC_SIZE 64
 #define BG_TILE_DST_SIZE (BG_TILE_SRC_SIZE*HUD_SCALE)
