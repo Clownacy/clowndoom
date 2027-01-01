@@ -390,13 +390,16 @@ void ST_refreshBackground(void)
 
 	if (st_statusbaron)
 	{
-		V_DrawPatch(0, 0, SCREEN_STATUS_BAR, sbar);
+		const int status_bar_width = CC_MIN(SCREENWIDTH, SHORT(sbar->width) * HUD_SCALE);
+		const int status_bar_x = (SCREENWIDTH - status_bar_width) / 2;
+
+		V_DrawPatchWideCustomBounds((SCREENWIDTH - (SHORT(sbar->width) * HUD_SCALE)) / 2, 0, SCREEN_STATUS_BAR, sbar, 0, SCREENWIDTH);
 
 		if (netgame)
-			V_DrawPatch(0, 0, SCREEN_STATUS_BAR, faceback);
+			V_DrawPatch(X_CENTRE(0), 0, SCREEN_STATUS_BAR, faceback);
 
 		V_CopyRect(0, ST_Y, SCREEN_BACK, SCREENWIDTH, ST_HEIGHT, 0, ST_Y, SCREEN_FRAMEBUFFER);
-		V_CopyRect(0, 0, SCREEN_STATUS_BAR, ST_WIDTH, ST_HEIGHT, ST_X, ST_Y, SCREEN_FRAMEBUFFER);
+		V_CopyRect(status_bar_x, 0, SCREEN_STATUS_BAR, status_bar_width, ST_HEIGHT, status_bar_x, ST_Y, SCREEN_FRAMEBUFFER);
 	}
 
 }
